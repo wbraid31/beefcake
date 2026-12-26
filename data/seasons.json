@@ -57,7 +57,8 @@
       "2027-01-17"
      ]
     ]
-   }
+   },
+   "art": "deer"
   },
   "deer_firearm": {
    "name": "Deer, firearm",
@@ -86,7 +87,8 @@
       "2026-12-06"
      ]
     ]
-   }
+   },
+   "art": "deer"
   },
   "deer_muzzle": {
    "name": "Deer, muzzleloader",
@@ -110,7 +112,8 @@
       "2026-12-13"
      ]
     ]
-   }
+   },
+   "art": "deer"
   },
   "deer_youth": {
    "name": "Deer, youth firearm",
@@ -135,7 +138,8 @@
       "2026-10-12"
      ]
     ]
-   }
+   },
+   "art": "deer"
   },
   "deer_late": {
    "name": "Deer, late winter antlerless",
@@ -166,7 +170,8 @@
      ]
     ]
    },
-   "unverified": "Open only in counties the state names each fall. Check that this county is on the list."
+   "unverified": "Open only in counties the state names each fall. Check that this county is on the list.",
+   "art": "deer"
   },
   "turkey_spring": {
    "name": "Turkey, spring",
@@ -200,7 +205,8 @@
      ]
     ]
    },
-   "source": "https://v3-wp.huntillinois.org/wp-content/uploads/2026/08/HuntTrapDigest.pdf"
+   "source": "https://v3-wp.huntillinois.org/wp-content/uploads/2026/08/HuntTrapDigest.pdf",
+   "art": "turkey"
   },
   "turkey_youth": {
    "name": "Turkey, youth spring",
@@ -230,7 +236,8 @@
       "2027-04-04"
      ]
     ]
-   }
+   },
+   "art": "turkey"
   },
   "turkey_fall_gun": {
    "name": "Turkey, fall shotgun",
@@ -252,7 +259,8 @@
       "2026-11-01"
      ]
     ]
-   }
+   },
+   "art": "turkey"
   },
   "turkey_fall_bow": {
    "name": "Turkey, fall archery",
@@ -284,7 +292,8 @@
       "2027-01-17"
      ]
     ]
-   }
+   },
+   "art": "turkey"
   },
   "duck": {
    "name": "Duck",
@@ -330,7 +339,8 @@
       "2027-01-24"
      ]
     ]
-   }
+   },
+   "art": "duck"
   },
   "goose": {
    "name": "Goose",
@@ -372,7 +382,8 @@
       "2027-01-31"
      ]
     ]
-   }
+   },
+   "art": "goose"
   },
   "waterfowl_youth": {
    "name": "Waterfowl, youth",
@@ -410,7 +421,8 @@
       "2027-01-30"
      ]
     ]
-   }
+   },
+   "art": "duck"
   },
   "snipe": {
    "name": "Snipe",
@@ -429,7 +441,8 @@
       "2026-12-20"
      ]
     ]
-   }
+   },
+   "art": "woodcock"
   },
   "dove": {
    "name": "Dove",
@@ -452,7 +465,8 @@
       "2027-01-09"
      ]
     ]
-   }
+   },
+   "art": "dove"
   },
   "squirrel": {
    "name": "Squirrel",
@@ -486,7 +500,8 @@
       "2027-02-15"
      ]
     ]
-   }
+   },
+   "art": "squirrel"
   },
   "rabbit": {
    "name": "Rabbit",
@@ -507,7 +522,8 @@
       "2027-02-15"
      ]
     ]
-   }
+   },
+   "art": "rabbit"
   },
   "pheasant": {
    "name": "Pheasant and quail",
@@ -534,7 +550,8 @@
       "2027-01-15"
      ]
     ]
-   }
+   },
+   "art": "pheasant"
   },
   "woodcock": {
    "name": "Woodcock",
@@ -553,7 +570,8 @@
       "2026-11-30"
      ]
     ]
-   }
+   },
+   "art": "woodcock"
   },
   "crow": {
    "name": "Crow",
@@ -575,7 +593,8 @@
       "2027-02-28"
      ]
     ]
-   }
+   },
+   "art": "crow"
   },
   "coyote": {
    "name": "Coyote",
@@ -586,7 +605,14 @@
     "bow",
     "crossbow"
    ],
-   "hours": "any",
+   "hours": [
+    {
+     "sunrise": -30
+    },
+    {
+     "sunset": 30
+    }
+   ],
    "ranges": {
     "ALL": [
      [
@@ -603,7 +629,14 @@
      ]
     ]
    },
-   "permit": "Day and night hunting runs November 10 to March 15. Other days, stop half an hour after sunset."
+   "permit": "Bow hunters must stop half an hour after sunset during archery deer season.",
+   "anytime": [
+    [
+     "2026-11-10",
+     "2027-03-15"
+    ]
+   ],
+   "art": "coyote"
   },
   "furbearer": {
    "name": "Raccoon, fox and opossum",
@@ -614,7 +647,14 @@
     "bow",
     "crossbow"
    ],
-   "hours": "any",
+   "hours": [
+    {
+     "sunrise": -30
+    },
+    {
+     "sunset": 30
+    }
+   ],
    "ranges": {
     "ALL": [
      [
@@ -631,7 +671,14 @@
      ]
     ]
    },
-   "permit": "During archery deer season, hunt only from half an hour before sunrise to half an hour after sunset. Gray fox is closed."
+   "permit": "Gray fox is closed. Bow hunters must stop half an hour after sunset during archery deer season.",
+   "anytime": [
+    [
+     "2026-11-10",
+     "2027-02-15"
+    ]
+   ],
+   "art": "raccoon"
   },
   "trapping": {
    "name": "Trapping",
@@ -639,7 +686,7 @@
    "weapons": [
     "trap"
    ],
-   "hours": "any",
+   "hours": null,
    "ranges": {
     "ALL": [
      [
@@ -648,8 +695,17 @@
      ]
     ]
    },
-   "permit": "After February 15, only beaver and river otter are open. Bobcat needs its own permit, and gray fox is closed."
+   "permit": "After February 15, only beaver and river otter are open. Bobcat needs its own permit, and gray fox is closed.",
+   "art": "trap"
   }
  },
- "digest": "https://v3-wp.huntillinois.org/wp-content/uploads/2026/08/HuntTrapDigest.pdf"
+ "digest": "https://v3-wp.huntillinois.org/wp-content/uploads/2026/08/HuntTrapDigest.pdf",
+ "groups": {
+  "Deer": "deer",
+  "Turkey": "turkey",
+  "Waterfowl": "duck",
+  "Small game": "rabbit",
+  "Furbearers": "raccoon",
+  "Youth": "youth"
+ }
 }

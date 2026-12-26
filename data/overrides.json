@@ -233,7 +233,7 @@
  },
  "shawnee-national-forest": {
   "name": "Shawnee National Forest",
-  "url": "https://www.fs.usda.gov/r09/shawnee/recreation/opportunities/hunting-shooting",
+  "url": "https://huntillinois.org/sites/shawnee-national-forest",
   "center": [
    -88.75,
    37.55
@@ -250,7 +250,9 @@
    "Permanent deer stands are not allowed.",
    "Motor vehicles must stay on Forest development roads.",
    "Private land is mixed in with the forest. Check the map closely and watch for signs.",
-   "Oakwood Bottoms, LaRue Swamp, Bluff Lakes and Cape Bend have their own pages and rules."
+   "Oakwood Bottoms, LaRue Swamp, Bluff Lakes and Cape Bend have their own pages and rules.",
+   "Firearms and bows with arrows should be cased and unloaded in recreation areas.",
+   "The Forest Service website often refuses visitors. Call the office with questions."
   ],
   "rules": {
    "deer_archery": {

@@ -19,17 +19,18 @@ export function seasonFor(season, zones, day) {
   return { state: hit ? 'in' : last && day > (season.knownThrough || last) ? 'past' : 'out', zone, ranges, hit, next };
 }
 
+const cap = t => t[0].toUpperCase() + t.slice(1);
+// Returns the clock times and, in plain words, the rule they come from.
 export function legalHours(season, siteRule, day, at) {
   if (!season.hours) return null;
-  const { rise, set } = sunTimes(day, at), min = 60000;
-  if (season.hours === 'any') return { text: 'Day and night (check the season rules)' };
-  const [a, b] = season.hours;
+  if ((season.anytime || []).some(r => inRange(day, r))) return { text: 'Any time, day or night', why: 'State furbearer season. Site rules below may be stricter' };
+  const { rise, set } = sunTimes(day, at), min = 60000, [a, b] = season.hours, from = a.sunrise ? 'half an hour before sunrise' : 'sunrise';
   const start = new Date(rise.getTime() + (a.sunrise || 0) * min);
   // Site closing times such as "1 p.m." win over the statewide closing time.
   const close = siteRule?.closeAt || b.at;
-  if (close) return { start, text: `${clock(start)} to ${close}` };
+  if (close) return { start, text: `${clock(start)} to ${close}`, why: cap(`${from} to ${close}, ${siteRule?.closeAt ? 'set by this site' : 'the state closing time'}`) };
   const end = new Date(set.getTime() + (b.sunset || 0) * min);
-  return { start, end, text: `${clock(start)} to ${clock(end)}` };
+  return { start, end, text: `${clock(start)} to ${clock(end)}`, why: cap(`${from} to ${b.sunset ? 'half an hour after sunset' : 'sunset'}`) };
 }
 
 export function evaluate({ site, activity, weapon, day, seasons }) {
@@ -53,6 +54,21 @@ export function evaluate({ site, activity, weapon, day, seasons }) {
   if (rule.notes?.length) why.push('Open, with the site rules below.');
   return done('open', { s });
 }
+
+// The answer for one exact unit. code: o open, c county permit, p site permit, s youth or disabled only, n not allowed, u this map does not cover the hunt, ? no unit.
+export function evaluateSpot(q, code) {
+  const r = evaluate(q), set = (status, why) => ({ ...r, status, label: LABEL[status], why: [why, ...r.why], hours: status === 'closed' ? null : r.hours });
+  if (r.status === 'closed' || !code || code === '?') return r;
+  if (code === 'n') return { ...set('closed'), why: ['Not allowed in this part of the site.'] };
+  if (r.status === 'unverified') return r;
+  if (code === 'u') return set('unverified', 'The site allows this, but the official map does not say if this exact spot does.');
+  if (code === 's') return set('permit', 'Only for youth or disabled hunters in this part of the site.');
+  if (code === 'p') return r.status === 'permit' ? r : set('permit', 'Needs a site permit in this part of the site.');
+  if (code === 'c') return { ...r, why: ['Needs a permit for this county.', ...r.why] };
+  return r;
+}
+// Hunts share a map answer when the state map lists them together.
+export const MAPPED = { goose: 'duck', waterfowl_youth: 'duck', turkey_youth: 'turkey_spring', deer_youth: 'deer_firearm' };
 
 export const ORDER = { open: 0, permit: 1, unverified: 2, closed: 3 };
 export function search({ sites, activity, weapon, day, seasons, from, sort = 'near', distance }) {

@@ -71,6 +71,23 @@ def rule(texts,depth=0):
     if closed: r['closed']=closed
     if check: r['check']='This site has its own dates, areas or limits for this hunt. Read them below or call before you go.'
     return r
+# Who owns the land, from the state's parcel records where they exist
+BOUNDS=json.load(open('data/raw/sitebounds.json')) if os.path.exists('data/raw/sitebounds.json') else []
+if BOUNDS: json.dump([[b['properties'][k] for k in ('Name','CURRENT_OWNER','MANAGING_AGENCY')] for b in BOUNDS],open('data/owners.json','w'),indent=0)
+OWN=json.load(open('data/owners.json'))
+def owner(slug,name):
+    from match import assign
+    rules=WHO.get(slug,[]); names={n for n,_ in rules}; got={o for n,o,_ in OWN if (n or '').strip() in names and o}
+    if slug=='shawnee-national-forest' or slug in ('oakwood-bottoms-fl','larue-swamp-fl','bluff-lakes-fl','midewin-national-tallgrass-prairie'): return ['Federal','US Forest Service']
+    if slug.endswith('-nwr'): return ['Federal','US Fish and Wildlife Service']
+    if slug.endswith('-fl') or slug.startswith('mississippi-river-pool'): return ['Federal','Army Corps of Engineers']
+    army=any('Army' in o or 'USACOE' in o for o in got); state=any('Illinois Department of Natural' in o or 'Historic Pres' in o for o in got)
+    if army and state: return ['State and federal','Illinois DNR and Army Corps of Engineers']
+    if army: return ['Federal','Army Corps of Engineers, run by Illinois DNR']
+    if state or not got: return ['State' if state or re.search('State|Pheasant Habitat',name) else 'Public','Illinois DNR' if state else 'managed by Illinois DNR']
+    return ['Leased or shared',sorted(got)[0]+', run by Illinois DNR']
+import sys; sys.path.insert(0,'scripts'); from match import assign
+WHO=assign([{'id':k,'mapname':v['mapname'],'name':v['title']} for k,v in raw.items()],[{'Name':n} for n in json.load(open('data/mapnames.json'))])
 sites=[]
 for slug,v in raw.items():
     if not v['title']: continue
@@ -113,6 +130,7 @@ for slug,v in raw.items():
                 r['reviewed']=True
         else: site[k]=val
     if site['center'] and not site['zones']: site['zones']=zones(site['center'][::-1])
+    site['owner']=owner(slug,site['name'])
     i=INFO.get(slug)
     if i:
         site['center']=i['center']; site['mapped']=i['acres']; site['zones']={**zones(i['center'][::-1]),**{k:v for k,v in o.get('zones',{}).items()}}
@@ -121,7 +139,7 @@ for slug,v in raw.items():
             r=site['rules'].get(a)
             if not r or not r['available'] or '?' in codes: continue
             if not set(codes)-{'n','s'}: r['check']='The state hunting map and the site page disagree about this hunt. Call before you go.'; r['disagree']=True
-            elif 'n' in codes: r.setdefault('notes',[]).append('Not allowed in every part of this site. Tap your spot on the map to check.')
+            if 'n' in codes and set(codes)-{'n','s'}: r.setdefault('notes',[]).append('Not allowed in every part of this site. Tap your spot on the map to check.')
             if set(codes)-{'n','s'} and set(codes)<={'p','n','s'} and not r.get('permit') and a!='trapping': r['permit']=True; r.setdefault('notes',[]).insert(0,'The state hunting map says a site permit is required.')
     t='South' if slug=='shawnee-national-forest' else turkey(site['county'])
     if t: site['zones']['turkey']=t

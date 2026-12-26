@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import * as g from '../../src/geo.js'; import { sunTimes, clock, ymdOf } from '../../src/sun.js';
-import { evaluate, search } from '../../src/rules.js'; import { totals, seasonYear } from '../../src/stats.js';
+import { evaluate, evaluateSpot, search } from '../../src/rules.js'; import { totals, seasonYear } from '../../src/stats.js';
 const sq = { type: 'Polygon', coordinates: [[[-89, 37], [-88.9, 37], [-88.9, 37.1], [-89, 37.1], [-89, 37]], [[-88.96, 37.04], [-88.94, 37.04], [-88.94, 37.06], [-88.96, 37.06], [-88.96, 37.04]]] };
 test('private land inside public land counts as outside', () => { assert.ok(g.contains(sq, [-88.98, 37.02])); assert.ok(!g.contains(sq, [-88.95, 37.05])); assert.ok(!g.contains(sq, [-89.1, 37.05])); });
 test('distance to the closest boundary is right to a yard', () => { const p = g.destination([-89, 37.02], 90, 91.44); assert.ok(Math.abs(g.edgeDistance(sq, p) - 91.44) < .9); });
@@ -25,3 +25,6 @@ test('dates follow Illinois time', () => assert.equal(ymdOf(new Date('2026-12-26
 
 test('a site with no coordinates still gets an answer', () => { const s = { ...S({ available: true }), center: null }; assert.equal(E(s, 'arch', '2026-10-05'), 'open'); });
 test('an unconfirmed zone still says closed when every zone is closed', () => { assert.equal(E(S({ available: true }, {}), 'duck', '2026-10-01'), 'closed'); });
+
+test('a unit can only make the answer stricter, never looser', () => { const q = { site: S({ available: true }), activity: 'arch', day: '2026-10-05', seasons }, shut = { ...q, day: '2026-09-01' }, odd = { ...q, site: S({ available: null }) }; for (const [c, x] of [['o', 'open'], ['c', 'open'], ['p', 'permit'], ['s', 'permit'], ['n', 'closed'], ['u', 'unverified'], ['?', 'open'], [null, 'open']]) assert.equal(evaluateSpot(q, c).status, x, c); for (const c of 'ocps?') { assert.equal(evaluateSpot(shut, c).status, 'closed'); assert.equal(evaluateSpot(odd, c).status, 'unverified'); } });
+test('hours always say why', () => { const r = evaluate({ site: S({ available: true }), activity: 'duck', day: '2026-11-20', seasons }); assert.equal(r.hours.why, 'Half an hour before sunrise to sunset'); assert.match(evaluate({ site: S({ available: true, closeAt: '1:00 PM' }), activity: 'duck', day: '2026-11-20', seasons }).hours.why, /1:00 PM, set by this site$/); });

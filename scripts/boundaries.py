@@ -50,15 +50,15 @@ def build():
     ALLC=['deer_archery','deer_firearm','deer_muzzle','turkey_spring','turkey_fall_gun','turkey_fall_bow','duck','dove','squirrel','rabbit','pheasant','coyote','furbearer']
     deer=['deer_archery','deer_firearm','deer_muzzle','turkey_spring']
     for f in q(FWS,where="Organization_Name IN ('Crab Orchard National Wildlife Refuge','Cypress Creek National Wildlife Refuge')",outFields='*')['features']:
-        p=f['properties']; crab='Crab' in p['Organization_Name']; n=p['Hunt_Unit_Name']; g=clean(f['geometry'],0.000005); c={}; note=[]
+        crow=0; p=f['properties']; crab='Crab' in p['Organization_Name']; n=p['Hunt_Unit_Name']; g=clean(f['geometry'],0.000005); c={}; note=[]
         if p['Huntable']!='No':
             if crab and n=='Special Permit': c={a:('p' if a in deer else 'n') for a in FIELDS}; note=['Special Hunt Area. Enter only with a Special Hunt Area permit, on its own dates.']
             elif crab and n=='West Hampton': c={a:('p' if a in deer+['duck'] else 'n') for a in FIELDS}; note=['Hampton Unit. Special hunts only. Waterfowl is Wednesday through Sunday, December 23 to January 24.']
-            elif crab: c={a:('o' if a in ALLC else '?') for a in FIELDS}; 
+            elif crab: c={a:('o' if a in ALLC else '?') for a in FIELDS}; crow=1
             else: c={a:'?' for a in FIELDS}; note=['Read the refuge brochure for this unit.']
             if crab and n=='Carterville': c['deer_firearm']='n'; note=['This land is north of Route 13, where firearm deer hunting is closed.']
             if crab and n=='Group Camp': c={a:'?' for a in FIELDS}; note=['Special rules apply at the Group Camp. Check the refuge brochure.']
-        units.append(('crab-orchard-nwr' if crab else 'cypress-creek-nwr',g,dict(site='crab-orchard-nwr' if crab else 'cypress-creek-nwr',unit={'Open':'Open Hunt Area','Special Permit':'Special Hunt Area','West Hampton':'Hampton Unit','Closed':'Closed area'}.get(n,n),hunt='N' if p['Huntable']=='No' else 'Y',quality='good',water=0,src='US Fish and Wildlife Service hunt units, 2025-26',**({'c':c} if c else {}),**({'note':note} if note else {}))))
+        units.append(('crab-orchard-nwr' if crab else 'cypress-creek-nwr',g,dict(site='crab-orchard-nwr' if crab else 'cypress-creek-nwr',unit={'Open':'Open Hunt Area','Special Permit':'Special Hunt Area','West Hampton':'Hampton Unit','Closed':'Closed area'}.get(n,n),hunt='N' if p['Huntable']=='No' else 'Y',quality='good',water=0,src='US Fish and Wildlife Service hunt units, 2025-26',**({'only':1} if crab and n in('Special Permit','West Hampton') else {}),**({'also':['crow']} if crow else {}),**({'c':c} if c else {}),**({'note':note} if note else {}))))
     for f in q(FS,where="forestname LIKE '%Shawnee%'",outFields='*')['features']:
         if 'NON' in f['properties']['ownerclassification'].upper(): continue
         units.append(('shawnee-national-forest',clean(f['geometry'],0.00001),dict(site='shawnee-national-forest',unit='',hunt='Y',quality='good',water=0,src='US Forest Service ownership map')))

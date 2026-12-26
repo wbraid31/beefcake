@@ -1,16 +1,19 @@
 import './style.css';
 import * as store from './store.js'; import * as M from './map.js'; import * as G from './geo.js';
 import { sunTimes, clock, ymdOf, moon } from './sun.js'; import { weather, age } from './weather.js';
-import { evaluate, search, LABEL } from './rules.js'; import { totals, hoursOf, seenIn, seasonYear } from './stats.js';
-import * as T from './tiles.js'; import { $, esc, link, toast, sheet, closeSheet, chips, bind, field, num, pick, note } from './ui.js';
+import { evaluateSpot, search, LABEL } from './rules.js'; import { ART } from './animals.js'; import { totals, hoursOf, seenIn, seasonYear } from './stats.js';
+import * as T from './tiles.js'; import { $, esc, link, toast, sheet, closeSheet, panel, closePanel, panelHeight, setSnap, chips, bind, field, num, pick, note } from './ui.js';
 
 const HOME = [-89.4, 38.75], WARN_YARDS = 100;
-const st = { tab: 'map', pos: null, follow: true, hunt: null, pins: [], wx: null, find: { activity: 'deer_archery', weapon: '', day: '', sort: 'near' }, set: { base: 'sat', hills: false, sound: false, path: false, look: 'auto', wind: '' }, tool: null, scentAt: null };
-const doing = () => st.hunt?.activity || st.find.activity;
-let sites = [], seasons, me, zone = '', audio;
+const st = { tab: 'map', pos: null, follow: true, hunt: null, pins: [], wx: null, find: { activity: 'deer_archery', weapon: '', day: '', sort: 'near', on: false }, sel: null, spot: null, set: { base: 'sat', hills: false, sound: false, path: false, look: 'auto', wind: '' }, tool: null, scentAt: null };
+// The hunt you are on, or the one you filtered for. Nothing until you pick one.
+const doing = () => st.hunt?.activity || (st.find.on ? st.find.activity : null);
+const art = (k, cls = 'art') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true">${ART[k] || ''}</svg>`, artOf = a => art(seasons.activities[a]?.art);
+let sites = [], places, seasons, me, zone = '', audio;
 const today = () => ymdOf(new Date()), here = () => st.pos?.at || null, siteOf = id => sites.find(s => s.id === id);
 const PIN = { stand: ['Stand', 'S'], blind: ['Blind', 'B'], camera: ['Camera', 'C'], sign: ['Sign', '!'], parking: ['Parking', 'P'], depth: ['Water depth', 'W'], crops: ['Crops', 'G'], other: ['Other', '•'] };
 const ANIMALS = ['Buck', 'Doe', 'Fawn', 'Turkey', 'Duck', 'Goose', 'Squirrel', 'Rabbit', 'Coyote', 'Raccoon', 'Fox', 'Bobcat', 'Dove', 'Quail', 'Pheasant', 'Other'];
+const ANIMAL_ART = { Buck: 'deer', Doe: 'deer', Fawn: 'deer', Turkey: 'turkey', Duck: 'duck', Goose: 'goose', Squirrel: 'squirrel', Rabbit: 'rabbit', Coyote: 'coyote', Raccoon: 'raccoon', Dove: 'dove', Pheasant: 'pheasant' };
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const wxText = w => w ? `${w.wind} ${w.speed} mph, ${w.temp}°` : '';
 const saveSet = () => store.save('set', st.set), saveHunt = h => { h.edited = Date.now(); return store.put('hunts', h).catch(() => toast('Could not save. Your phone may be out of space.')); };
@@ -24,32 +27,40 @@ function look() {
 }
 // ---------- map screen ----------
 const ICON = { me: '<path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="5.5"/>', layers: '<path d="m12 3 9 5-9 5-9-5 9-5zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/>', wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 17h7"/>', rule: '<path d="m3 16 13-13 5 5L8 21zM8 11l2 2m1-5 2 2m1-5 2 2"/>' };
-function tools() { $('#tools').innerHTML = [['me', 'Go to my location', st.follow && st.pos], ['layers', 'Map layers and saved maps'], ['wind', 'Wind and scent', !!st.scentAt], ['rule', 'Measure distance', st.tool === 'measure']].map(([k, t, on]) => `<button class="round ${on ? 'on' : ''}" data-tool="${k}" aria-label="${t}"><svg class="ico" viewBox="0 0 24 24">${ICON[k]}</svg></button>`).join(''); }
+function tools() {
+  const topo = st.set.base === 'topo', b = (k, t, on, inner) => `<button class="round ${on ? 'on' : ''}" data-tool="${k}" aria-label="${t}">${inner || `<svg class="ico" viewBox="0 0 24 24">${ICON[k]}</svg>`}</button>`;
+  $('#tools').innerHTML = b('me', 'Go to my location', st.follow && st.pos) + b('topo', topo ? 'Switch to satellite map' : 'Switch to topo map', topo, `<b>${topo ? 'Sat' : 'Topo'}</b>`) + b('layers', 'Map settings and saved maps') + b('wind', 'Wind and scent', !!st.scentAt) + b('rule', 'Measure distance', st.tool === 'measure');
+}
+function chip() {
+  const f = st.find, A = seasons.activities[f.activity], c = $('#chip'); $('#filter').classList.toggle('on', f.on); if (st.tab !== 'map' || !f.on) { c.innerHTML = ''; return; }
+  c.innerHTML = `<button class="fchip" data-act="filter">${artOf(f.activity)}<span>${esc(A.name)}<small>${day(f.day || today())}</small></span></button><button class="fx" data-act="unfilter" aria-label="Clear hunt filter">✕</button>`;
+}
+// Where you are standing. Trouble goes to the top in color. Otherwise it sits quietly above Start hunt.
 function banner() {
-  const top = $('#top'); if (st.tab !== 'map') { top.innerHTML = ''; return; }
+  const top = $('#alert'), put = (cls, inner, attrs = '') => `<button class="where ${cls}" ${attrs}>${inner}</button>`; let quiet = ''; top.innerHTML = '';
+  if (st.tab !== 'map') return; chip();
   if (st.tool === 'measure') { top.innerHTML = `<div class="where"><b>${measured()}</b><span>Tap the map to add points. Tap the ruler to finish.</span></div>`; return; }
-  let html; const at = here(), s = sunTimes(today(), at || HOME), light = Date.now() < s.set ? `Sunrise ${clock(s.rise)}, sunset ${clock(s.set)}` : `Sunset was ${clock(s.set)}`;
-  if (!at) html = `<button class="where" data-act="locate"><b>Beefcake</b><span>${st.gps === 'denied' ? 'Location is off. Tap to see how to turn it on.' : 'Finding your location…'}</span></button>`;
+  const at = here(), s = sunTimes(today(), at || HOME), light = Date.now() < s.set ? `Sunrise ${clock(s.rise)}, sunset ${clock(s.set)}` : `Sunset was ${clock(s.set)}`;
+  if (!at) quiet = put('', st.gps === 'denied' ? '<b>Location is off</b><span>Tap to turn it on</span>' : '<b>Finding you…</b>', 'data-act="locate"');
   else {
-    const { unit, near } = M.locate(at), site = unit && siteOf(unit.properties.site), yd = near / G.YARD, no = unit?.properties.hunt === 'N', close = near < WARN_YARDS * G.YARD;
-    const act = doing(), off = unit && !no && M.codeFor(unit, act) === 'n', what = seasons.activities[act].name.toLowerCase();
-    const name = site ? site.name : 'Not on mapped public land', cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', u = unit?.properties;
-    const line = no ? `No hunting${u.unit ? ` in ${u.unit}` : ' in this area'}` : close ? `${Math.round(yd)} yards from the edge of hunting land` : off ? `${u.unit || 'This unit'}: no ${what}` : u?.unit ? `${u.unit}. ${light}` : light; st.unitHere = unit;
-    html = `<button class="where ${cls}" ${site ? `data-site="${site.id}" data-spot` : ''}><b>${esc(name)}</b><span>${esc(line)}</span></button>`;
-    const z = cls + (unit ? unit.properties.site + unit.properties.unit : ''); if (cls && z !== zone) alarm(cls); zone = z; if (unit) st.wasIn = true; else if (near === Infinity) st.wasIn = false;
+    const { unit, near } = M.locate(at), u = unit?.properties, site = u && siteOf(u.site), yd = near / G.YARD, no = u?.hunt === 'N', close = near < WARN_YARDS * G.YARD, act = doing(), off = unit && !no && act && M.codeFor(unit, act) === 'n';
+    const cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', name = site ? site.name : 'Not on mapped public land';
+    const line = no ? `No hunting${u.unit ? ` in ${u.unit}` : ' in this area'}` : close ? `${Math.round(yd)} yards from the edge of hunting land` : off ? `${u.unit || 'This unit'}: no ${seasons.activities[act].name.toLowerCase()}` : u?.unit || light;
+    const html = put(cls, `<b>${esc(name)}</b><span>${esc(line)}</span>`, site ? `data-site="${site.id}" data-spot` : ''); st.unitHere = unit; if (cls) top.innerHTML = html; else quiet = html;
+    const z = cls + (unit ? u.site + u.unit : ''); if (cls && z !== zone) alarm(cls); zone = z; if (unit) st.wasIn = true; else if (near === Infinity) st.wasIn = false;
   }
-  if (st.wx) html += `<button class="where" data-tool="wind" style="padding:6px 13px"><span>Wind ${esc(wxText(st.wx))}${Date.now() - st.wx.got > 36e5 * 2 ? `, forecast from ${age(st.wx.got)}` : ''}</span></button>`;
-  top.innerHTML = html;
+  if (st.wx) quiet += `<button class="where wx" data-tool="wind"><b>${esc(st.wx.wind)} ${st.wx.speed} mph</b><span>${st.wx.temp}°${Date.now() - st.wx.got > 72e5 ? `, ${age(st.wx.got)}` : ''}</span></button>`;
+  const h = $('#here'); if (h) h.innerHTML = quiet;
 }
 function alarm(kind) { if (!st.set.sound || !audio) return; audio.resume?.(); [0, .28, .56].slice(0, kind === 'out' ? 3 : 2).forEach(t => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = kind === 'out' ? 880 : 620; g.gain.value = .25; o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .18); }); }
 function dock() {
   const d = $('#dock'); d.hidden = st.tab !== 'map'; if (d.hidden) { d.innerHTML = ''; return; }
-  if (!st.hunt) { d.innerHTML = '<button class="go" data-act="start">Start hunt</button><button class="round" style="width:60px;height:60px;border-radius:16px" data-act="pin" aria-label="Drop a pin at my location"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg></button>'; return; }
+  if (!st.hunt) { d.innerHTML = '<div id="here"></div><div class="acts"><button class="go" data-act="start">Start hunt</button><button class="round" style="width:60px;height:60px;border-radius:16px" data-act="pin" aria-label="Drop a pin at my location"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg></button></div>'; return banner(); }
   const h = st.hunt, n = a => h.seen.filter(s => s.a === a).reduce((x, s) => x + s.n, 0), q = quickList();
-  d.innerHTML = `<div class="live"><header><b id="clock">${span(h)}</b><span>${seenIn(h)} seen${h.harvests.length ? `, ${h.harvests.length} taken` : ''}</span></header><div class="quick">${q.map(a => `<button data-see="${a}">${a}<i>${n(a)}</i></button>`).join('')}<button data-act="more">Other<i>+</i></button></div><div class="row"><button class="btn" data-act="harvest">Harvest</button><button class="btn" data-act="details">Details</button><button class="btn dark" data-act="end">End hunt</button></div></div>`;
+  d.innerHTML = `<div id="here"></div><div class="live"><header><b id="clock">${span(h)}</b><span>${seenIn(h)} seen${h.harvests.length ? `, ${h.harvests.length} taken` : ''}</span></header><div class="quick">${q.map(a => `<button data-see="${a}">${art(ANIMAL_ART[a])}${a}<i>${n(a)}</i></button>`).join('')}<button data-act="more">Other<i>+</i></button></div><div class="row"><button class="btn" data-act="harvest">Harvest</button><button class="btn" data-act="details">Details</button><button class="btn dark" data-act="end">End hunt</button></div></div>`; banner();
 }
 const span = h => { const m = Math.floor(hoursOf(h) * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
-const quickList = () => { const g = seasons.activities[st.hunt?.activity || st.find.activity]?.group; return { Waterfowl: ['Duck', 'Goose', 'Coyote'], Turkey: ['Turkey', 'Buck', 'Doe'], 'Small game': ['Squirrel', 'Rabbit', 'Dove'], Furbearers: ['Coyote', 'Raccoon', 'Fox'] }[g] || ['Buck', 'Doe', 'Turkey']; };
+const quickList = () => { const g = seasons.activities[doing() || st.find.activity]?.group; return { Waterfowl: ['Duck', 'Goose', 'Coyote'], Turkey: ['Turkey', 'Buck', 'Doe'], 'Small game': ['Squirrel', 'Rabbit', 'Dove'], Furbearers: ['Coyote', 'Raccoon', 'Fox'] }[g] || ['Buck', 'Doe', 'Turkey']; };
 
 function scent() { const w = windNow(); if (!st.scentAt || w == null) { M.draw('scent', []); return; } M.draw('scent', [{ type: 'Polygon', coordinates: [G.scentCone(st.scentAt, w)] }]); }
 const measured = () => { const p = st.points || []; let d = 0; for (let i = 1; i < p.length; i++) d += G.distance(p[i - 1], p[i]); return p.length > 1 ? G.prettyDistance(d) : 'Measure distance'; };
@@ -64,7 +75,7 @@ function gps() {
   st.watch = navigator.geolocation.watchPosition(p => {
     const first = !st.pos; st.gps = 'ok'; st.pos = { at: [p.coords.longitude, p.coords.latitude], acc: p.coords.accuracy, t: Date.now() };
     if (!me) { const e = document.createElement('div'); e.className = 'me'; me = M.marker(e, st.pos.at); } else me.setLngLat(st.pos.at);
-    if (first) { M.map.jumpTo({ center: st.pos.at, zoom: 14 }); refreshWx(); look(); if (st.tab === 'find') find(); } else if (st.follow && st.tab === 'map') M.map.easeTo({ center: st.pos.at, duration: 400 });
+    if (first) { if (!st.sel) M.map.jumpTo({ center: st.pos.at, zoom: 14 }); refreshWx(); look(); } else if (st.follow && st.tab === 'map') M.map.easeTo({ center: st.pos.at, duration: 400 });
     if (st.hunt && st.set.path && st.pos.acc < 40) { const q = st.hunt.path ||= []; if (!q.length || G.distance(q[q.length - 1], st.pos.at) > 8) { q.push(st.pos.at.map(v => +v.toFixed(6))); saveHunt(st.hunt); drawPath(); } }
     banner(); if (first) tools();
   }, e => { if (e.code === 1) { st.gps = 'denied'; if (!st.pos) banner(); } }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
@@ -75,9 +86,9 @@ let lock; async function awake(on) { try { if (on && !lock && document.visibilit
 // ---------- hunts ----------
 async function startHunt(pin) {
   if (st.hunt) return; const at = pin?.at || here(), loc = at && M.locate(at);
-  const h = { id: store.uid(), start: Date.now(), end: null, at, activity: st.find.activity, site: loc?.unit?.properties.site || null, unit: loc?.unit?.properties.unit || null, stand: pin?.name || '', seen: [], harvests: [], path: [], moon: moon().name, photos: [] };
-  M.showActivity(h.activity); if (st.wx) h.weather = { temp: st.wx.temp, wind: st.wx.wind, speed: st.wx.speed, sky: st.wx.sky };
-  st.hunt = h; await saveHunt(h); await store.save('active', h.id); dock(); toast('Hunt started. Good luck!'); refreshWx(); if (st.set.awake) awake(true);
+  const h = { id: store.uid(), start: Date.now(), end: null, at, activity: doing() || st.find.activity, site: loc?.unit?.properties.site || null, unit: loc?.unit?.properties.unit || null, stand: pin?.name || '', seen: [], harvests: [], path: [], moon: moon().name, photos: [] };
+  if (st.wx) h.weather = { temp: st.wx.temp, wind: st.wx.wind, speed: st.wx.speed, sky: st.wx.sky };
+  st.hunt = h; M.showActivity(doing()); await saveHunt(h); await store.save('active', h.id); dock(); toast('Hunt started. Good luck!'); refreshWx(); if (st.set.awake) awake(true);
 }
 async function endHunt() { const h = st.hunt; if (!h) return; h.end = Date.now(); await saveHunt(h); await store.save('active', null); st.hunt = null; awake(false); dock(); M.draw('path', []); huntSheet(h, true); }
 async function see(a, n = 1, dir = '') { const h = st.hunt, s = { id: store.uid(), a, n, dir, t: Date.now(), at: here() }; h.seen.push(s); await saveHunt(h); dock(); toast(`${n} ${a.toLowerCase()} logged`, async () => { h.seen = h.seen.filter(x => x !== s); await saveHunt(h); dock(); }); }
@@ -133,8 +144,8 @@ function windSheet() {
 async function layerSheet() {
   const areas = await store.all('areas'), x = { base: st.set.base }, s = sheet('Map', `${chips('base', [['sat', 'Satellite'], ['topo', 'Topo']], x.base)}<label class="switch">Terrain shading<input type="checkbox" data-s="hills" ${st.set.hills ? 'checked' : ''}></label><label class="switch">Sound near a boundary<input type="checkbox" data-s="sound" ${st.set.sound ? 'checked' : ''}></label><label class="switch">Record my walking path<input type="checkbox" data-s="path" ${st.set.path ? 'checked' : ''}></label><label class="switch">Keep screen on during hunts<input type="checkbox" data-s="awake" ${st.set.awake ? 'checked' : ''}></label>
   <h3>Look</h3>${chips('look', [['auto', 'Follow daylight'], ['bright', 'Bright'], ['dim', 'Dim']], st.set.look)}<h3>Maps saved for no signal</h3><p><b>${st.offline === 'ready' ? 'The app is ready to open with no signal.' : st.offline === 'failed' ? 'The app is not ready for no signal. Open it again with a signal.' : 'Still getting the app ready for no signal. Keep it open.'}</b></p>${areas.length ? areas.map(a => `<div class="item"><b>${esc(a.name)}</b><span class="soft">${a.mb} MB, ${a.ok ? 'ready to use offline' : 'not finished'}</span><div class="row"><button class="btn" data-go="${a.id}">${a.ok ? 'Show' : 'Finish saving'}</button><button class="btn bad" data-drop="${a.id}">Remove</button></div></div>`).join('') : '<p class="soft">None yet. Rules, boundaries, pins and hunts already work offline. Save the map pictures here before you go.</p>'}<div class="row"><button class="btn main" data-here>Save the map on my screen</button></div>
-  <p class="soft">Orange outlines hunting land. Dark areas do not allow the hunt you picked. Red is no hunting. Posted signs always win.</p>`);
-  bind(s, x, () => {}); s.querySelector('[data-chips=base]').addEventListener('click', () => { st.set.base = x.base; saveSet(); M.base(st.set.base, st.set.hills); }); s.querySelector('[data-chips=look]').addEventListener('click', () => { st.set.look = x.look || st.set.look; saveSet(); look(); });
+  <p class="soft">Orange outlines hunting land, and dots mark areas when you zoom out. The area you tap turns bright blue. When you use Find a hunt, colors change: green is open, yellow needs a permit, lavender means check first, red is closed. Shaded red ground never allows hunting. Posted signs always win.</p><p class="soft">Maps: USGS The National Map. Boundaries: Illinois DNR, US Fish and Wildlife Service, US Forest Service. Towns: GeoNames (CC BY 4.0). Animal symbols: Microsoft Fluent Emoji (MIT). Forecast: National Weather Service.</p>`);
+  bind(s, x, () => {}); s.querySelector('[data-chips=base]').addEventListener('click', () => { st.set.base = x.base; saveSet(); M.base(st.set.base, st.set.hills); tools(); }); s.querySelector('[data-chips=look]').addEventListener('click', () => { st.set.look = x.look || st.set.look; saveSet(); look(); });
   s.querySelectorAll('[data-s]').forEach(el => el.onchange = () => { st.set[el.dataset.s] = el.checked; saveSet(); if (el.dataset.s === 'hills') M.base(st.set.base, st.set.hills); if (el.dataset.s === 'sound' && el.checked) { audio ||= new (window.AudioContext || window.webkitAudioContext)(); alarm('warn'); } if (el.dataset.s === 'awake') awake(el.checked && !!st.hunt); });
   s.querySelector('[data-here]').onclick = () => { const b = M.map.getBounds(); saveSheet('Map area ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]); };
   s.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const a = areas.find(q => q.id === b.dataset.go); if (!a.ok) return saveSheet(a.name, a.box, a); closeSheet(); st.follow = false; tools(); M.map.fitBounds([[a.box[0], a.box[1]], [a.box[2], a.box[3]]], { padding: 40 }); });
@@ -154,36 +165,68 @@ function saveSheet(name, box, old) {
   };
 }
 // ---------- sites ----------
-const tag = r => `<span class="tag ${r.status}">${LABEL[r.status]}</span>`;
-function spot(unit) {
-  if (!unit) return ''; const p = unit.properties, list = l => Object.keys(seasons.activities).filter(a => l.includes(M.codeFor(unit, a))).map(a => seasons.activities[a].name), say = (t, l) => { const x = list(l); return x.length ? `<p><b>${t}:</b> ${esc(x.join('; '))}</p>` : ''; };
-  return `<h3>This spot${p.unit ? `: ${esc(p.unit)}` : ''}</h3>${p.hunt === 'N' ? '<p><span class="tag closed">No hunting</span></p>' : p.c ? say('Allowed', 'o') + say('County permit', 'c') + say('Site permit', 'p') + say('Youth or disabled hunters only', 's') + say('Not allowed', 'n') : ''}${(p.note || []).map(n => `<p>${esc(n)}</p>`).join('')}<p class="soft">Allowed means in season. Source: ${esc(p.src || 'official map')}.</p>`;
-}
-function siteSheet(id, activity = doing(), d = st.find.day || today(), unit = null) {
-  const s = siteOf(id); if (!s) return; const E = a => evaluate({ site: s, activity: a, day: d, seasons }), r = E(activity), box = M.siteBox(s), acts = Object.entries(seasons.activities);
-  const rule = (a, x) => `${x.why.map(w => `<p>${esc(w)}</p>`).join('')}${x.hours ? `<p><b>Legal hours: ${esc(x.hours.text)}</b></p>` : ''}${x.rule?.notes?.length ? `<ul class="rules">${x.rule.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
-  const el = sheet(s.name, `<p>${tag(r)} <b>${esc(seasons.activities[activity].name)}</b>, ${day(d)}</p>${rule(activity, r)}${spot(unit)}
-  <div class="row"><button class="btn dark" data-show>Show on map</button><button class="btn" data-save>Save offline</button></div><div class="row">${s.phone ? `<a class="btn" style="text-align:center;text-decoration:none" href="tel:${esc(s.phone.replace(/[^\d]/g, ''))}">Call site</a>` : ''}${s.center ? `<a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${s.center[1]},${s.center[0]}">Directions</a>` : ''}</div>
-  <h3>Everything else on ${day(d)}</h3>${acts.filter(([a]) => a !== activity).map(([a, v]) => { const x = E(a); return `<details><summary>${esc(v.name)}${tag(x)}</summary>${rule(a, x)}</details>`; }).join('')}
-  ${s.special ? `<h3>Special hunts</h3><ul class="rules">${s.special.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${s.general.length ? `<h3>Rules for the whole site</h3><ul class="rules">${s.general.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${s.habitat ? `<h3>Habitat</h3><p>${esc(s.habitat)}</p>` : ''}
-  <h3>Check the source</h3><p><a href="${link(s.url)}" target="_blank" rel="noopener">Official site page</a></p>${s.pdf.map((p, i) => `<p><a href="${link(p)}" target="_blank" rel="noopener">Official map or form ${i + 1}</a></p>`).join('')}<p class="soft">Rules checked ${day(s.checked)}, ${s.checked.slice(0, 4)}. ${box ? '' : 'This site shows as a dot because its boundary is not in the app yet. '}Posted signs and site staff overrule this app.</p>`, { sub: esc([s.county && `${s.county}${/count/i.test(s.county) ? '' : ' County'}`, s.acres && `${s.acres} huntable acres`].filter(Boolean).join(', ')) });
-  el.querySelector('[data-show]').onclick = () => { if (!box && !s.center) return toast('This site has no location on file yet.'); closeSheet(); go('map'); st.follow = false; tools(); box ? M.map.fitBounds([[box[0], box[1]], [box[2], box[3]]], { padding: 50, duration: 0 }) : M.map.jumpTo({ center: s.center, zoom: 13 }); };
+const hoursLine = h => h ? `<span class="hrs">${esc(h.text)}${h.why ? `<i>${esc(h.why)}</i>` : ''}</span>` : '';
+const GROUPS = [['open', 'Open now'], ['permit', 'Permit or drawing needed'], ['unverified', 'Check before you go'], ['closed', 'Closed']];
+function pickSite(id, spot) { st.sel = id; st.spot = spot || null; M.paintSites(sites, undefined, id); M.draw('spot', spot ? [{ type: 'Point', coordinates: spot }] : []); }
+function dropSite() { st.sel = null; st.spot = null; st.unit = null; M.paintSites(sites, undefined, null); M.draw('spot', []); if (st.fromList && st.find.on) { st.fromList = false; find(); } }
+// Keep the tapped point in view above the panel.
+function reveal(at) { const y = M.map.project(at).y, room = M.map.getContainer().clientHeight - panelHeight(); if (y > room - 50 || y < 90) M.map.panBy([0, y - (room / 2 + 40)], { duration: 300 }); }
+function showWhole(s) { const b = M.siteBox(s); st.follow = false; tools(); if (b) M.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 150, left: 36, right: 80, bottom: panelHeight() + 24 }, duration: 0, maxZoom: 15 }); else if (s.center) { M.map.jumpTo({ center: s.center, zoom: 12.5 }); reveal(s.center); } }
+function siteSheet(id, { unit = null, at = null, keep = false, fit = false, to } = {}) {
+  const s = siteOf(id); if (!s) return; if (!keep) { st.unit = unit; pickSite(id, at); } else unit = st.unit; const f = st.find, d = f.day || today(), A = seasons.activities, want = doing(), p = unit?.properties, no = p?.hunt === 'N', box = M.siteBox(s);
+  const E = a => evaluateSpot({ site: s, activity: a, day: d, seasons }, unit ? M.codeFor(unit, a) : null), all = Object.keys(A).map(a => ({ a, r: E(a) })).sort((x, y) => (y.a === want) - (x.a === want)), of = k => all.filter(x => x.r.status === k);
+  const rule = x => `${x.why.map(w => `<p>${esc(w)}</p>`).join('')}${x.rule?.notes?.length ? `<ul class="rules">${x.rule.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`, more = x => x.r.why.length || x.r.rule?.notes?.length;
+  const row = x => `<details class="hunt ${x.r.status} ${x.a === want ? 'want' : ''}"><summary>${artOf(x.a)}<span class="nm"><b>${esc(A[x.a].name)}</b>${hoursLine(x.r.hours)}</span>${more(x) ? '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>' : ''}</summary>${rule(x.r)}</details>`;
+  const groups = GROUPS.map(([k, t]) => { const l = of(k); return !l.length ? '' : k === 'closed' ? `<details class="shut"><summary><h3 class="g closed">Closed <em>${l.length}</em></h3><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>${l.map(row).join('')}</details>` : `<h3 class="g ${k}">${t} <em>${l.length}</em></h3>${l.map(row).join('')}`; }).join('');
+  const own = s.owner ? `<p class="own">${esc(s.owner[0])} land, ${esc(s.owner[1])}</p>` : '', count = of('open').length;
+  const spot = unit ? `<div class="spot ${no ? 'no' : ''}"><b>${no ? 'No hunting at this spot' : `This spot: ${esc(p.unit || 'main hunting area')}`}</b>${no ? (p.unit ? `<span>${esc(p.unit)}</span>` : '') : `<span>${count ? `${count} hunt${count === 1 ? '' : 's'} open here ${d === today() ? 'today' : 'on ' + day(d)}` : `Nothing open here ${d === today() ? 'today' : 'on ' + day(d)}`}</span>`}${(p.note || []).map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<div class="spot whole"><span><b>Whole site.</b> Tap a spot on the map for its own rules.</span></div>`;
+  const el = panel(s.name, `<div class="when"><label for="pday">Day</label><input type="date" id="pday" value="${d}"></div>${no ? '<p>Move to another part of the site to see what is open.</p>' : groups}
+  <div class="row"><button class="btn dark" data-save>Save offline</button><button class="btn" data-show>Whole area</button></div><div class="row">${s.phone ? `<a class="btn" href="tel:${esc(s.phone.replace(/[^\d]/g, ''))}">Call site</a>` : ''}${s.center ? `<a class="btn" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?daddr=${s.center[1]},${s.center[0]}">Directions</a>` : ''}</div>
+  ${s.special ? `<h3>Special hunts</h3><ul class="rules">${s.special.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${s.general.length ? `<h3>Rules for the whole site</h3><ul class="rules">${s.general.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<h3>About this area</h3><p>${esc([s.county && `${s.county}${/count/i.test(s.county) ? '' : ' County'}`, s.acres && `${s.acres} huntable acres`].filter(Boolean).join(', '))}</p>${s.habitat ? `<p>${esc(s.habitat)}</p>` : ''}
+  <h3>Check the source</h3><p><a href="${link(s.url)}" target="_blank" rel="noopener noreferrer">Official site page</a></p>${s.pdf.filter(u => !/\/\/(www\.)?fs\.usda\.gov/.test(u)).map((u, i) => `<p><a href="${link(u)}" target="_blank" rel="noopener noreferrer">Official map or form ${i + 1}</a></p>`).join('')}<p class="soft">Rules checked ${day(s.checked)}, ${s.checked.slice(0, 4)}.${p?.src ? ` Boundary: ${esc(p.src)}.` : box ? '' : ' This site shows as a dot because its boundary is not in the app yet.'} Posted signs and site staff overrule this app.</p>`,
+  { sub: own, lead: spot, close: dropSite, keep, to });
+  el.querySelector('#pday').onchange = e => { f.day = e.target.value === today() ? '' : e.target.value; refilter(); siteSheet(id, { keep: true }); };
+  el.querySelector('[data-show]').onclick = () => { if (!box && !s.center) return toast('This site has no location on file yet.'); setSnap('low'); showWhole(s); };
   el.querySelector('[data-save]').onclick = () => { const b = box || (s.center && G.padBox([...s.center, ...s.center], 5000)); b ? saveSheet(s.name, G.padBox(b, 500)) : toast('This site has no location on file yet.'); };
+  if (at && !keep) { st.follow = false; tools(); }
+  if (fit) showWhole(s); else if (at) reveal(at);
 }
-function find() {
-  M.showActivity(st.find.activity);
-  const f = st.find, d = f.day || today(), A = seasons.activities, g = A[f.activity].group, groups = [...new Set(Object.values(A).map(a => a.group))], from = here();
-  if (f.weapon && !A[f.activity].weapons.includes(f.weapon)) f.weapon = '';
-  const res = search({ sites, activity: f.activity, weapon: f.weapon || null, day: d, seasons, from, sort: f.sort, distance: G.distance }), row = x => `<button class="item" data-site="${x.site.id}"><b>${esc(x.site.name)}</b><span class="soft">${x.miles != null ? `${Math.round(x.miles)} mile${Math.round(x.miles) === 1 ? '' : 's'}` : esc(x.site.county || '')}</span>${tag(x.r)}</button>`;
-  const n = k => res.open.filter(x => x.r.status === k).length, other = [n('permit') && `${n('permit')} by permit or drawing`, n('unverified') && `${n('unverified')} unverified`].filter(Boolean).join(', ');
-  $('#page').innerHTML = `<h1>Find a hunt</h1>${chips('group', groups.map(x => [x, x]), g)}${chips('activity', Object.entries(A).filter(([, a]) => a.group === g).map(([k, a]) => [k, a.name.replace(/^(Deer|Turkey), /, '').replace(/^./, c => c.toUpperCase())]), f.activity)}<div class="two"><div><label for="day">Day</label><input id="day" type="date" value="${d}"></div><div><label for="weapon">Weapon</label><select id="weapon"><option value="">Any</option>${A[f.activity].weapons.map(w => `<option value="${w}" ${w === f.weapon ? 'selected' : ''}>${esc(seasons.weapons[w])}</option>`).join('')}</select></div></div>
-  <div class="head" style="align-items:center"><h2>${n('open') ? `${n('open')} open` : 'Nothing open'}</h2><button class="chip" data-sort>${f.sort === 'near' ? 'Closest first' : 'No permit first'}</button></div>${other ? `<p class="soft">Also listed: ${other}.</p>` : ''}${from ? '' : '<p class="soft">Turn on location to see the closest places first.</p>'}${!res.open.length ? `<p>${esc(res.closed[0]?.r.why[0] || '')}</p>` : ''}${res.open.slice(0, st.showAll ? 999 : 40).map(row).join('')}${res.open.length > 40 && !st.showAll ? '<div class="row"><button class="btn" data-all>Show all</button></div>' : ''}
-  <details><summary>Closed that day<span class="soft">${res.closed.length}</span></summary>${res.closed.slice(0, 250).map(row).join('')}</details><p class="soft">Season dates: ${esc(seasons.year)} state season card. You still need the right license, stamps and permits.</p>`;
-  const P = $('#page'), again = () => { store.save('find', { ...f, day: '' }); st.showAll = false; find(); M.paintSites(sites, Object.fromEntries([...res.open, ...res.closed].map(x => [x.site.id, x.r.status]))); };
-  P.querySelector('[data-chips=group]').onclick = e => { const b = e.target.closest('.chip'); if (b) { f.activity = Object.entries(A).find(([, a]) => a.group === b.dataset.v)[0]; again(); } }; P.querySelector('[data-chips=activity]').onclick = e => { const b = e.target.closest('.chip'); if (b) { f.activity = b.dataset.v; again(); } };
-  $('#day').onchange = e => { f.day = e.target.value; again(); }; $('#weapon').onchange = e => { f.weapon = e.target.value; again(); }; P.querySelector('[data-sort]').onclick = () => { f.sort = f.sort === 'near' ? 'nopermit' : 'near'; again(); }; const all = P.querySelector('[data-all]'); if (all) all.onclick = () => { st.showAll = true; find(); };
-  P.querySelectorAll('.chip.on').forEach(c => { c.parentElement.scrollLeft = c.offsetLeft - 60; }); M.paintSites(sites, Object.fromEntries([...res.open, ...res.closed].map(x => [x.site.id, x.r.status])));
+// ---------- hunt filter, on the map ----------
+let found = null;
+function refilter() {
+  const f = st.find; if (f.weapon && !seasons.activities[f.activity].weapons.includes(f.weapon)) f.weapon = '';
+  found = f.on ? search({ sites, activity: f.activity, weapon: f.weapon || null, day: f.day || today(), seasons, from: here(), sort: f.sort, distance: G.distance }) : null;
+  M.paintSites(sites, found ? Object.fromEntries([...found.open, ...found.closed].map(x => [x.site.id, x.r.status])) : {}); M.showActivity(doing()); store.save('find', { ...f, day: '' }); banner();
 }
+function clearFilter() { st.find.on = false; st.fromList = false; if (!st.sel) closePanel(true); refilter(); chip(); }
+function find(keep) {
+  const f = st.find, A = seasons.activities, d = f.day || today(); f.on = true; refilter(); const g = A[f.activity].group, res = found, from = here(), n = k => res.open.filter(x => x.r.status === k).length, row = x => `<button class="item" data-list="${x.site.id}"><b>${esc(x.site.name)}</b><span class="own">${esc(x.site.owner?.[0] || '')}${x.miles != null ? `, ${Math.round(x.miles)} mile${Math.round(x.miles) === 1 ? '' : 's'}` : ''}</span><span class="tag ${x.r.status}">${LABEL[x.r.status]}</span></button>`;
+  const key = `<div class="key"><span><i class="open"></i>${n('open')} open</span><span><i class="permit"></i>${n('permit')} permit</span><span><i class="unverified"></i>${n('unverified')} check</span><span><i class="closed"></i>${res.closed.length} closed</span></div>`;
+  const el = panel('Find a hunt', `<div class="arts" data-pick="group">${Object.entries(seasons.groups).map(([k, a]) => `<button class="${k === g ? 'on' : ''}" aria-pressed="${k === g}" data-v="${k}">${art(a)}${k}</button>`).join('')}</div>
+  <div class="chips wrap" data-pick="activity">${Object.entries(A).filter(([, a]) => a.group === g).map(([k, a]) => `<button class="chip ${k === f.activity ? 'on' : ''}" aria-pressed="${k === f.activity}" data-v="${k}">${esc(a.name.replace(/^(Deer|Turkey), /, '').replace(/^./, c => c.toUpperCase()))}</button>`).join('')}</div>
+  <div class="two"><div><label for="day">Day</label><input id="day" type="date" value="${d}"></div><div><label for="weapon">Weapon</label><select id="weapon"><option value="">Any</option>${A[f.activity].weapons.map(w => `<option value="${w}" ${w === f.weapon ? 'selected' : ''}>${esc(seasons.weapons[w])}</option>`).join('')}</select></div></div>
+  <div class="head mid"><h3>${n('open') ? `${n('open')} open` : 'Nothing open'} for ${esc(A[f.activity].name.toLowerCase())}</h3><button class="chip" data-sort>${f.sort === 'near' ? 'Closest first' : 'No permit first'}</button></div>${from ? '' : '<p class="soft">Turn on location to see the closest places first.</p>'}${!res.open.length ? `<p>${esc(res.closed[0]?.r.why[0] || '')}</p>` : ''}${res.open.slice(0, st.showAll ? 999 : 30).map(row).join('')}${res.open.length > 30 && !st.showAll ? '<div class="row"><button class="btn" data-all>Show all</button></div>' : ''}
+  <details class="shut"><summary><h3 class="g closed">Closed that day <em>${res.closed.length}</em></h3></summary>${res.closed.map(row).join('')}</details><p class="soft">You still need the right license, stamps and permits.</p>`,
+  { lead: key, keep }), again = () => { st.showAll = false; find(true); };
+  el.querySelector('[data-pick=group]').onclick = e => { const b = e.target.closest('button'); if (b) { f.activity = Object.entries(A).find(([, a]) => a.group === b.dataset.v)[0]; again(); } }; el.querySelector('[data-pick=activity]').onclick = e => { const b = e.target.closest('button'); if (b) { f.activity = b.dataset.v; again(); } };
+  $('#day').onchange = e => { f.day = e.target.value === today() ? '' : e.target.value; again(); }; $('#weapon').onchange = e => { f.weapon = e.target.value; again(); }; el.querySelector('[data-sort]').onclick = () => { f.sort = f.sort === 'near' ? 'nopermit' : 'near'; again(); }; const allB = el.querySelector('[data-all]'); if (allB) allB.onclick = () => { st.showAll = true; find(true); };
+  el.querySelectorAll('[data-list]').forEach(b => b.onclick = () => { st.fromList = true; closePanel(true); siteSheet(b.dataset.list, { fit: true, to: 'half' }); });
+}
+// ---------- search ----------
+const plain = t => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/\bmount\b/g, 'mt').replace(/\bsaint\b/g, 'st').trim(); let index;
+function lookFor(text) {
+  index ||= [...sites.map(s => ({ k: 'site', n: s.name, id: s.id, sub: `${s.owner?.[0] || 'Public'} land${s.county ? `, ${s.county}${/count/i.test(s.county) ? '' : ' County'}` : ''}`, at: s.center, w: s.mapped ? 3.5 : 3 })), ...places.towns.map(([n, st8, x, y, p]) => ({ k: 'town', n, sub: `Town, ${{ IL: 'Illinois', MO: 'Missouri', KY: 'Kentucky', IN: 'Indiana', IA: 'Iowa', WI: 'Wisconsin', TN: 'Tennessee' }[st8]}`, at: [x, y], w: 1 + Math.min(1, p / 1e5) + (st8 === 'IL' ? .5 : 0) })), ...places.water.map(([n, x, y, a]) => ({ k: 'water', n, sub: 'Lake or pond', at: [x, y], w: 1 + Math.min(1, a / 10) })), ...places.rivers.map(r => ({ k: 'water', n: r.properties.n, sub: 'River or creek', at: r.geometry.coordinates[0][Math.floor(r.geometry.coordinates[0].length / 2)], w: 1.4 })), ...places.county.map(([n, x, y]) => ({ k: 'county', n: n + ' County', sub: 'Illinois', at: [x, y], w: 1.2 }))].map(x => ({ ...x, p: plain(x.n) }));
+  const pins = st.pins.filter(p => p.name).map(p => ({ k: 'pin', n: p.name, sub: 'Your pin', at: p.at, w: 4, p: plain(p.name) })), q = plain(text), words = q.split(/ +/), from = here() || HOME;
+  if (!q) return sites.filter(s => s.center).map(s => index.find(x => x.id === s.id)).sort((a, b) => G.distance(from, a.at) - G.distance(from, b.at)).slice(0, 6);
+  return [...pins, ...index].map(x => { const t = x.p.split(' '); if (!words.every(w => t.some(y => y.startsWith(w)))) return null; return { ...x, s: x.w + (x.p === q ? 6 : x.p.startsWith(q) ? 3 : 0) - (x.at ? Math.min(2, G.distance(from, x.at) / 4e5) : 1) }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 12);
+}
+function results() {
+  const text = $('#q').value, l = lookFor(text), r = $('#results'); $('#qx').hidden = !text && r.hidden && document.activeElement !== $('#q'); r.hidden = false; document.body.classList.add('searching');
+  r.innerHTML = `${text ? '' : '<p class="soft">Hunting areas near you</p>'}${l.map((x, i) => `<button class="item" data-r="${i}"><b>${esc(x.n)}</b><span class="own">${esc(x.sub)}</span></button>`).join('') || '<p>No match. Try fewer letters.</p>'}`;
+  r.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const x = l[+b.dataset.r]; endSearch(); if (x.k === 'site') { st.fromList = false; closePanel(true); return siteSheet(x.id, { fit: true, to: 'half' }); } closePanel(); st.follow = false; tools(); M.map.jumpTo({ center: x.at, zoom: x.k === 'county' ? 9.5 : x.k === 'pin' ? 16 : x.k === 'water' ? 12.5 : 12 }); });
+}
+function endSearch() { $('#results').hidden = true; $('#q').value = ''; $('#qx').hidden = true; $('#q').blur(); document.body.classList.remove('searching'); }
+$('#q').addEventListener('focus', results); $('#q').addEventListener('input', results); $('#qx').addEventListener('click', endSearch); $('#search').addEventListener('submit', e => { e.preventDefault(); $('#results [data-r]')?.click(); });
 // ---------- my hunts ----------
 async function log() {
   const hunts = (await store.all('hunts')).sort((a, b) => b.start - a.start), t = totals(hunts), last = await store.setting('backup'), max = r => Math.max(...r.map(x => x.rate || 0), .01);
@@ -197,21 +240,23 @@ async function log() {
   P.querySelector('[data-restore]').onchange = async e => { try { const n = await store.restore(JSON.parse(await e.target.files[0].text())); st.pins = await store.all('pins'); drawPins(); toast(`Restored ${n} items.`); log(); } catch (x) { toast(x instanceof SyntaxError ? 'This is not a Beefcake backup file.' : x.message); } };
 }
 // ---------- moving around ----------
-function go(tab) { st.tab = tab; document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); const p = $('#page'); p.hidden = tab === 'map'; $('#tools').hidden = tab !== 'map'; p.scrollTop = 0; if (tab === 'find') find(); if (tab === 'log') log(); banner(); dock(); }
+function go(tab) { st.tab = tab; document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); const p = $('#page'); p.hidden = tab === 'map'; for (const x of ['#tools', '#head', '#top']) $(x).hidden = tab !== 'map'; endSearch(); if (tab !== 'map') closePanel(true), st.sel && dropSite(); p.scrollTop = 0; if (tab === 'log') log(); banner(); dock(); }
 document.addEventListener('click', e => {
   audio?.resume?.(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site, undefined, undefined, 'spot' in d ? st.unitHere : null); if (d.see) return see(d.see);
+  if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site, 'spot' in d ? { unit: st.unitHere, at: here() } : {}); if (d.see) return see(d.see);
   if (d.tool === 'me' || d.act === 'locate') { if (st.gps === 'denied') return sheet('Turn on location', '<p>Beefcake needs your location to show where you are.</p><p><b>iPhone:</b> open Settings, Privacy and Security, Location Services, Safari Websites, then choose While Using the App.</p><p><b>Android:</b> open Settings, Location, App permissions, Chrome, then Allow.</p><p>Then close Beefcake and open it again.</p>'); st.follow = true; if (st.pos) M.map.easeTo({ center: here(), zoom: Math.max(15, M.map.getZoom()) }); else gps(); tools(); }
+  if (d.act === 'filter') { closePanel(true); if (st.sel) { st.fromList = false; dropSite(); } find(); } if (d.act === 'unfilter') clearFilter();
+  if (d.tool === 'topo') { st.set.base = st.set.base === 'topo' ? 'sat' : 'topo'; saveSet(); M.base(st.set.base, st.set.hills); tools(); }
   if (d.tool === 'layers') layerSheet(); if (d.tool === 'wind') windSheet();
   if (d.tool === 'rule') { if (st.rings) { st.rings = null; } else st.tool = st.tool ? null : 'measure'; st.points = []; drawTool(); tools(); banner(); }
   if (d.act === 'start') startHunt(); if (d.act === 'pin') addPin(here()); if (d.act === 'more') moreSheet(); if (d.act === 'harvest') harvestSheet(st.hunt); if (d.act === 'details') huntSheet(st.hunt); if (d.act === 'end') endHunt();
 });
 async function boot() {
   const grab = async f => { const r = await fetch('./data/' + f); if (!r.ok) throw new Error(f); return r.json(); }; let data, area;
-  [sites, seasons, data, area] = await Promise.all([grab('sites.json'), grab('seasons.json'), grab('units.json'), grab('hunt.json')]);
+  [sites, seasons, data, area, places] = await Promise.all(['sites', 'seasons', 'units', 'hunt', 'places'].map(f => grab(f + '.json')));
   Object.assign(st.set, await store.setting('set', {})); Object.assign(st.find, await store.setting('find', {})); st.pins = await store.all('pins'); const act = await store.setting('active'); if (act) st.hunt = await store.get('hunts', act) || null;
-  const view = await store.setting('view', { c: HOME, z: 7 }); look(); M.start({ data, area, activity: doing(), sites, center: view.c, zoom: view.z, onTap: (at, id) => { if (st.tool === 'measure') { (st.points ||= []).push(at); drawTool(); return banner(); } const u = M.locate(at).unit; if (id || (u && M.map.getZoom() > 9)) siteSheet(id || u.properties.site, undefined, undefined, id ? null : u); }, onHold: at => { if (st.tool !== 'measure') addPin(at); } });
-  go('map'); tools(); await M.ready(); M.base(st.set.base, st.set.hills); drawPins(); drawPath();
+  const view = await store.setting('view', { c: HOME, z: 7 }); look(); M.start({ data, area, places, sites, center: view.c, zoom: view.z, onTap: (at, id) => { if (st.tool === 'measure') { (st.points ||= []).push(at); drawTool(); return banner(); } if (!$('#results').hidden) return endSearch(); const u = M.locate(at).unit; if (u && M.map.getZoom() > 8.5) { st.fromList = false; return siteSheet(u.properties.site, { unit: u, at }); } if (id) { st.fromList = false; return siteSheet(id, { fit: M.map.getZoom() < 9 }); } if (st.sel) closePanel(); }, onHold: at => { if (st.tool !== 'measure') addPin(at); } });
+  go('map'); tools(); await M.ready(); M.base(st.set.base, st.set.hills); drawPins(); drawPath(); refilter();
   M.map.on('dragstart', () => { if (st.follow) { st.follow = false; tools(); } }); M.map.on('moveend', () => store.save('view', { c: M.map.getCenter().toArray(), z: M.map.getZoom() }));
   gps(); refreshWx(); if (st.hunt && st.set.awake) awake(true);
   setInterval(() => { const c = $('#clock'); if (c && st.hunt) c.textContent = span(st.hunt); }, 5000); setInterval(() => { look(); banner(); }, 60000); setInterval(refreshWx, 15 * 60000);
