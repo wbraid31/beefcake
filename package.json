@@ -1,0 +1,24 @@
+{
+  "name": "beefcake",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\" && vite build && playwright test",
+    "dev": "vite",
+    "build": "vite build",
+    "data": "python3 scripts/build_data.py",
+    "boundaries": "python3 scripts/boundaries.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
+}

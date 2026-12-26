@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beefcake</title>
+<meta name="description" content="Public land hunting map and hunt log for Illinois">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beefcake">
+<meta name="theme-color" content="#1d2b24">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+<div id="top" aria-live="polite"></div>
+<div id="tools"></div>
+<div id="dock"></div>
+<main id="page" hidden></main>
+<div id="scrim" hidden></div>
+<section id="sheet" role="dialog" aria-modal="false" hidden></section>
+<nav id="nav" aria-label="Main">
+  <button data-tab="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zm0 0v13m6-10v13"/></svg>Map</button>
+  <button data-tab="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>Find a hunt</button>
+  <button data-tab="log"><svg viewBox="0 0 24 24"><path d="M5 3.5h14v17H5zM9 8h6M9 12h6M9 16h3"/></svg>My hunts</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

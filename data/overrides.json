@@ -1,0 +1,702 @@
+{
+ "crab-orchard-nwr": {
+  "name": "Crab Orchard National Wildlife Refuge",
+  "url": "https://www.fws.gov/locations/crab-orchard-national-wildlife-refuge/hunting",
+  "center": [
+   -89.05,
+   37.7
+  ],
+  "phone": "618-997-3344",
+  "address": "6987 Headquarters Rd, Marion, IL 62959",
+  "county": "Williamson",
+  "checked": "2026-12-26",
+  "general": [
+   "These labels are for the Open Hunt Area only. The Special Hunt Area has its own dates, permits and check-in.",
+   "Sign and carry the Open Hunt Area permit brochure. It expires August 31, 2027.",
+   "Refuge entrance fees apply to vehicles and boats.",
+   "Stands and blinds may go up 24 hours before hunting and must show your name or IDNR customer number. Screw-in steps and nails are prohibited.",
+   "Trail cameras, deer drives and flagging trees are prohibited.",
+   "No hunting within 50 yards of parking areas, campgrounds, boat ramps, public roads and listed trails.",
+   "Areas signed \"Area Closed\" are closed to everyone. Posted signs overrule any map."
+  ],
+  "pdf": [
+   "https://www.fws.gov/sites/default/files/documents/2026-07/craborchard_hunt26_11x17-open-area-printer-friendly_0.pdf",
+   "https://www.fws.gov/sites/default/files/documents/2026-07/craborchard_specialhunt26-printere-friendly.pdf"
+  ],
+  "special": [
+   "Special Hunt Area, archery deer: Oct 1 to Nov 15, 2026 and Dec 7, 2026 to Jan 17, 2027. Confirm the November end date with the refuge.",
+   "Special Hunt Area, firearm deer: Nov 20 to 22 and Dec 3 to 6, 2026, by permit.",
+   "Special Hunt Area, muzzleloader: Dec 11 to 13, 2026, by permit.",
+   "Hampton Unit waterfowl: Dec 23, 2026 to Jan 24, 2027, Wednesday through Sunday. No motorized boats."
+  ],
+  "rules": {
+   "deer_archery": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Archery is closed during both firearm deer seasons."
+    ],
+    "closed": [
+     {
+      "from": "2026-11-20",
+      "to": "2026-11-22",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-03",
+      "to": "2026-12-06",
+      "why": "Closed here during firearm deer season."
+     }
+    ]
+   },
+   "deer_firearm": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Closed to firearm deer hunting: west of Division Street and east of Bluegill Bay, all land north of Route 13, and north and west of the Crab Orchard Lake spillway.",
+     "Blaze orange or pink is required."
+    ]
+   },
+   "deer_muzzle": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Check the brochure map for closed areas."
+    ]
+   },
+   "deer_youth": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Closed to firearm deer hunting: west of Division Street and east of Bluegill Bay, all land north of Route 13, and north and west of the Crab Orchard Lake spillway."
+    ]
+   },
+   "deer_late": {
+    "available": null,
+    "text": [
+     "The refuge pages do not list a late winter season."
+    ]
+   },
+   "turkey_spring": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "turkey_youth": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "turkey_fall_gun": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "turkey_fall_bow": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "All archery hunting closes during both firearm deer seasons."
+    ],
+    "closed": [
+     {
+      "from": "2026-11-20",
+      "to": "2026-11-22",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-03",
+      "to": "2026-12-06",
+      "why": "Closed here during firearm deer season."
+     }
+    ]
+   },
+   "duck": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Blinds must be at least 200 yards apart. Water east of North Wolf Creek Road is closed. The Hampton Unit is a separate special hunt.",
+     "Remove boats, decoys and blinds every day."
+    ]
+   },
+   "goose": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Blinds must be at least 200 yards apart. Water east of North Wolf Creek Road is closed. The Hampton Unit is a separate special hunt.",
+     "Remove boats, decoys and blinds every day."
+    ]
+   },
+   "waterfowl_youth": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Blinds must be at least 200 yards apart. Water east of North Wolf Creek Road is closed. The Hampton Unit is a separate special hunt."
+    ]
+   },
+   "dove": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "pheasant": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "crow": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required."
+    ]
+   },
+   "rabbit": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required.",
+     "Rifles and handguns: .22 rimfire or smaller. Black powder up to .40 caliber is allowed."
+    ]
+   },
+   "squirrel": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required.",
+     "Rifles and handguns: .22 rimfire or smaller. Black powder up to .40 caliber is allowed."
+    ]
+   },
+   "coyote": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required.",
+     "Rifles and handguns: .22 rimfire or smaller. Black powder up to .40 caliber is allowed."
+    ]
+   },
+   "furbearer": {
+    "available": true,
+    "text": [
+     "Open hunt area. State seasons and limits apply."
+    ],
+    "notes": [
+     "Approved non-toxic shot is required.",
+     "Rifles and handguns: .22 rimfire or smaller. Black powder up to .40 caliber is allowed."
+    ]
+   }
+  }
+ },
+ "shawnee-national-forest": {
+  "name": "Shawnee National Forest",
+  "url": "https://www.fs.usda.gov/r09/shawnee/recreation/opportunities/hunting-shooting",
+  "center": [
+   -88.75,
+   37.55
+  ],
+  "phone": "618-253-7114",
+  "address": "50 Highway 145 South, Harrisburg, IL 62946",
+  "county": "Several counties",
+  "zones": {
+   "upland": "South",
+   "duck": "South"
+  },
+  "general": [
+   "No hunting in or within 150 yards of a building, campsite, developed recreation site or occupied area.",
+   "Permanent deer stands are not allowed.",
+   "Motor vehicles must stay on Forest development roads.",
+   "Private land is mixed in with the forest. Check the map closely and watch for signs.",
+   "Oakwood Bottoms, LaRue Swamp, Bluff Lakes and Cape Bend have their own pages and rules."
+  ],
+  "rules": {
+   "deer_archery": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "deer_firearm": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "deer_muzzle": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "deer_youth": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "turkey_spring": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "turkey_youth": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "turkey_fall_gun": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "turkey_fall_bow": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "squirrel": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "rabbit": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "pheasant": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "woodcock": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "crow": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "coyote": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "furbearer": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "trapping": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "dove": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "snipe": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": []
+   },
+   "duck": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": [
+     "Wetland areas in the forest have their own closing times and refuge dates."
+    ],
+    "check": "Wetland areas in the forest have their own rules. Open the page for the area you plan to hunt."
+   },
+   "goose": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": [
+     "Wetland areas in the forest have their own closing times and refuge dates."
+    ],
+    "check": "Wetland areas in the forest have their own rules. Open the page for the area you plan to hunt."
+   },
+   "waterfowl_youth": {
+    "available": true,
+    "text": [
+     "State seasons and rules apply on national forest land."
+    ],
+    "notes": [
+     "Wetland areas in the forest have their own closing times and refuge dates."
+    ],
+    "check": "Wetland areas in the forest have their own rules. Open the page for the area you plan to hunt."
+   }
+  }
+ },
+ "jim-edgar-panther-creek-sfwa": {
+  "patch": {
+   "deer_archery": {
+    "check": null,
+    "lead": "The Open Unit is closed to archery during youth firearm deer season, October 10 to 12.",
+    "closed": null
+   },
+   "deer_muzzle": {
+    "check": null,
+    "lead": "Open Unit only.",
+    "permit": true
+   },
+   "deer_youth": {
+    "check": null,
+    "lead": "Open Units only. Names were due at the site office by August 25.",
+    "permit": true
+   },
+   "duck": {
+    "check": null,
+    "lead": "Blinds are drawn at the check station at 5:10 a.m. Field hunting in the Controlled Unit is Monday and Tuesday only.",
+    "permit": true
+   },
+   "goose": {
+    "check": null,
+    "lead": "Blinds are drawn at the check station at 5:10 a.m. Field hunting in the Controlled Unit is Monday and Tuesday only.",
+    "permit": true
+   },
+   "squirrel": {
+    "check": null,
+    "lead": "The Open Unit follows state dates. The Controlled and Quail Units close October 31."
+   },
+   "rabbit": {
+    "check": null,
+    "lead": "Permit needed in the Quail and Controlled Units. The Open Unit follows state rules."
+   },
+   "pheasant": {
+    "check": null,
+    "lead": "Permit needed in the Quail and Controlled Units. The Open Unit follows state rules."
+   },
+   "woodcock": {
+    "check": null,
+    "lead": "Open Unit only, unless you hold a Free Upland Game permit."
+   },
+   "coyote": {
+    "check": null,
+    "closed": [
+     {
+      "from": "2026-11-20",
+      "to": "2026-11-22",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-03",
+      "to": "2026-12-06",
+      "why": "Closed here during firearm deer season."
+     }
+    ]
+   }
+  }
+ },
+ "sangchris-lake-sp": {
+  "patch": {
+   "duck": {
+    "check": null,
+    "lead": "Blinds go by daily drawing. Hunting ends at 1 p.m., except the last 3 days of Canada goose season.",
+    "permit": true,
+    "closeAt": "1:00 PM"
+   },
+   "goose": {
+    "check": null,
+    "lead": "Blinds go by daily drawing. Hunting ends at 1 p.m., except the last 3 days of Canada goose season.",
+    "permit": true,
+    "closeAt": "1:00 PM"
+   },
+   "waterfowl_youth": {
+    "check": null,
+    "lead": "Blinds go by daily drawing.",
+    "permit": true,
+    "closeAt": "1:00 PM"
+   },
+   "rabbit": {
+    "check": null,
+    "lead": "Wednesdays and Saturdays in November and December only, with a Free Upland Game permit.",
+    "permit": true,
+    "only": [
+     {
+      "from": "2026-11-07",
+      "to": "2026-12-31",
+      "why": "Upland hunting here is only in November and December."
+     }
+    ],
+    "closed": [
+     {
+      "from": "2026-11-20",
+      "to": "2026-11-22",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-03",
+      "to": "2026-12-06",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-24",
+      "to": "2026-12-25",
+      "why": "Closed here December 24 and 25."
+     }
+    ]
+   },
+   "pheasant": {
+    "check": null,
+    "lead": "Wednesdays and Saturdays in November and December only, with a Free Upland Game permit.",
+    "permit": true,
+    "only": [
+     {
+      "from": "2026-11-07",
+      "to": "2026-12-31",
+      "why": "Upland hunting here is only in November and December."
+     }
+    ],
+    "closed": [
+     {
+      "from": "2026-11-20",
+      "to": "2026-11-22",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-03",
+      "to": "2026-12-06",
+      "why": "Closed here during firearm deer season."
+     },
+     {
+      "from": "2026-12-24",
+      "to": "2026-12-25",
+      "why": "Closed here December 24 and 25."
+     }
+    ]
+   },
+   "squirrel": {
+    "check": null,
+    "only": [
+     {
+      "from": "2026-09-08",
+      "to": "2026-09-30",
+      "why": "Squirrel season here runs only from the day after Labor Day through September 30."
+     }
+    ]
+   }
+  }
+ },
+ "clinton-lake-sra": {
+  "patch": {
+   "deer_archery": {
+    "check": null,
+    "lead": "The Mascoutin archery area and the Lane and Peninsula day use areas close from October 31 until the Sunday before the first firearm deer season."
+   },
+   "deer_muzzle": {
+    "check": null,
+    "lead": "North Fork Management Unit only.",
+    "permit": true
+   },
+   "deer_youth": {
+    "check": null,
+    "lead": "Only between Friends Creek Road and Route 48. Spots are filled by drawing.",
+    "permit": true
+   },
+   "duck": {
+    "check": null,
+    "lead": "Hunt only posted waterfowl areas. The Salt Creek area is by permit and ends at 1 p.m."
+   },
+   "goose": {
+    "check": null,
+    "lead": "Hunt only posted waterfowl areas. The Salt Creek area is by permit."
+   },
+   "squirrel": {
+    "check": null,
+    "lead": "Rimfire, air rifles and muzzleloaders only north of Davenport Bridge."
+   },
+   "rabbit": {
+    "check": null,
+    "lead": "Shotgun or bow only. Some day use areas close on October 31."
+   },
+   "pheasant": {
+    "check": null,
+    "lead": "Some day use areas close on October 31."
+   },
+   "woodcock": {
+    "check": null,
+    "lead": "Some day use areas close on October 31."
+   }
+  }
+ },
+ "carlyle-lake-sfwa": {
+  "patch": {
+   "deer_archery": {
+    "check": null,
+    "lead": "Some areas close before and during waterfowl season."
+   },
+   "deer_firearm": {
+    "check": null,
+    "lead": "Closed areas: the sub-impoundments, west of the Kaskaskia River, Jim Hawn and East Spillway. The East Fork Unit is by lottery.",
+    "closed": null
+   },
+   "deer_muzzle": {
+    "check": null,
+    "lead": "Closed areas: the sub-impoundments, west of the Kaskaskia River, Jim Hawn and East Spillway. The East Fork Unit is by lottery.",
+    "closed": null
+   },
+   "deer_youth": {
+    "check": null,
+    "lead": "Closed areas: the sub-impoundments, west of the Kaskaskia River, Jim Hawn and East Spillway."
+   },
+   "turkey_spring": {
+    "check": null,
+    "lead": "The East Fork Unit is by lottery."
+   },
+   "turkey_youth": {
+    "check": null
+   },
+   "duck": {
+    "check": null,
+    "lead": "Sub-impoundments: enter after 4:30 a.m., leave by 3 p.m., 25 shells, no motors unless posted."
+   },
+   "goose": {
+    "check": null,
+    "lead": "Sub-impoundments: enter after 4:30 a.m., leave by 3 p.m., 25 shells, no motors unless posted."
+   },
+   "woodcock": {
+    "check": null,
+    "lead": "The sub-impoundments close 7 days before waterfowl season."
+   },
+   "trapping": {
+    "check": null,
+    "lead": "No trapping in the sub-impoundments until regular duck season closes.",
+    "permit": true
+   }
+  }
+ },
+ "rend-lake-sfwa": {
+  "patch": {
+   "deer_archery": {
+    "check": null,
+    "lead": "The refuge is open to archery only October 1 to 31, with sign-in and antlerless first."
+   },
+   "deer_firearm": {
+    "check": null,
+    "lead": "The refuge is closed to firearm deer hunting.",
+    "closed": null
+   },
+   "duck": {
+    "check": null,
+    "lead": "Hunting ends at 1 p.m., except the last 3 days of Canada goose season. Casey Fork stakes are drawn daily. The refuge is closed.",
+    "closeAt": "1:00 PM"
+   },
+   "goose": {
+    "check": null,
+    "lead": "Hunting ends at 1 p.m., except the last 3 days of Canada goose season. Casey Fork stakes are drawn daily. The refuge is closed.",
+    "closeAt": "1:00 PM"
+   },
+   "waterfowl_youth": {
+    "check": null,
+    "lead": "Casey Fork stakes are drawn at 4 a.m. and 9 a.m."
+   },
+   "dove": {
+    "check": null,
+    "lead": "September 1 to 5, hunting ends at 11:30 a.m.",
+    "only": [
+     {
+      "from": "2026-09-01",
+      "to": "2026-09-30",
+      "why": "Dove season here ends September 30."
+     }
+    ]
+   },
+   "trapping": {
+    "check": null,
+    "lead": "Water sets only. No trapping on the refuge."
+   }
+  }
+ },
+ "kinkaid-lake-sfwa": {
+  "patch": {
+   "dove": {
+    "check": null,
+    "lead": "September 1 to 5, hours are noon to 5 p.m."
+   }
+  }
+ }
+}
