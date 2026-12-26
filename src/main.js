@@ -6,6 +6,7 @@ import * as T from './tiles.js'; import { $, esc, link, toast, sheet, closeSheet
 
 const HOME = [-89.4, 38.75], WARN_YARDS = 100;
 const st = { tab: 'map', pos: null, follow: true, hunt: null, pins: [], wx: null, find: { activity: 'deer_archery', weapon: '', day: '', sort: 'near' }, set: { base: 'sat', hills: false, sound: false, path: false, look: 'auto', wind: '' }, tool: null, scentAt: null };
+const doing = () => st.hunt?.activity || st.find.activity;
 let sites = [], seasons, me, zone = '', audio;
 const today = () => ymdOf(new Date()), here = () => st.pos?.at || null, siteOf = id => sites.find(s => s.id === id);
 const PIN = { stand: ['Stand', 'S'], blind: ['Blind', 'B'], camera: ['Camera', 'C'], sign: ['Sign', '!'], parking: ['Parking', 'P'], depth: ['Water depth', 'W'], crops: ['Crops', 'G'], other: ['Other', '•'] };
@@ -31,10 +32,11 @@ function banner() {
   if (!at) html = `<button class="where" data-act="locate"><b>Beefcake</b><span>${st.gps === 'denied' ? 'Location is off. Tap to see how to turn it on.' : 'Finding your location…'}</span></button>`;
   else {
     const { unit, near } = M.locate(at), site = unit && siteOf(unit.properties.site), yd = near / G.YARD, no = unit?.properties.hunt === 'N', close = near < WARN_YARDS * G.YARD;
-    const name = site ? site.name : 'Not on mapped public land', cls = no || (!unit && st.wasIn) ? 'out' : close ? 'warn' : '';
-    const line = no ? 'No hunting in this area' : close ? `${Math.round(yd)} yards from a boundary` : unit?.properties.unit || (unit?.properties.quality === 'check' ? 'Parts may be closed. Check the site map.' : light);
-    html = `<button class="where ${cls}" ${site ? `data-site="${site.id}"` : ''}><b>${esc(name)}</b><span>${esc(line)}</span></button>`;
-    const z = cls + (unit ? unit.properties.site : ''); if (cls && z !== zone) alarm(cls); zone = z; if (unit) st.wasIn = true; else if (near === Infinity) st.wasIn = false;
+    const act = doing(), off = unit && !no && M.codeFor(unit, act) === 'n', what = seasons.activities[act].name.toLowerCase();
+    const name = site ? site.name : 'Not on mapped public land', cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', u = unit?.properties;
+    const line = no ? `No hunting${u.unit ? ` in ${u.unit}` : ' in this area'}` : close ? `${Math.round(yd)} yards from the edge of hunting land` : off ? `${u.unit || 'This unit'}: no ${what}` : u?.unit ? `${u.unit}. ${light}` : light; st.unitHere = unit;
+    html = `<button class="where ${cls}" ${site ? `data-site="${site.id}" data-spot` : ''}><b>${esc(name)}</b><span>${esc(line)}</span></button>`;
+    const z = cls + (unit ? unit.properties.site + unit.properties.unit : ''); if (cls && z !== zone) alarm(cls); zone = z; if (unit) st.wasIn = true; else if (near === Infinity) st.wasIn = false;
   }
   if (st.wx) html += `<button class="where" data-tool="wind" style="padding:6px 13px"><span>Wind ${esc(wxText(st.wx))}${Date.now() - st.wx.got > 36e5 * 2 ? `, forecast from ${age(st.wx.got)}` : ''}</span></button>`;
   top.innerHTML = html;
@@ -74,7 +76,7 @@ let lock; async function awake(on) { try { if (on && !lock && document.visibilit
 async function startHunt(pin) {
   if (st.hunt) return; const at = pin?.at || here(), loc = at && M.locate(at);
   const h = { id: store.uid(), start: Date.now(), end: null, at, activity: st.find.activity, site: loc?.unit?.properties.site || null, unit: loc?.unit?.properties.unit || null, stand: pin?.name || '', seen: [], harvests: [], path: [], moon: moon().name, photos: [] };
-  if (st.wx) h.weather = { temp: st.wx.temp, wind: st.wx.wind, speed: st.wx.speed, sky: st.wx.sky };
+  M.showActivity(h.activity); if (st.wx) h.weather = { temp: st.wx.temp, wind: st.wx.wind, speed: st.wx.speed, sky: st.wx.sky };
   st.hunt = h; await saveHunt(h); await store.save('active', h.id); dock(); toast('Hunt started. Good luck!'); refreshWx(); if (st.set.awake) awake(true);
 }
 async function endHunt() { const h = st.hunt; if (!h) return; h.end = Date.now(); await saveHunt(h); await store.save('active', null); st.hunt = null; awake(false); dock(); M.draw('path', []); huntSheet(h, true); }
@@ -105,7 +107,7 @@ async function huntSheet(h, justEnded) {
   <div class="two">${pick('wWind', 'Wind from', ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], w?.wind)}${num('wTemp', 'Temperature (°F)', w?.temp)}</div>${note('notes', 'Notes', h.notes)}
   ${h.seen.length ? `<h3>Seen</h3><ul class="rules">${h.seen.map(x => `<li>${clock(new Date(x.t))}: ${x.n} ${esc(x.a.toLowerCase())}${x.dir ? `, heading ${esc(x.dir)}` : ''}</li>`).join('')}</ul>` : ''}
   <div class="row">${h.end ? '<button class="btn bad" data-rm>Delete hunt</button>' : ''}<button class="btn main" data-close>Done</button></div>`, { sub: justEnded ? 'Add details now or any time later.' : '', close: () => { urls.forEach(URL.revokeObjectURL); if (st.tab === 'log') log(); dock(); } });
-  bind(s, h, k => { if (k === 'wWind' || k === 'wTemp') { h.weather = { speed: 0, sky: 'Entered by hand', ...h.weather, wind: h.wWind || h.weather?.wind || '', temp: h.wTemp ?? h.weather?.temp ?? null }; delete h.wWind; delete h.wTemp; } saveHunt(h); if (k === 'activity' && !justEnded) huntSheet(h); });
+  bind(s, h, k => { if (k === 'wWind' || k === 'wTemp') { h.weather = { speed: 0, sky: 'Entered by hand', ...h.weather, wind: h.wWind || h.weather?.wind || '', temp: h.wTemp ?? h.weather?.temp ?? null }; delete h.wWind; delete h.wTemp; } saveHunt(h); if (k === 'activity') { M.showActivity(doing()); banner(); if (!justEnded) huntSheet(h); } });
   s.querySelectorAll('[data-hv]').forEach(b => b.onclick = () => harvestSheet(h, h.harvests[+b.dataset.hv], () => huntSheet(h))); s.querySelector('[data-add]').onclick = () => harvestSheet(h, null, () => huntSheet(h));
   s.querySelector('[data-photo]').onchange = async e => { for (const f of e.target.files) { const id = store.uid(); await store.put('photos', { id, blob: await shrink(f) }); (h.photos ||= []).push(id); } await saveHunt(h); huntSheet(h); };
   const rm = s.querySelector('[data-rm]'); if (rm) rm.onclick = async () => { await store.del('hunts', h.id); closeSheet(); if (st.tab === 'log') log(); toast('Hunt deleted', async () => { await store.put('hunts', h); if (st.tab === 'log') log(); }); };
@@ -131,7 +133,7 @@ function windSheet() {
 async function layerSheet() {
   const areas = await store.all('areas'), x = { base: st.set.base }, s = sheet('Map', `${chips('base', [['sat', 'Satellite'], ['topo', 'Topo']], x.base)}<label class="switch">Terrain shading<input type="checkbox" data-s="hills" ${st.set.hills ? 'checked' : ''}></label><label class="switch">Sound near a boundary<input type="checkbox" data-s="sound" ${st.set.sound ? 'checked' : ''}></label><label class="switch">Record my walking path<input type="checkbox" data-s="path" ${st.set.path ? 'checked' : ''}></label><label class="switch">Keep screen on during hunts<input type="checkbox" data-s="awake" ${st.set.awake ? 'checked' : ''}></label>
   <h3>Look</h3>${chips('look', [['auto', 'Follow daylight'], ['bright', 'Bright'], ['dim', 'Dim']], st.set.look)}<h3>Maps saved for no signal</h3>${areas.length ? areas.map(a => `<div class="item"><b>${esc(a.name)}</b><span class="soft">${a.mb} MB, ${a.ok ? 'ready to use offline' : 'not finished'}</span><div class="row"><button class="btn" data-go="${a.id}">${a.ok ? 'Show' : 'Finish saving'}</button><button class="btn bad" data-drop="${a.id}">Remove</button></div></div>`).join('') : '<p class="soft">None yet. Rules, boundaries, pins and hunts already work offline. Save the map pictures here before you go.</p>'}<div class="row"><button class="btn main" data-here>Save the map on my screen</button></div>
-  <p class="soft">Orange is public hunting land. Dashed orange is an approximate outline. Red is no hunting. Posted signs always win.</p>`);
+  <p class="soft">Orange outlines hunting land. Dark areas do not allow the hunt you picked. Red is no hunting. Posted signs always win.</p>`);
   bind(s, x, () => {}); s.querySelector('[data-chips=base]').addEventListener('click', () => { st.set.base = x.base; saveSet(); M.base(st.set.base, st.set.hills); }); s.querySelector('[data-chips=look]').addEventListener('click', () => { st.set.look = x.look || st.set.look; saveSet(); look(); });
   s.querySelectorAll('[data-s]').forEach(el => el.onchange = () => { st.set[el.dataset.s] = el.checked; saveSet(); if (el.dataset.s === 'hills') M.base(st.set.base, st.set.hills); if (el.dataset.s === 'sound' && el.checked) { audio ||= new (window.AudioContext || window.webkitAudioContext)(); alarm('warn'); } if (el.dataset.s === 'awake') awake(el.checked && !!st.hunt); });
   s.querySelector('[data-here]').onclick = () => { const b = M.map.getBounds(); saveSheet('Map area ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]); };
@@ -153,10 +155,14 @@ function saveSheet(name, box, old) {
 }
 // ---------- sites ----------
 const tag = r => `<span class="tag ${r.status}">${LABEL[r.status]}</span>`;
-function siteSheet(id, activity = st.find.activity, d = st.find.day || today()) {
+function spot(unit) {
+  if (!unit) return ''; const p = unit.properties, list = l => Object.keys(seasons.activities).filter(a => l.includes(M.codeFor(unit, a))).map(a => seasons.activities[a].name), say = (t, l) => { const x = list(l); return x.length ? `<p><b>${t}:</b> ${esc(x.join('; '))}</p>` : ''; };
+  return `<h3>This spot${p.unit ? `: ${esc(p.unit)}` : ''}</h3>${p.hunt === 'N' ? '<p><span class="tag closed">No hunting</span></p>' : p.c ? say('Allowed', 'o') + say('County permit', 'c') + say('Site permit', 'p') + say('Youth or disabled hunters only', 's') + say('Not allowed', 'n') : ''}${(p.note || []).map(n => `<p>${esc(n)}</p>`).join('')}<p class="soft">Allowed means in season. Source: ${esc(p.src || 'official map')}.</p>`;
+}
+function siteSheet(id, activity = doing(), d = st.find.day || today(), unit = null) {
   const s = siteOf(id); if (!s) return; const E = a => evaluate({ site: s, activity: a, day: d, seasons }), r = E(activity), box = M.siteBox(s), acts = Object.entries(seasons.activities);
   const rule = (a, x) => `${x.why.map(w => `<p>${esc(w)}</p>`).join('')}${x.hours ? `<p><b>Legal hours: ${esc(x.hours.text)}</b></p>` : ''}${x.rule?.notes?.length ? `<ul class="rules">${x.rule.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
-  const el = sheet(s.name, `<p>${tag(r)} <b>${esc(seasons.activities[activity].name)}</b>, ${day(d)}</p>${rule(activity, r)}
+  const el = sheet(s.name, `<p>${tag(r)} <b>${esc(seasons.activities[activity].name)}</b>, ${day(d)}</p>${rule(activity, r)}${spot(unit)}
   <div class="row"><button class="btn dark" data-show>Show on map</button><button class="btn" data-save>Save offline</button></div><div class="row">${s.phone ? `<a class="btn" style="text-align:center;text-decoration:none" href="tel:${esc(s.phone.replace(/[^\d]/g, ''))}">Call site</a>` : ''}${s.center ? `<a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${s.center[1]},${s.center[0]}">Directions</a>` : ''}</div>
   <h3>Everything else on ${day(d)}</h3>${acts.filter(([a]) => a !== activity).map(([a, v]) => { const x = E(a); return `<details><summary>${esc(v.name)}${tag(x)}</summary>${rule(a, x)}</details>`; }).join('')}
   ${s.special ? `<h3>Special hunts</h3><ul class="rules">${s.special.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${s.general.length ? `<h3>Rules for the whole site</h3><ul class="rules">${s.general.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${s.habitat ? `<h3>Habitat</h3><p>${esc(s.habitat)}</p>` : ''}
@@ -165,6 +171,7 @@ function siteSheet(id, activity = st.find.activity, d = st.find.day || today()) 
   el.querySelector('[data-save]').onclick = () => { const b = box || (s.center && G.padBox([...s.center, ...s.center], 5000)); b ? saveSheet(s.name, G.padBox(b, 500)) : toast('This site has no location on file yet.'); };
 }
 function find() {
+  M.showActivity(st.find.activity);
   const f = st.find, d = f.day || today(), A = seasons.activities, g = A[f.activity].group, groups = [...new Set(Object.values(A).map(a => a.group))], from = here();
   if (f.weapon && !A[f.activity].weapons.includes(f.weapon)) f.weapon = '';
   const res = search({ sites, activity: f.activity, weapon: f.weapon || null, day: d, seasons, from, sort: f.sort, distance: G.distance }), row = x => `<button class="item" data-site="${x.site.id}"><b>${esc(x.site.name)}</b><span class="soft">${x.miles != null ? `${Math.round(x.miles)} mile${Math.round(x.miles) === 1 ? '' : 's'}` : esc(x.site.county || '')}</span>${tag(x.r)}</button>`;
@@ -193,17 +200,17 @@ async function log() {
 function go(tab) { st.tab = tab; document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); const p = $('#page'); p.hidden = tab === 'map'; $('#tools').hidden = tab !== 'map'; p.scrollTop = 0; if (tab === 'find') find(); if (tab === 'log') log(); banner(); dock(); }
 document.addEventListener('click', e => {
   audio?.resume?.(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site); if (d.see) return see(d.see);
+  if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site, undefined, undefined, 'spot' in d ? st.unitHere : null); if (d.see) return see(d.see);
   if (d.tool === 'me' || d.act === 'locate') { if (st.gps === 'denied') return sheet('Turn on location', '<p>Beefcake needs your location to show where you are.</p><p><b>iPhone:</b> open Settings, Privacy and Security, Location Services, Safari Websites, then choose While Using the App.</p><p><b>Android:</b> open Settings, Location, App permissions, Chrome, then Allow.</p><p>Then close Beefcake and open it again.</p>'); st.follow = true; if (st.pos) M.map.easeTo({ center: here(), zoom: Math.max(15, M.map.getZoom()) }); else gps(); tools(); }
   if (d.tool === 'layers') layerSheet(); if (d.tool === 'wind') windSheet();
   if (d.tool === 'rule') { if (st.rings) { st.rings = null; } else st.tool = st.tool ? null : 'measure'; st.points = []; drawTool(); tools(); banner(); }
   if (d.act === 'start') startHunt(); if (d.act === 'pin') addPin(here()); if (d.act === 'more') moreSheet(); if (d.act === 'harvest') harvestSheet(st.hunt); if (d.act === 'details') huntSheet(st.hunt); if (d.act === 'end') endHunt();
 });
 async function boot() {
-  const grab = async f => { const r = await fetch('./data/' + f); if (!r.ok) throw new Error(f); return r.json(); }; let data;
-  [sites, seasons, data] = await Promise.all([grab('sites.json'), grab('seasons.json'), grab('units.json')]);
+  const grab = async f => { const r = await fetch('./data/' + f); if (!r.ok) throw new Error(f); return r.json(); }; let data, area;
+  [sites, seasons, data, area] = await Promise.all([grab('sites.json'), grab('seasons.json'), grab('units.json'), grab('hunt.json')]);
   Object.assign(st.set, await store.setting('set', {})); Object.assign(st.find, await store.setting('find', {})); st.pins = await store.all('pins'); const act = await store.setting('active'); if (act) st.hunt = await store.get('hunts', act) || null;
-  const view = await store.setting('view', { c: HOME, z: 7 }); look(); M.start({ data, sites, center: view.c, zoom: view.z, onTap: (at, id) => { if (st.tool === 'measure') { (st.points ||= []).push(at); drawTool(); return banner(); } const u = M.locate(at).unit; if (id || (u && M.map.getZoom() > 9)) siteSheet(id || u.properties.site); }, onHold: at => { if (st.tool !== 'measure') addPin(at); } });
+  const view = await store.setting('view', { c: HOME, z: 7 }); look(); M.start({ data, area, activity: doing(), sites, center: view.c, zoom: view.z, onTap: (at, id) => { if (st.tool === 'measure') { (st.points ||= []).push(at); drawTool(); return banner(); } const u = M.locate(at).unit; if (id || (u && M.map.getZoom() > 9)) siteSheet(id || u.properties.site, undefined, undefined, id ? null : u); }, onHold: at => { if (st.tool !== 'measure') addPin(at); } });
   go('map'); tools(); await M.ready(); M.base(st.set.base, st.set.hills); drawPins(); drawPath();
   M.map.on('dragstart', () => { if (st.follow) { st.follow = false; tools(); } }); M.map.on('moveend', () => store.save('view', { c: M.map.getCenter().toArray(), z: M.map.getZoom() }));
   gps(); refreshWx(); if (st.hunt && st.set.awake) awake(true);

@@ -1,0 +1,6210 @@
+{
+"alvah-borah-sha": {
+"acres": 88,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.24938,
+38.26422
+],
+"box": [
+-88.25178,
+38.25909,
+-88.24698,
+38.26789
+]
+},
+"anderson-lake-sfwa": {
+"acres": 1904,
+"units": 15,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-90.1902,
+40.20091
+],
+"box": [
+-90.2129,
+40.17728,
+-90.16364,
+40.22456
+]
+},
+"argyle-lake-sp": {
+"acres": 946,
+"units": 11,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-90.78315,
+40.46489
+],
+"box": [
+-90.80783,
+40.44258,
+-90.77345,
+40.47634
+]
+},
+"banner-marsh-sfwa": {
+"acres": 3252,
+"units": 13,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "ns",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "np"
+},
+"center": [
+-89.86976,
+40.52311
+],
+"box": [
+-89.90472,
+40.49551,
+-89.80443,
+40.55594
+]
+},
+"batchtown-sfwa": {
+"acres": 1907,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.68757,
+39.03621
+],
+"box": [
+-90.70495,
+39.00765,
+-90.67447,
+39.06402
+]
+},
+"beall-woods-sp": {
+"acres": 413,
+"units": 6,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-87.829,
+38.35564
+],
+"box": [
+-87.83482,
+38.3482,
+-87.81715,
+38.3627
+]
+},
+"beaver-dam-sp": {
+"acres": 358,
+"units": 16,
+"c": {
+"deer_archery": "os",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "ns",
+"duck": "n",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "np",
+"furbearer": "np",
+"trapping": "n"
+},
+"center": [
+-89.98833,
+39.21158
+],
+"box": [
+-89.99888,
+39.20567,
+-89.95797,
+39.21687
+]
+},
+"big-grand-pierre-glade-sna": {
+"acres": 331,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.4419,
+37.43617
+],
+"box": [
+-88.4509,
+37.42759,
+-88.43117,
+37.44496
+]
+},
+"big-river-sf": {
+"acres": 2741,
+"units": 35,
+"c": {
+"deer_archery": "?o",
+"deer_firearm": "?p",
+"deer_muzzle": "?np",
+"deer_late": "?c",
+"turkey_spring": "?p",
+"turkey_fall_gun": "?c",
+"turkey_fall_bow": "?o",
+"duck": "no",
+"dove": "?no",
+"squirrel": "?o",
+"rabbit": "?o",
+"pheasant": "?o",
+"woodcock": "?o",
+"coyote": "?o",
+"furbearer": "?o",
+"trapping": "?n"
+},
+"center": [
+-90.91141,
+41.00506
+],
+"box": [
+-90.93791,
+40.98932,
+-90.90093,
+41.07007
+]
+},
+"birkbeck-pha": {
+"acres": 81,
+"units": 1,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-88.87064,
+40.20004
+],
+"box": [
+-88.87305,
+40.19635,
+-88.86823,
+40.20372
+]
+},
+"bluff-lakes-fl": {
+"acres": 485,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.35183,
+37.38716
+],
+"box": [
+-89.35897,
+37.37075,
+-89.34542,
+37.40279
+]
+},
+"bradford-pha": {
+"acres": 101,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.73708,
+41.15727
+],
+"box": [
+-89.73966,
+41.15502,
+-89.73467,
+41.1733
+]
+},
+"braidwood-lake-sfwa": {
+"acres": 1385,
+"units": 3,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-88.21537,
+41.21806
+],
+"box": [
+-88.24338,
+41.20223,
+-88.19317,
+41.23412
+]
+},
+"buffalo-prairie-pha": {
+"acres": 298,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-90.05191,
+41.04341
+],
+"box": [
+-90.06144,
+41.04023,
+-90.04239,
+41.04765
+]
+},
+"buffalo-rock-sp": {
+"acres": 193,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.92013,
+41.3255
+],
+"box": [
+-88.93075,
+41.32069,
+-88.91427,
+41.32945
+]
+},
+"burning-star-sfwa": {
+"acres": 4406,
+"units": 23,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "o",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.21939,
+37.86991
+],
+"box": [
+-89.22612,
+37.83354,
+-89.1701,
+37.90628
+]
+},
+"butterfield-trail-sra": {
+"acres": 135,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-87.90253,
+40.74753
+],
+"box": [
+-87.90582,
+40.7408,
+-87.89606,
+40.75461
+]
+},
+"cache-river-sna": {
+"acres": 15660,
+"units": 68,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.98214,
+37.31344
+],
+"box": [
+-89.09041,
+37.28795,
+-88.8751,
+37.41393
+]
+},
+"cahokia-mounds-state-historic-site": {
+"acres": 853,
+"units": 7,
+"c": {
+"deer_archery": "p",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.06455,
+38.64303
+],
+"box": [
+-90.07988,
+38.63704,
+-90.04729,
+38.67353
+]
+},
+"calhoun-point-fl": {
+"acres": 2101,
+"units": 6,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.49564,
+38.94611
+],
+"box": [
+-90.51335,
+38.92483,
+-90.46805,
+38.96764
+]
+},
+"campbell-pond-sha": {
+"acres": 520,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-89.18068,
+37.94346
+],
+"box": [
+-89.18771,
+37.93534,
+-89.16918,
+37.9538
+]
+},
+"cape-bend-sfwa": {
+"acres": 1183,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.46312,
+37.25507
+],
+"box": [
+-89.47155,
+37.24691,
+-89.44863,
+37.29205
+]
+},
+"carlyle-lake-sfwa": {
+"acres": 7342,
+"units": 82,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cnp",
+"deer_muzzle": "cnp",
+"deer_late": "n",
+"turkey_spring": "cnp",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.20314,
+38.83058
+],
+"box": [
+-89.23118,
+38.71624,
+-89.15199,
+38.8548
+]
+},
+"cave-in-rock-sp-kaegi-tract": {
+"acres": 174,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.09807,
+37.47879
+],
+"box": [
+-88.10672,
+37.47337,
+-88.09118,
+37.48417
+]
+},
+"cedar-draper-bluff": {
+"acres": 1270,
+"units": 4,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.01991,
+37.53055
+],
+"box": [
+-89.05425,
+37.51561,
+-89.00002,
+37.54525
+]
+},
+"cedar-glen-sna": {
+"acres": 835,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-91.39258,
+40.36347
+],
+"box": [
+-91.42291,
+40.35397,
+-91.38279,
+40.38094
+]
+},
+"chatsworth-sha": {
+"acres": 238,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.2802,
+40.68542
+],
+"box": [
+-88.28507,
+40.68177,
+-88.25704,
+40.71105
+]
+},
+"chauncey-marsh-np": {
+"acres": 1380,
+"units": 3,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "np",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-87.79884,
+38.85613
+],
+"box": [
+-87.81394,
+38.83408,
+-87.76898,
+38.87591
+]
+},
+"clifton-pha": {
+"acres": 82,
+"units": 1,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-87.89757,
+40.94092
+],
+"box": [
+-87.90007,
+40.9372,
+-87.89508,
+40.94464
+]
+},
+"clinton-lake-sra": {
+"acres": 7123,
+"units": 71,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "nps",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "nos",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-88.8213,
+40.1573
+],
+"box": [
+-88.88485,
+40.1241,
+-88.6601,
+40.23549
+]
+},
+"coffeen-lake-sfwa": {
+"acres": 2187,
+"units": 13,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "np"
+},
+"center": [
+-89.41412,
+39.04686
+],
+"box": [
+-89.42866,
+39.02782,
+-89.38954,
+39.11883
+]
+},
+"copperhead-hollow-sfwa": {
+"acres": 1440,
+"units": 6,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "cp",
+"deer_late": "n",
+"turkey_spring": "cp",
+"turkey_fall_gun": "cp",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "p",
+"furbearer": "p",
+"trapping": "p"
+},
+"center": [
+-90.51761,
+39.08121
+],
+"box": [
+-90.53839,
+39.06493,
+-90.49037,
+39.0941
+]
+},
+"crawford-county-sfwa": {
+"acres": 1102,
+"units": 4,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-87.7131,
+39.09432
+],
+"box": [
+-87.73129,
+39.08532,
+-87.69501,
+39.10011
+]
+},
+"cretaceous-hills-sna": {
+"acres": 265,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "s",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.53071,
+37.2199
+],
+"box": [
+-88.53823,
+37.21471,
+-88.52318,
+37.22602
+]
+},
+"cypress-pond-sna": {
+"acres": 1055,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "c",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.04739,
+37.46227
+],
+"box": [
+-89.05907,
+37.44909,
+-89.02055,
+37.47504
+]
+},
+"deer-pond-sna": {
+"acres": 197,
+"units": 4,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.93783,
+37.43347
+],
+"box": [
+-88.94239,
+37.42588,
+-88.93327,
+37.4413
+]
+},
+"des-plaines-game-propagation-center": {
+"acres": 145,
+"units": 6,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-88.1808,
+41.32808
+],
+"box": [
+-88.1863,
+41.32547,
+-88.17138,
+41.33725
+]
+},
+"des-plaines-sfwa": {
+"acres": 3924,
+"units": 53,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.20994,
+41.38904
+],
+"box": [
+-88.24955,
+41.32525,
+-88.13901,
+41.44312
+]
+},
+"devils-island-swma": {
+"acres": 2754,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "no",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "op"
+},
+"center": [
+-89.41395,
+37.37179
+],
+"box": [
+-89.48169,
+37.32115,
+-89.40739,
+37.37445
+]
+},
+"diamond-hurricane": {
+"acres": 1302,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cp",
+"deer_muzzle": "cp",
+"deer_late": "n",
+"turkey_spring": "cp",
+"turkey_fall_gun": "cp",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.60032,
+39.19317
+],
+"box": [
+-90.61335,
+39.11021,
+-90.59241,
+39.26342
+]
+},
+"donnelley-sfwa-putnam-co-unit": {
+"acres": 234,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.22098,
+41.30841
+],
+"box": [
+-89.23616,
+41.30485,
+-89.21669,
+41.31569
+]
+},
+"donnelley-sfwa": {
+"acres": 323,
+"units": 5,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "s",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.33097,
+41.28856
+],
+"box": [
+-89.33867,
+41.28021,
+-89.32438,
+41.2969
+]
+},
+"double-t-sfwa": {
+"acres": 1887,
+"units": 14,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.11511,
+40.59695
+],
+"box": [
+-90.12169,
+40.58226,
+-90.07739,
+40.61166
+]
+},
+"eagle-creek-sp": {
+"acres": 682,
+"units": 4,
+"c": {
+"deer_archery": "s",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "o",
+"coyote": "n",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.72208,
+39.51461
+],
+"box": [
+-88.73072,
+39.49176,
+-88.69186,
+39.52116
+]
+},
+"edward-r-madigan-sfwa": {
+"acres": 541,
+"units": 16,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "ns",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "ns",
+"trapping": "np"
+},
+"center": [
+-89.39389,
+40.10739
+],
+"box": [
+-89.40492,
+40.10052,
+-89.38308,
+40.12858
+]
+},
+"eldon-hazlet-sra": {
+"acres": 2083,
+"units": 11,
+"c": {
+"deer_archery": "nos",
+"deer_firearm": "ns",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "ns",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "nos",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.32716,
+38.66399
+],
+"box": [
+-89.34839,
+38.64165,
+-89.29988,
+38.68635
+]
+},
+"embarras-river-bottoms-sha": {
+"acres": 1868,
+"units": 6,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "p",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-87.62231,
+38.67121
+],
+"box": [
+-87.65929,
+38.6471,
+-87.60825,
+38.69409
+]
+},
+"ferne-clyffe-sp": {
+"acres": 921,
+"units": 12,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cp",
+"deer_muzzle": "c",
+"deer_late": "cn",
+"turkey_spring": "cp",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-88.99048,
+37.52987
+],
+"box": [
+-89.05425,
+37.50804,
+-88.98142,
+37.54143
+]
+},
+"finfrock-pha": {
+"acres": 375,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-89.09406,
+40.26279
+],
+"box": [
+-89.10599,
+40.25323,
+-89.09136,
+40.27145
+]
+},
+"flag-pond-sna": {
+"acres": 255,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.32021,
+38.71589
+],
+"box": [
+-88.32714,
+38.71029,
+-88.31326,
+38.72182
+]
+},
+"fort-de-chartres-historic-site": {
+"acres": 1020,
+"units": 6,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.15678,
+38.07842
+],
+"box": [
+-90.17956,
+38.07011,
+-90.14311,
+38.08639
+]
+},
+"fort-kaskaskia-historic-site": {
+"acres": 222,
+"units": 4,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.91463,
+37.97255
+],
+"box": [
+-89.92212,
+37.96388,
+-89.90087,
+37.97795
+]
+},
+"fort-massac-sp": {
+"acres": 1266,
+"units": 11,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.69223,
+37.15064
+],
+"box": [
+-88.7081,
+37.13109,
+-88.64689,
+37.16173
+]
+},
+"fox-creek-sfwa": {
+"acres": 2243,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "np",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-88.16198,
+38.59252
+],
+"box": [
+-88.18493,
+38.55453,
+-88.14044,
+38.61993
+]
+},
+"fox-ridge-sp": {
+"acres": 1666,
+"units": 13,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "cn",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "n"
+},
+"center": [
+-88.15828,
+39.40768
+],
+"box": [
+-88.17762,
+39.39008,
+-88.13483,
+39.42503
+]
+},
+"frank-holten-sp": {
+"acres": 265,
+"units": 8,
+"c": {
+"deer_archery": "p",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-90.0978,
+38.59109
+],
+"box": [
+-90.10323,
+38.57924,
+-90.08464,
+38.59403
+]
+},
+"freeman-mine-sha": {
+"acres": 171,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "o",
+"squirrel": "n",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.62967,
+39.43852
+],
+"box": [
+-89.64159,
+39.43259,
+-89.62573,
+39.44352
+]
+},
+"fuller-lake-swma": {
+"acres": 1014,
+"units": 4,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.58616,
+39.03461
+],
+"box": [
+-90.59547,
+39.01391,
+-90.57579,
+39.05516
+]
+},
+"george-s-park-sna": {
+"acres": 82,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.29661,
+41.12203
+],
+"box": [
+-89.29906,
+41.11837,
+-89.29415,
+41.12569
+]
+},
+"giant-city-sp": {
+"acres": 2944,
+"units": 10,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.16934,
+37.59472
+],
+"box": [
+-89.21583,
+37.57524,
+-89.15823,
+37.61429
+]
+},
+"gifford-pha": {
+"acres": 102,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-88.05271,
+40.32542
+],
+"box": [
+-88.05752,
+40.31994,
+-88.05031,
+40.32727
+]
+},
+"glades-swma": {
+"acres": 1414,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.57129,
+39.05976
+],
+"box": [
+-90.58905,
+39.03859,
+-90.55977,
+39.07484
+]
+},
+"goodes-woods-np": {
+"acres": 40,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.9372,
+39.45104
+],
+"box": [
+-89.93958,
+39.4492,
+-89.93483,
+39.45289
+]
+},
+"goose-lake-prairie-sna": {
+"acres": 2976,
+"units": 11,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "ns",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.30461,
+41.36557
+],
+"box": [
+-88.34378,
+41.34481,
+-88.28724,
+41.38629
+]
+},
+"guthrie-cave-lwr": {
+"acres": 81,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.22043,
+37.57363
+],
+"box": [
+-89.225,
+37.57172,
+-89.21596,
+37.57549
+]
+},
+"hallsville-pha": {
+"acres": 84,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-89.09794,
+40.16286
+],
+"box": [
+-89.10044,
+40.15911,
+-89.09548,
+40.16661
+]
+},
+"hamilton-county-sfwa": {
+"acres": 1514,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.39647,
+38.05419
+],
+"box": [
+-88.41529,
+38.03881,
+-88.36901,
+38.06801
+]
+},
+"harry-babe-woodyard-sna": {
+"acres": 1321,
+"units": 4,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-87.5665,
+39.9662
+],
+"box": [
+-87.58572,
+39.94113,
+-87.55533,
+40.00679
+]
+},
+"heidecke-lake-sfwa": {
+"acres": 1296,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.32474,
+41.37367
+],
+"box": [
+-88.35488,
+41.35954,
+-88.31192,
+41.38668
+]
+},
+"henderson-creek-sfwa": {
+"acres": 1517,
+"units": 8,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-90.97775,
+40.89079
+],
+"box": [
+-91.00004,
+40.87851,
+-90.95525,
+40.90275
+]
+},
+"hennepin-canal-state-trail": {
+"acres": 355,
+"units": 19,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "p",
+"duck": "n",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.69263,
+41.37984
+],
+"box": [
+-89.70429,
+41.37279,
+-89.68518,
+41.38674
+]
+},
+"henry-allen-gleason-np": {
+"acres": 112,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.93013,
+40.37821
+],
+"box": [
+-89.93238,
+40.37446,
+-89.92793,
+40.38564
+]
+},
+"herschel-workman-pha": {
+"acres": 135,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-87.92005,
+40.45899
+],
+"box": [
+-87.92477,
+40.43982,
+-87.87048,
+40.46154
+]
+},
+"hidden-springs-sf": {
+"acres": 1007,
+"units": 5,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "cn",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.70989,
+39.30651
+],
+"box": [
+-88.72231,
+39.29566,
+-88.66162,
+39.34259
+]
+},
+"hindsboro-pha": {
+"acres": 86,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-88.07067,
+39.68864
+],
+"box": [
+-88.07712,
+39.68499,
+-88.0677,
+39.69229
+]
+},
+"horseshoe-lake-gabaret-mosenthein-chouteau-islands": {
+"acres": 2180,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.20165,
+38.71877
+],
+"box": [
+-90.20995,
+38.70086,
+-90.13156,
+38.78349
+]
+},
+"horseshoe-lake-sfwa": {
+"acres": 10384,
+"units": 30,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "nop",
+"deer_muzzle": "cn",
+"deer_late": "no",
+"turkey_spring": "cnp",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "nop",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.31849,
+37.1272
+],
+"box": [
+-89.3656,
+37.08868,
+-89.26317,
+37.16413
+]
+},
+"horseshoe-lake-sp-madison-county": {
+"acres": 3200,
+"units": 27,
+"c": {
+"deer_archery": "nop",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.0867,
+38.69032
+],
+"box": [
+-90.11738,
+38.67097,
+-90.00659,
+38.81209
+]
+},
+"illinois-caverns-sna": {
+"acres": 118,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.13536,
+38.23257
+],
+"box": [
+-90.1421,
+38.23074,
+-90.13306,
+38.23802
+]
+},
+"ilo-dillin-sha": {
+"acres": 76,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-89.33861,
+40.36982
+],
+"box": [
+-89.34116,
+40.36778,
+-89.33616,
+40.37522
+]
+},
+"im-canal-st": {
+"acres": 504,
+"units": 17,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-89.03591,
+41.33958
+],
+"box": [
+-89.09725,
+41.31022,
+-88.1025,
+41.50541
+]
+},
+"iroquois-county-swa": {
+"acres": 2704,
+"units": 5,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "n"
+},
+"center": [
+-87.55175,
+40.9976
+],
+"box": [
+-87.59963,
+40.97979,
+-87.54194,
+41.01538
+]
+},
+"jim-edgar-panther-creek-sfwa": {
+"acres": 16222,
+"units": 11,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "np",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.10074,
+39.99537
+],
+"box": [
+-90.17718,
+39.94027,
+-90.03246,
+40.05047
+]
+},
+"johnson-sauk-trail-sra": {
+"acres": 940,
+"units": 16,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.90111,
+41.32232
+],
+"box": [
+-89.90493,
+41.30924,
+-89.87666,
+41.3358
+]
+},
+"jubilee-college-sp": {
+"acres": 2968,
+"units": 15,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-89.80721,
+40.83211
+],
+"box": [
+-89.83719,
+40.81005,
+-89.77814,
+40.85413
+]
+},
+"kankakee-river-sp": {
+"acres": 2091,
+"units": 49,
+"c": {
+"deer_archery": "nos",
+"deer_firearm": "ns",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-87.9458,
+41.16874
+],
+"box": [
+-88.08013,
+41.15685,
+-87.93174,
+41.2395
+]
+},
+"kaskaskia-river-sfwa": {
+"acres": 3368,
+"units": 12,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.86785,
+38.34419
+],
+"box": [
+-89.94298,
+37.98959,
+-89.84996,
+38.34995
+]
+},
+"ken-russell-t-lake-sha": {
+"acres": 195,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.04675,
+41.02815
+],
+"box": [
+-90.05142,
+41.02236,
+-90.04059,
+41.03306
+]
+},
+"kickapoo-sra": {
+"acres": 2549,
+"units": 24,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-87.72107,
+40.17168
+],
+"box": [
+-87.76036,
+40.09839,
+-87.71164,
+40.19169
+]
+},
+"kidd-lake-sna": {
+"acres": 536,
+"units": 4,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "np",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "np"
+},
+"center": [
+-90.17803,
+38.14505
+],
+"box": [
+-90.20857,
+38.13687,
+-90.1687,
+38.15349
+]
+},
+"kinkaid-lake-sfwa": {
+"acres": 3746,
+"units": 29,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-89.42851,
+37.80725
+],
+"box": [
+-89.46585,
+37.768,
+-89.39212,
+37.82811
+]
+},
+"lake-depue-sfwa": {
+"acres": 1027,
+"units": 7,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.329,
+41.3066
+],
+"box": [
+-89.35355,
+41.29335,
+-89.2934,
+41.31982
+]
+},
+"lake-murphysboro-sp": {
+"acres": 935,
+"units": 6,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-89.38251,
+37.78254
+],
+"box": [
+-89.39741,
+37.77187,
+-89.3678,
+37.79312
+]
+},
+"larry-d-closson-sha": {
+"acres": 139,
+"units": 2,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "p",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "no"
+},
+"center": [
+-88.10555,
+39.66432
+],
+"box": [
+-88.11087,
+39.6604,
+-88.10058,
+39.66682
+]
+},
+"lincoln-trail-sp": {
+"acres": 630,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-87.7144,
+39.3496
+],
+"box": [
+-87.733,
+39.33566,
+-87.70281,
+39.36352
+]
+},
+"loda-pha": {
+"acres": 160,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.04618,
+40.52833
+],
+"box": [
+-88.05092,
+40.52465,
+-88.04145,
+40.53198
+]
+},
+"mackinaw-river-sfwa": {
+"acres": 1487,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "nop"
+},
+"center": [
+-89.3193,
+40.56244
+],
+"box": [
+-89.34116,
+40.36778,
+-89.28735,
+40.57463
+]
+},
+"manito-pha": {
+"acres": 78,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.7856,
+40.45908
+],
+"box": [
+-89.78816,
+40.45632,
+-89.78301,
+40.46362
+]
+},
+"marseilles-sfwa": {
+"acres": 2194,
+"units": 10,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.68089,
+41.28826
+],
+"box": [
+-88.70468,
+41.27073,
+-88.66108,
+41.30576
+]
+},
+"marshall-sfwa": {
+"acres": 5447,
+"units": 35,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "cn",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "np",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-89.44192,
+40.95109
+],
+"box": [
+-89.47777,
+40.92971,
+-89.34549,
+41.10745
+]
+},
+"matthiessen-sp": {
+"acres": 1593,
+"units": 37,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.01856,
+41.29994
+],
+"box": [
+-89.06759,
+41.25081,
+-89.01002,
+41.31933
+]
+},
+"mautino-sfwa": {
+"acres": 795,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "o",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-89.73739,
+41.33249
+],
+"box": [
+-89.74713,
+41.31789,
+-89.71899,
+41.34704
+]
+},
+"maxine-loy-lwr": {
+"acres": 212,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.80133,
+38.81511
+],
+"box": [
+-88.80778,
+38.8103,
+-88.79217,
+38.81934
+]
+},
+"mazonia-sfwa": {
+"acres": 2372,
+"units": 23,
+"c": {
+"deer_archery": "?no",
+"deer_firearm": "?n",
+"deer_muzzle": "?n",
+"deer_late": "?n",
+"turkey_spring": "?n",
+"turkey_fall_gun": "?n",
+"turkey_fall_bow": "?n",
+"duck": "?no",
+"dove": "?n",
+"squirrel": "?n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "?n",
+"coyote": "?no",
+"furbearer": "?no",
+"trapping": "np"
+},
+"center": [
+-88.21506,
+41.18021
+],
+"box": [
+-88.28178,
+41.17274,
+-88.20474,
+41.21792
+]
+},
+"meeker-sha": {
+"acres": 67,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.21599,
+39.15855
+],
+"box": [
+-88.21837,
+39.15624,
+-88.21369,
+39.16368
+]
+},
+"meredosia-lake": {
+"acres": 946,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.55793,
+39.86637
+],
+"box": [
+-90.57361,
+39.84796,
+-90.53615,
+39.88499
+]
+},
+"mermet-lake-sfwa": {
+"acres": 1756,
+"units": 30,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "nps",
+"turkey_fall_gun": "cns",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.86072,
+37.26304
+],
+"box": [
+-88.87078,
+37.24453,
+-88.8284,
+37.28159
+]
+},
+"middle-fork-sfwa": {
+"acres": 2662,
+"units": 45,
+"c": {
+"deer_archery": "os",
+"deer_firearm": "ps",
+"deer_muzzle": "ps",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-87.76062,
+40.22037
+],
+"box": [
+-87.80061,
+40.18738,
+-87.73455,
+40.27158
+]
+},
+"milks-grove-pha": {
+"acres": 78,
+"units": 1,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.03996,
+40.92867
+],
+"box": [
+-88.04468,
+40.92621,
+-88.03512,
+40.92997
+]
+},
+"miller-anderson-woods-sna": {
+"acres": 507,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.40664,
+41.2353
+],
+"box": [
+-89.41328,
+41.2252,
+-89.39837,
+41.25254
+]
+},
+"mississippi-river-pool-21": {
+"acres": 9277,
+"units": 11,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "op"
+},
+"center": [
+-91.43045,
+39.9659
+],
+"box": [
+-91.49997,
+39.94413,
+-91.41351,
+40.12715
+]
+},
+"mississippi-river-pool-24": {
+"acres": 3837,
+"units": 9,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "nop"
+},
+"center": [
+-91.13779,
+39.553
+],
+"box": [
+-91.16731,
+39.37808,
+-90.89935,
+39.57818
+]
+},
+"momence-wetlands-lwr": {
+"acres": 498,
+"units": 14,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-87.61719,
+41.16856
+],
+"box": [
+-87.61929,
+41.15937,
+-87.58502,
+41.17772
+]
+},
+"moraine-view-sra": {
+"acres": 1036,
+"units": 54,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "s",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "os",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "p",
+"trapping": "p"
+},
+"center": [
+-88.73805,
+40.40624
+],
+"box": [
+-88.75009,
+40.39892,
+-88.71674,
+40.42485
+]
+},
+"mt-vernon-game-propagation-center": {
+"acres": 652,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.87919,
+38.23845
+],
+"box": [
+-88.89804,
+38.22888,
+-88.86981,
+38.25102
+]
+},
+"nauvoo-sp-max-rowe-unit": {
+"acres": 28,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-91.20364,
+40.61903
+],
+"box": [
+-91.20799,
+40.61708,
+-91.20089,
+40.62045
+]
+},
+"newton-lake-sfwa": {
+"acres": 5187,
+"units": 13,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.27755,
+38.91963
+],
+"box": [
+-88.3241,
+38.87812,
+-88.24054,
+38.96114
+]
+},
+"oakford-sha": {
+"acres": 110,
+"units": 2,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "n"
+},
+"center": [
+-89.94215,
+40.13229
+],
+"box": [
+-89.94834,
+40.12964,
+-89.92767,
+40.13371
+]
+},
+"paul-c-burris-ha": {
+"acres": 374,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-88.08498,
+39.40047
+],
+"box": [
+-88.10204,
+39.39135,
+-88.07827,
+39.40599
+]
+},
+"peabody-river-king-sfwa": {
+"acres": 1662,
+"units": 6,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.83225,
+38.33364
+],
+"box": [
+-89.87156,
+38.31981,
+-89.81589,
+38.34747
+]
+},
+"pekin-lake-sfwa": {
+"acres": 787,
+"units": 10,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-89.64394,
+40.61208
+],
+"box": [
+-89.6589,
+40.58444,
+-89.62268,
+40.62956
+]
+},
+"perdueville-pha": {
+"acres": 291,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-88.20639,
+40.40522
+],
+"box": [
+-88.21364,
+40.38517,
+-88.1939,
+40.4071
+]
+},
+"pere-marquette-sp": {
+"acres": 5282,
+"units": 26,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cp",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "n",
+"coyote": "nop",
+"furbearer": "op",
+"trapping": "p"
+},
+"center": [
+-90.47141,
+38.98547
+],
+"box": [
+-90.55539,
+38.96731,
+-90.44557,
+39.04308
+]
+},
+"piasa-island-swma": {
+"acres": 313,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-90.27969,
+38.93027
+],
+"box": [
+-90.29154,
+38.92618,
+-90.26214,
+38.93424
+]
+},
+"powerton-lake-sfwa": {
+"acres": 848,
+"units": 9,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "o",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.7177,
+40.54823
+],
+"box": [
+-89.72343,
+40.53753,
+-89.70035,
+40.55894
+]
+},
+"prairie-ridge-sna": {
+"acres": 2690,
+"units": 28,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "ps",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.16016,
+38.92105
+],
+"box": [
+-88.25982,
+38.89104,
+-88.15068,
+38.94324
+]
+},
+"pyramid-sra-captain-unit": {
+"acres": 5172,
+"units": 5,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "cn",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-89.54762,
+38.01418
+],
+"box": [
+-89.57507,
+37.99764,
+-89.48875,
+38.03077
+]
+},
+"pyramid-sra-denmark-unit": {
+"acres": 4263,
+"units": 4,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "n",
+"deer_late": "cn",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-89.52827,
+37.9763
+],
+"box": [
+-89.55106,
+37.95447,
+-89.48374,
+37.99843
+]
+},
+"pyramid-sra-east-conant-unit": {
+"acres": 2856,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.41275,
+38.06207
+],
+"box": [
+-89.46823,
+38.01144,
+-89.39879,
+38.07593
+]
+},
+"pyramid-sra-galum-unit": {
+"acres": 2826,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.45878,
+38.0385
+],
+"box": [
+-89.49618,
+38.01765,
+-89.4456,
+38.05962
+]
+},
+"pyramid-sra": {
+"acres": 2838,
+"units": 45,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.38319,
+38.0375
+],
+"box": [
+-89.43693,
+38.00375,
+-89.37199,
+38.04369
+]
+},
+"ralph-clover-sna": {
+"acres": 62,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "o",
+"deer_muzzle": "o",
+"deer_late": "n",
+"turkey_spring": "o",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.40537,
+37.61293
+],
+"box": [
+-89.40768,
+37.60734,
+-89.40307,
+37.6148
+]
+},
+"ramsey-lake-sp": {
+"acres": 1558,
+"units": 18,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.14232,
+39.16657
+],
+"box": [
+-89.14865,
+39.15121,
+-89.11941,
+39.18141
+]
+},
+"randolph-county-sra": {
+"acres": 868,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.81045,
+37.98089
+],
+"box": [
+-89.82109,
+37.96403,
+-89.78868,
+37.99393
+]
+},
+"rauchfuss-hill-sra": {
+"acres": 294,
+"units": 10,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "co",
+"duck": "no",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "no"
+},
+"center": [
+-88.44475,
+37.17258
+],
+"box": [
+-88.48972,
+37.16674,
+-88.43987,
+37.3803
+]
+},
+"ray-norbut-sfwa-dutch-creek-unit": {
+"acres": 407,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-91.02548,
+39.57487
+],
+"box": [
+-91.03031,
+39.56442,
+-91.01141,
+39.57964
+]
+},
+"ray-norbut-sfwa-east-hannibal-unit": {
+"acres": 43,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-91.34889,
+39.72687
+],
+"box": [
+-91.35113,
+39.72399,
+-91.34497,
+39.72939
+]
+},
+"ray-norbut-sfwa": {
+"acres": 1275,
+"units": 7,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.65075,
+39.69098
+],
+"box": [
+-90.65667,
+39.65234,
+-90.61768,
+39.69824
+]
+},
+"red-hills-sp": {
+"acres": 796,
+"units": 10,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-87.84133,
+38.73152
+],
+"box": [
+-87.84703,
+38.71675,
+-87.82514,
+38.74646
+]
+},
+"reds-landing-swma": {
+"acres": 1377,
+"units": 2,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.69977,
+39.16647
+],
+"box": [
+-90.71153,
+39.14093,
+-90.68572,
+39.19198
+]
+},
+"rend-lake-sfwa": {
+"acres": 9891,
+"units": 25,
+"c": {
+"deer_archery": "nop",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.92496,
+38.21079
+],
+"box": [
+-89.02952,
+38.13508,
+-88.90462,
+38.25115
+]
+},
+"revis-hill-prairie-np": {
+"acres": 421,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.84598,
+40.15316
+],
+"box": [
+-89.85733,
+40.14595,
+-89.83351,
+40.16041
+]
+},
+"rice-lake-sfwa": {
+"acres": 4967,
+"units": 26,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "nop",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "no"
+},
+"center": [
+-89.912,
+40.46544
+],
+"box": [
+-89.96002,
+40.43598,
+-89.88851,
+40.49493
+]
+},
+"rip-rap-landing-swma": {
+"acres": 2902,
+"units": 9,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "n",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.76198,
+39.30131
+],
+"box": [
+-90.82056,
+39.26148,
+-90.73396,
+39.3408
+]
+},
+"sahara-woods-sfwa": {
+"acres": 2463,
+"units": 8,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "p",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.66142,
+37.71256
+],
+"box": [
+-88.69619,
+37.69723,
+-88.63861,
+37.72777
+]
+},
+"saline-county-sfwa": {
+"acres": 926,
+"units": 10,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "no",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.39421,
+37.68776
+],
+"box": [
+-88.41516,
+37.68047,
+-88.36026,
+37.72125
+]
+},
+"salt-creek-wma": {
+"acres": 147,
+"units": 4,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "p",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.68753,
+40.22384
+],
+"box": [
+-88.69465,
+40.21883,
+-88.68192,
+40.2293
+]
+},
+"sam-dale-lake-sfwa": {
+"acres": 1182,
+"units": 4,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "np",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.57884,
+38.54179
+],
+"box": [
+-88.60398,
+38.53431,
+-88.56543,
+38.54927
+]
+},
+"sam-parr-sfwa": {
+"acres": 1028,
+"units": 8,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.12101,
+39.02232
+],
+"box": [
+-88.13076,
+39.01072,
+-88.10692,
+39.03802
+]
+},
+"sand-ridge-sf": {
+"acres": 7259,
+"units": 11,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.90307,
+40.38952
+],
+"box": [
+-89.93661,
+40.35832,
+-89.83777,
+40.43597
+]
+},
+"sandy-ford-lwr": {
+"acres": 194,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.89807,
+41.19658
+],
+"box": [
+-88.90322,
+41.19297,
+-88.88874,
+41.20035
+]
+},
+"sangamon-river-ca": {
+"acres": 181,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-89.74118,
+39.91424
+],
+"box": [
+-89.74633,
+39.90624,
+-89.73597,
+39.91667
+]
+},
+"sanganois-sfwa": {
+"acres": 10680,
+"units": 34,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-90.34089,
+40.10628
+],
+"box": [
+-90.38776,
+40.06252,
+-90.26746,
+40.14985
+]
+},
+"sangchris-lake-sp": {
+"acres": 4569,
+"units": 34,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "nos",
+"squirrel": "no",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "n",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.47309,
+39.6229
+],
+"box": [
+-89.53472,
+39.57786,
+-89.43332,
+39.66952
+]
+},
+"saybrook-pha": {
+"acres": 649,
+"units": 1,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-88.54978,
+40.49231
+],
+"box": [
+-88.55506,
+40.45924,
+-88.49779,
+40.5001
+]
+},
+"shelbyville-sfwa-kaskaskia-unit": {
+"acres": 3402,
+"units": 12,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-88.56558,
+39.5634
+],
+"box": [
+-88.72255,
+39.54746,
+-88.51401,
+39.63027
+]
+},
+"shelbyville-sfwa-okaw-unit": {
+"acres": 2629,
+"units": 3,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "o",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-88.70897,
+39.61423
+],
+"box": [
+-88.74342,
+39.57298,
+-88.54407,
+39.64455
+]
+},
+"sibley-pha": {
+"acres": 638,
+"units": 2,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "p"
+},
+"center": [
+-88.39463,
+40.56574
+],
+"box": [
+-88.40406,
+40.55892,
+-88.38519,
+40.57356
+]
+},
+"sielbeck-forest-sna": {
+"acres": 393,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-88.76048,
+37.22597
+],
+"box": [
+-88.76588,
+37.21942,
+-88.75048,
+37.23487
+]
+},
+"siloam-springs-sp": {
+"acres": 3271,
+"units": 9,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "p",
+"trapping": "p"
+},
+"center": [
+-90.91087,
+39.88575
+],
+"box": [
+-90.95507,
+39.86857,
+-90.88376,
+39.90282
+]
+},
+"siloam-springs-state-park-buckhorn-unit": {
+"acres": 2283,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "p",
+"trapping": "p"
+},
+"center": [
+-90.85581,
+39.9126
+],
+"box": [
+-90.87477,
+39.89238,
+-90.8366,
+39.9293
+]
+},
+"siloam-springs-state-park-fall-creek-unit": {
+"acres": 217,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-91.29399,
+39.78697
+],
+"box": [
+-91.30281,
+39.78007,
+-91.28648,
+39.79387
+]
+},
+"skinner-farm-sha": {
+"acres": 100,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.85362,
+37.39831
+],
+"box": [
+-88.85662,
+37.39456,
+-88.84732,
+37.40188
+]
+},
+"snakeden-hollow-sfwa": {
+"acres": 2206,
+"units": 11,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "ns",
+"dove": "nos",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "n",
+"woodcock": "o",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-90.07377,
+41.01496
+],
+"box": [
+-90.09828,
+40.99679,
+-90.05691,
+41.03314
+]
+},
+"sparks-pond-lwr": {
+"acres": 375,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.80672,
+40.40922
+],
+"box": [
+-89.82165,
+40.38187,
+-89.80188,
+40.41265
+]
+},
+"spoon-river-sf": {
+"acres": 1584,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "s",
+"deer_muzzle": "s",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-90.08808,
+40.94296
+],
+"box": [
+-90.10397,
+40.92493,
+-90.06131,
+40.96054
+]
+},
+"spring-lake-sfwa": {
+"acres": 1451,
+"units": 33,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "nop"
+},
+"center": [
+-89.88282,
+40.45946
+],
+"box": [
+-89.90953,
+40.43594,
+-89.80003,
+40.51788
+]
+},
+"starved-rock-sp": {
+"acres": 2713,
+"units": 25,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "nps",
+"deer_muzzle": "np",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.03659,
+41.3181
+],
+"box": [
+-89.06477,
+41.29821,
+-88.93321,
+41.32645
+]
+},
+"stephen-a-forbes-sra": {
+"acres": 2273,
+"units": 12,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "n",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-88.75656,
+38.73177
+],
+"box": [
+-88.78981,
+38.70456,
+-88.74331,
+38.75176
+]
+},
+"stump-lake-wma": {
+"acres": 2805,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "p",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "p",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.55972,
+39.00859
+],
+"box": [
+-90.57476,
+38.97314,
+-90.54558,
+39.0464
+]
+},
+"ten-mile-creek-sfwa": {
+"acres": 6968,
+"units": 20,
+"c": {
+"deer_archery": "nop",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "np",
+"turkey_fall_gun": "np",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "nop",
+"pheasant": "nop",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.76024,
+38.2041
+],
+"box": [
+-88.80039,
+38.05089,
+-88.50135,
+38.25346
+]
+},
+"trail-of-tears-sf": {
+"acres": 4559,
+"units": 11,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-89.3487,
+37.50357
+],
+"box": [
+-89.38015,
+37.4714,
+-89.32174,
+37.53574
+]
+},
+"turkey-bluffs-sfwa": {
+"acres": 2280,
+"units": 2,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "no",
+"furbearer": "no",
+"trapping": "np"
+},
+"center": [
+-89.76059,
+37.88322
+],
+"box": [
+-89.795,
+37.86588,
+-89.73798,
+37.90063
+]
+},
+"union-county-sfwa": {
+"acres": 6086,
+"units": 13,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "cnp",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "nos",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "op"
+},
+"center": [
+-89.37066,
+37.40435
+],
+"box": [
+-89.39411,
+37.36356,
+-89.34853,
+37.45225
+]
+},
+"vesely-wilmington-shrub-prairie-sna": {
+"acres": 342,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.161,
+41.27768
+],
+"box": [
+-88.17001,
+41.27286,
+-88.15152,
+41.28316
+]
+},
+"victoria-pha": {
+"acres": 243,
+"units": 4,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "no",
+"dove": "np",
+"squirrel": "n",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "np"
+},
+"center": [
+-90.10987,
+41.04539
+],
+"box": [
+-90.11722,
+41.03846,
+-90.10257,
+41.04785
+]
+},
+"walnut-point-sp": {
+"acres": 396,
+"units": 9,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "no",
+"trapping": "no"
+},
+"center": [
+-88.04469,
+39.69746
+],
+"box": [
+-88.05918,
+39.68864,
+-88.02608,
+39.70679
+]
+},
+"washington-county-sra": {
+"acres": 886,
+"units": 17,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "p",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "no",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-89.33927,
+38.28387
+],
+"box": [
+-89.36603,
+38.2656,
+-89.33736,
+38.30215
+]
+},
+"wayne-fitzgerrell-sra": {
+"acres": 1662,
+"units": 12,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "no",
+"duck": "n",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.9343,
+38.10904
+],
+"box": [
+-88.94762,
+38.0895,
+-88.9123,
+38.14392
+]
+},
+"weinberg-king-sp-cecil-white-unit": {
+"acres": 33,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "o",
+"turkey_fall_gun": "o",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.95311,
+40.41604
+],
+"box": [
+-90.9556,
+40.41405,
+-90.95083,
+40.41796
+]
+},
+"weinberg-king-sp-scripps-unit": {
+"acres": 747,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "p",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.63372,
+40.09905
+],
+"box": [
+-90.64353,
+40.09218,
+-90.6193,
+40.11007
+]
+},
+"weinberg-king-sp-spunky-bottoms-unit": {
+"acres": 855,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "cn",
+"deer_muzzle": "cn",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-90.55681,
+39.91638
+],
+"box": [
+-90.57323,
+39.90958,
+-90.53827,
+39.92645
+]
+},
+"weinberg-king-sp": {
+"acres": 746,
+"units": 12,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "np",
+"deer_muzzle": "cn",
+"deer_late": "cn",
+"turkey_spring": "cn",
+"turkey_fall_gun": "cn",
+"turkey_fall_bow": "no",
+"duck": "no",
+"dove": "no",
+"squirrel": "no",
+"rabbit": "no",
+"pheasant": "no",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "np",
+"trapping": "np"
+},
+"center": [
+-90.89164,
+40.23007
+],
+"box": [
+-90.91097,
+39.92119,
+-90.55289,
+40.24467
+]
+},
+"weldon-springs-sp-piatt-county-unit": {
+"acres": 772,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "p",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "s",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.61727,
+40.00671
+],
+"box": [
+-88.65041,
+39.98159,
+-88.59842,
+40.0175
+]
+},
+"weldon-springs-sp": {
+"acres": 554,
+"units": 5,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-88.92478,
+40.12157
+],
+"box": [
+-88.93199,
+40.11194,
+-88.90713,
+40.14075
+]
+},
+"whitefield-pha": {
+"acres": 120,
+"units": 1,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-89.50064,
+41.10944
+],
+"box": [
+-89.50552,
+41.10628,
+-89.49577,
+41.11178
+]
+},
+"wildcat-hollow-sha": {
+"acres": 699,
+"units": 3,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "c",
+"turkey_spring": "c",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.61316,
+38.98965
+],
+"box": [
+-88.62536,
+38.98283,
+-88.58959,
+38.99972
+]
+},
+"willow-creek-sha": {
+"acres": 201,
+"units": 3,
+"c": {
+"deer_archery": "n",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "p",
+"pheasant": "p",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "o"
+},
+"center": [
+-87.69346,
+39.72433
+],
+"box": [
+-87.69864,
+39.72057,
+-87.68391,
+39.72814
+]
+},
+"wise-ridge-sna": {
+"acres": 559,
+"units": 4,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "cn",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "no",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "p"
+},
+"center": [
+-88.75964,
+37.59387
+],
+"box": [
+-88.76798,
+37.57824,
+-88.74501,
+37.60019
+]
+},
+"wolf-creek-sp": {
+"acres": 1158,
+"units": 16,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "nps",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "np",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "o",
+"rabbit": "np",
+"pheasant": "np",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "np",
+"trapping": "n"
+},
+"center": [
+-88.67596,
+39.48345
+],
+"box": [
+-88.70929,
+39.45926,
+-88.66788,
+39.51038
+]
+},
+"woodford-sfwa": {
+"acres": 2073,
+"units": 11,
+"c": {
+"deer_archery": "no",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "nos",
+"dove": "n",
+"squirrel": "no",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "no",
+"coyote": "n",
+"furbearer": "no",
+"trapping": "n"
+},
+"center": [
+-89.47406,
+40.8775
+],
+"box": [
+-89.52485,
+40.84903,
+-89.44665,
+40.90618
+]
+},
+"crab-orchard-nwr": {
+"acres": 44050,
+"units": 6,
+"c": {
+"deer_archery": "?op",
+"deer_firearm": "?nop",
+"deer_muzzle": "?op",
+"deer_late": "?n",
+"turkey_spring": "?op",
+"turkey_fall_gun": "?no",
+"turkey_fall_bow": "?no",
+"duck": "?nop",
+"dove": "?no",
+"squirrel": "?no",
+"rabbit": "?no",
+"pheasant": "?no",
+"woodcock": "?n",
+"coyote": "?no",
+"furbearer": "?no",
+"trapping": "?n"
+},
+"center": [
+-89.049,
+37.67871
+],
+"box": [
+-89.16647,
+37.58687,
+-88.9603,
+37.76772
+]
+},
+"cypress-creek-nwr": {
+"acres": 15226,
+"units": 3,
+"c": {
+"deer_archery": "?",
+"deer_firearm": "?",
+"deer_muzzle": "?",
+"deer_late": "?",
+"turkey_spring": "?",
+"turkey_fall_gun": "?",
+"turkey_fall_bow": "?",
+"duck": "?",
+"dove": "?",
+"squirrel": "?",
+"rabbit": "?",
+"pheasant": "?",
+"woodcock": "?",
+"coyote": "?",
+"furbearer": "?",
+"trapping": "?"
+},
+"center": [
+-89.03695,
+37.31529
+],
+"box": [
+-89.27497,
+37.0774,
+-89.02134,
+37.37882
+]
+},
+"shawnee-national-forest": {
+"acres": 285746,
+"units": 1,
+"c": {
+"deer_archery": "?",
+"deer_firearm": "?",
+"deer_muzzle": "?",
+"deer_late": "?",
+"turkey_spring": "?",
+"turkey_fall_gun": "?",
+"turkey_fall_bow": "?",
+"duck": "?",
+"dove": "?",
+"squirrel": "?",
+"rabbit": "?",
+"pheasant": "?",
+"woodcock": "?",
+"coyote": "?",
+"furbearer": "?",
+"trapping": "?"
+},
+"center": [
+-89.27905,
+37.60878
+],
+"box": [
+-89.65937,
+37.15943,
+-88.07497,
+37.87427
+]
+}
+}

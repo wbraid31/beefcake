@@ -9,7 +9,7 @@ An offline-first public land hunting map and hunt log for Illinois, Interstate 8
 | Season dates, animals, weapons | `data/seasons.json` |
 | A site's rules, by hand | `data/overrides.json` |
 | How official wording is read | `scripts/build_data.py` |
-| Boundaries | `scripts/boundaries.py` |
+| Boundaries | `scripts/fetch_state.py`, then `scripts/boundaries.py` (site matching is in `scripts/match.py`) |
 | Colors and sizes | `src/style.css` |
 | Screens and buttons | `src/main.js` |
 | Open, permit, closed or unverified logic | `src/rules.js` |

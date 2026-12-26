@@ -25,6 +25,13 @@ def zoneline(pts):
 # Zone lines follow the highways named by the state. Sites within 4 miles of a line are left unconfirmed.
 UP=zoneline([(39.80,-87.4),(39.79,-88.28),(39.84,-88.95),(39.80,-89.64),(40.20,-89.68),(40.57,-89.64),(40.56,-90.03),(40.55,-90.50),(40.58,-90.97),(40.63,-91.17),(40.63,-91.6)])
 SO=zoneline([(39.46,-87.4),(39.38,-87.75),(39.12,-88.55),(38.97,-89.10),(38.89,-89.40),(38.80,-89.80),(38.53,-89.82),(38.50,-89.95),(38.21,-90.0),(38.05,-90.07),(37.95,-90.2)])
+TS={'alexander','bond','clark','clay','clinton','crawford','edwards','effingham','fayette','franklin','gallatin','hamilton','hardin','jackson','jasper','jefferson','johnson','lawrence','madison','marion','massac','monroe','perry','pope','pulaski','randolph','richland','st. clair','saint clair','saline','union','wabash','washington','wayne','white','williamson'}-{'clark'}
+INFO=json.load(open('data/map_info.json')) if os.path.exists('data/map_info.json') else {}
+def turkey(county):
+    # South zone: Crawford, Jasper, Effingham, Fayette, Bond and Madison counties, and everything south of them (state digest)
+    c=[x.strip().lower() for x in re.split(r',|&| and ',re.sub(r' count(y|ies)','',county or '',flags=re.I)) if x.strip()]
+    if not c: return None
+    k={x in TS for x in c}; return None if len(k)>1 else 'South' if k.pop() else 'North'
 def zones(c):
     z={}
     if not c: return z
@@ -106,6 +113,18 @@ for slug,v in raw.items():
                 r['reviewed']=True
         else: site[k]=val
     if site['center'] and not site['zones']: site['zones']=zones(site['center'][::-1])
+    i=INFO.get(slug)
+    if i:
+        site['center']=i['center']; site['mapped']=i['acres']; site['zones']={**zones(i['center'][::-1]),**{k:v for k,v in o.get('zones',{}).items()}}
+        # Second opinion: the state's hunting map. If it disagrees with the page, the app must not say Open.
+        for a,codes in i['c'].items():
+            r=site['rules'].get(a)
+            if not r or not r['available'] or '?' in codes: continue
+            if not set(codes)-{'n','s'}: r['check']='The state hunting map and the site page disagree about this hunt. Call before you go.'; r['disagree']=True
+            elif 'n' in codes: r.setdefault('notes',[]).append('Not allowed in every part of this site. Tap your spot on the map to check.')
+            if set(codes)-{'n','s'} and set(codes)<={'p','n','s'} and not r.get('permit') and a!='trapping': r['permit']=True; r.setdefault('notes',[]).insert(0,'The state hunting map says a site permit is required.')
+    t='South' if slug=='shawnee-national-forest' else turkey(site['county'])
+    if t: site['zones']['turkey']=t
     sites.append(site)
 # Coverage: Interstate 80 and south. I-80 is traced loosely; sites on the line are kept.
 I80=[(41.47,-91.1),(41.45,-90.4),(41.37,-89.5),(41.33,-89.0),(41.36,-88.5),(41.50,-88.1),(41.58,-87.5)]
@@ -114,7 +133,8 @@ def south(c):
     for (a,b),(d,e) in zip(I80,I80[1:]):
         if b<=lo<=e: return la<=a+(d-a)*(lo-b)/(e-b)+.03
     return la<=41.5
-keep=[s for s in sites if s['center'] is None or south(s['center'])]
+NORTH={'james-pate-philip-sp-heron-woods-sha','fox-river-kendall-county','lost-mound-unit-fl'} # pages list no location, but these are north of I-80
+keep=[s for s in sites if s['id'] not in NORTH and (s['center'] is None or south(s['center']))]
 if __name__=='__main__':
     os.makedirs('public/data',exist_ok=True)
     json.dump(S,open('public/data/seasons.json','w'),separators=(',',':')); json.dump(keep,open('public/data/sites.json','w'),separators=(',',':'),ensure_ascii=False)
@@ -122,4 +142,6 @@ if __name__=='__main__':
     print('all',len(sites),'south of I-80',len(keep),'no location',[s['id'] for s in keep if not s['center']])
     print('zones',Counter(str(s['zones']) for s in keep))
     for a in S['activities']: print(a,Counter('none' if a not in s['rules'] else 'closed' if s['rules'][a]['available'] is False else 'unclear' if s['rules'][a]['available'] is None else 'check' if 'check' in s['rules'][a] else 'permit' if 'permit' in s['rules'][a] else 'open' for s in keep))
+    print('page and map disagree',[(s['id'],a) for s in keep for a,r in s['rules'].items() if r.get('disagree')])
+    print('no turkey zone',[(s['id'],s['county']) for s in keep if 'turkey' not in s['zones']])
     print(os.path.getsize('public/data/sites.json')//1024,'KB')
