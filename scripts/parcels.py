@@ -29,6 +29,7 @@ Ford|{s(6,'rdrF6CgpwvNG5KF2','Parcels/FeatureServer/2')}|OBJECTID|Taxpayer
 Franklin|{s(7,'gb3yKpyyBmugDAn1','Parcel_Franklin/FeatureServer/0')}|OBJECTID|owner1_nam,owner2_nam
 Fulton|{s(7,'O9Z7JkIFFJ6nOIIq','Parcels/FeatureServer/0')}|OBJECTID_12|owner1_nam,owner2_nam|May 2024
 Greene|{s(1,'ivsyBnYvCqD5QZwO','REACH_Parcels_Greene/FeatureServer/2')}|OBJECTID|OwnerName|November 2024
+Grundy|https://maps.grundyco.org/arcgis/rest/services/CountyWebsiteMaps/CountyParcelsBaseLayer_SPIE/MapServer/0|Grundy_Master.SDEDATA.Parcel_Poly.OID|GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname
 Hamilton|{s(3,'49YxBsMNEjT1wN6z','Parcels_Hamilton2/FeatureServer/0')}|OBJECTID|Name1,Name2
 Hancock|{s(6,'BN5dINZZvv0oeIev','Hancock_Parcel/FeatureServer/54')}|OBJECTID|owner1_name,owner2_name
 Henry|{s('','4YineAQdtmx0tv46','Parcel_Henry/FeatureServer/0')}|OBJECTID|owner_name
@@ -61,6 +62,7 @@ Morgan|{s(3,'95PFahBF8eyGEfuc','TaxParcels/FeatureServer/0')}|OBJECTID_1|owner1_
 Peoria|{s('','iPiPjILCMYxPZWTc','Tax_Parcels/FeatureServer/5')}|OBJECTID|owner_name
 Perry|{s(2,'kVhBUtzgRFJZxuuX','Pinckneyville_Enterprise_Boundary/FeatureServer/3')}|OBJECTID_1|owner1_nam|April 2022
 Piatt|{s(9,'OjHfU34Et3kVRT5y','IL_Piatt_County_Parcels_gdb/FeatureServer/0')}|OBJECTID|OWNER|February 2025
+Putnam|{s(6,'Z2F3lckKXNBvWQZU','Parcel/FeatureServer/1')}|OBJECTID|OwnerName
 Randolph|{s(5,'pweYHqdOby1TE9DD','PublishedFabric/FeatureServer/0')}|FID|owner1_nam,owner2_nam
 Rock Island|{s(9,'6FnscPPlUa9DXXOk','Parcels/FeatureServer/0')}|OBJECTID|owner1_name
 Sangamon|https://sangis.co.sangamon.il.us/server/rest/services/SangamonCountyEPL/MapServer/1|OID|Owner1,Owner2

@@ -2,7 +2,7 @@
 // Which counties are covered, and which name fields to read, is in public/data/parcels.json. To add a county, add a line there.
 import { tilesFor, contains, bbox } from './geo.js';
 export const SHOW = 14; // zoom where lines start to show. Farther out there are too many to be useful.
-const Z = 14, STORE = 'beefcake-parcels-v1', KEEP = 400, FRESH = 60 * 864e5, YES = new Map(), busy = new Map(), bad = new Map(); let maps = {}, shapes = [];
+const Z = 14, STORE = 'beefcake-parcels-v1', SAVED = 'beefcake-parcels-saved-v1', KEEP = 400, FRESH = 60 * 864e5, YES = new Map(), busy = new Map(), bad = new Map(); let maps = {}, shapes = [];
 export function setup(list, counties) { maps = list; shapes = counties.map(([name, polys]) => ({ name, geometry: { type: 'MultiPolygon', coordinates: polys }, box: bbox({ type: 'MultiPolygon', coordinates: polys }) })); }
 const inBox = (b, [x, y]) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3], meet = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 export const countyAt = at => shapes.find(s => inBox(s.box, at) && contains(s.geometry, at))?.name || null;
@@ -40,7 +40,7 @@ const slim = (name, m, l) => l.filter(f => f.geometry && /Polygon$/.test(f.geome
 async function square(name, t) {
   const m = maps[name], key = `${name}/${t.z}/${t.x}/${t.y}`; if (YES.has(key)) { const v = YES.get(key); YES.delete(key); YES.set(key, v); return v; } if (busy.has(key)) return busy.get(key); if (bad.get(name) > Date.now()) throw new Error('resting');
   const job = (async () => {
-    const box = !m.nostore && globalThis.caches && await caches.open(STORE).catch(() => null), url = `https://beefcake.local/parcels/${key}`, hit = await box?.match(url), old = hit && await hit.json().catch(() => null); let l;
+    const box = !m.nostore && globalThis.caches && await caches.open(STORE).catch(() => null), url = `https://beefcake.local/parcels/${key}`, hit = await box?.match(url) || (!m.nostore && globalThis.caches && await caches.open(SAVED).then(c => c.match(url)).catch(() => null)), old = hit && await hit.json().catch(() => null); let l;
     if (old && Date.now() - old.at < FRESH) l = old.l; else try { l = slim(name, m, await read(m, t)); box?.put(url, new Response(JSON.stringify({ at: Date.now(), l }))).then(() => box.keys()).then(k => k.length > KEEP && Promise.all(k.slice(0, k.length - KEEP).map(x => box.delete(x)))).catch(() => {}); } catch (e) { if (old) l = old.l; else { bad.set(name, Date.now() + 15000); throw e; } }
     for (const p of l) p.box = bbox(p.geometry); YES.set(key, l); if (YES.size > 90) YES.delete(YES.keys().next().value); return l;
   })(); busy.set(key, job); try { return await job; } finally { busy.delete(key); }
@@ -56,3 +56,15 @@ export async function onScreen(view, onPart) {
 export const sameOwner = (list, p) => p.owner ? list.filter(x => x.county === p.county && x.owner === p.owner) : [p];
 export const stop = () => { turn++; };
 export const parcelAt = (list, at) => list.filter(p => inBox(p.box, at) && contains(p.geometry, at)).sort((a, b) => a.acres - b.acres)[0] || null;
+// ---------- property lines inside a saved map ----------
+export const MOST = 90; // squares in one saved map, so a county's server is never asked for too much
+const squaresIn = box => { const list = shapes.filter(s => maps[s.name] && meet(s.box, box)); return tilesFor(box, Z, Z).flatMap(t => list.filter(s => meet(s.box, edges(t))).map(s => [s.name, t])); }, urlOf = (n, t) => `https://beefcake.local/parcels/${n}/${t.z}/${t.x}/${t.y}`;
+// What a saved map can hold: how many squares, and which counties here do not allow it or have no free map.
+export function plan(box) { const all = squaresIn(box), jobs = all.filter(([n]) => !maps[n].nostore), gaps = shapes.filter(s => meet(s.box, box) && (!maps[s.name] || maps[s.name].nostore)).map(s => s.name); return { jobs, gaps, tooBig: jobs.length > MOST }; }
+export async function keep(box, tick, signal) {
+  const { jobs, tooBig } = plan(box); if (tooBig || !globalThis.caches) return { got: 0, missed: 0, tooBig }; const store = await caches.open(SAVED); let next = 0, got = 0, missed = 0;
+  await Promise.all(Array.from({ length: 3 }, async () => { while (next < jobs.length && !signal?.aborted) { const [n, t] = jobs[next++]; let l = null; for (let go = 0; go < 2 && !l && !signal?.aborted; go++) { try { l = await square(n, t); } catch { bad.delete(n); await new Promise(r => setTimeout(r, 800)); } } if (l) { await store.put(urlOf(n, t), new Response(JSON.stringify({ at: Date.now(), l }))); got++; } else missed++; tick?.(got + missed, jobs.length); } }));
+  return { got, missed, tooBig: false };
+}
+// Remove a saved map's property lines, but keep squares another saved map still needs.
+export async function drop(box, others) { if (!globalThis.caches) return; const need = new Set(others.flatMap(b => squaresIn(b).map(([n, t]) => urlOf(n, t)))), store = await caches.open(SAVED); await Promise.all(squaresIn(box).map(([n, t]) => urlOf(n, t)).filter(u => !need.has(u)).map(u => store.delete(u))); }

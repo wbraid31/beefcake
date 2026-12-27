@@ -180,12 +180,17 @@ function harvestSheet(h, v, back) {
 }
 // Deleting can always be undone for a few seconds.
 async function dropHunt(h, after) { const again = () => { if (st.tab === 'log') { const y = $('#page').scrollTop; log().then(() => { $('#page').scrollTop = y; }); } }; await store.del('hunts', h.id); after?.(); again(); toast('Hunt deleted', async () => { await store.put('hunts', h); again(); }); }
+// One photo, full size, with a way to remove it.
+function photoSheet(h, p, back) {
+  const u = URL.createObjectURL(p.blob), at = h.photos.indexOf(p.id), s = sheet(`Photo ${at + 1} of ${h.photos.length}`, `<img class="whole" src="${u}" alt="Hunt photo ${at + 1}"><div class="row"><button class="btn bad" data-rmphoto>Delete photo</button><button class="btn main" data-back>Back to hunt</button></div>`, { close: () => URL.revokeObjectURL(u) });
+  s.querySelector('[data-back]').onclick = back; s.querySelector('[data-rmphoto]').onclick = async () => { h.photos.splice(at, 1); await saveHunt(h); await store.del('photos', p.id); back(); toast('Photo deleted', async () => { h.photos.splice(at, 0, p.id); await store.put('photos', p); await saveHunt(h); back(); }); };
+}
 async function addPhotos(h, files) { for (const f of files) { const id = store.uid(); await store.put('photos', { id, blob: await shrink(f) }); (h.photos ||= []).push(id); } await saveHunt(h); toast(files.length === 1 ? 'Photo added' : `${files.length} photos added`); }
 async function huntSheet(h, justEnded, back) {
   const wf = seasons.activities[h.activity]?.group === 'Waterfowl', acts = Object.entries(seasons.activities).map(([k, a]) => [k, a.name]), w = h.weather, photos = (await Promise.all((h.photos || []).map(id => store.get('photos', id)))).filter(Boolean), urls = photos.map(p => URL.createObjectURL(p.blob));
   const s = sheet(justEnded === 'typed' ? 'Add a past hunt' : justEnded ? 'Hunt saved' : siteOf(h.site)?.name || 'Hunt', `<div class="nums"><div><b>${span(h)}</b>hours</div><div><b>${seenIn(h)}</b>seen</div></div>
   <div class="big2"><button class="bigbtn harvest" data-add>${art('deer')}Add harvest</button><label class="bigbtn photo-add">${CAMERA}Add photos<input type="file" accept="image/*" multiple data-photo></label></div>
-  ${urls.length ? `<div class="chips">${urls.map(u => `<img class="photo" src="${u}" alt="Hunt photo">`).join('')}</div>` : ''}
+  ${urls.length ? `<div class="chips">${urls.map((u, i) => `<button class="photo" data-see-photo="${i}" aria-label="Open photo ${i + 1}"><img src="${u}" alt="Hunt photo ${i + 1}"></button>`).join('')}</div>` : ''}
   <p>${new Date(h.start).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${h.end ? ` to ${clock(new Date(h.end))}` : ''}</p>${w ? `<p class="soft">${esc(`${w.speed || w.wind !== 'Calm' ? `${w.wind} ${w.speed} mph` : 'Calm'}, ${w.temp}°, ${w.sky}`)}. ${esc(h.moon)}.</p>` : `<p class="soft">Weather was not available. You can add it below.</p>`}
   ${h.harvests.map((v, i) => `<button class="item" data-hv="${i}"><b>${esc(v.animal)}</b><span class="soft">${esc([v.weapon, v.yards && v.yards + ' yards', v.points && v.points + ' points'].filter(Boolean).join(', ') || 'Tap to add details')}</span></button>`).join('')}
   ${h.end ? `<h3>Time</h3><div><div><label for="h-start">Started</label><input id="h-start" type="datetime-local" value="${localTime(h.start)}"></div><div><label for="h-end">Ended</label><input id="h-end" type="datetime-local" value="${localTime(h.end)}"></div></div>` : ''}
@@ -201,6 +206,7 @@ async function huntSheet(h, justEnded, back) {
   for (const [id, k] of [['#h-start', 'start'], ['#h-end', 'end']]) { const el = s.querySelector(id); if (el) el.onchange = async () => { const v = +new Date(el.value), a = k === 'start' ? v : h.start; let b = k === 'end' ? v : h.end; if (k === 'start' && v && (b <= a || b - a > 24 * 36e5)) b = Math.min(Date.now(), a + (h.end - h.start)); // a new day moves the end along too
      if (!v || b <= a || b - a > 24 * 36e5 || a > Date.now()) { toast(b <= a ? 'The end has to come after the start.' : 'Check that time. A hunt can be up to 24 hours.'); el.value = localTime(h[k]); return; } h.start = a; h.end = b; s.querySelector('#h-end').value = localTime(b); await saveHunt(h); s.querySelector('.nums b').textContent = span(h); }; }
   s.querySelectorAll('[data-hv]').forEach(b => b.onclick = () => harvestSheet(h, h.harvests[+b.dataset.hv], () => huntSheet(h, false, back))); s.querySelector('[data-add]').onclick = () => harvestSheet(h, null, () => huntSheet(h, false, back));
+  s.querySelectorAll('[data-see-photo]').forEach(b => b.onclick = () => photoSheet(h, photos[+b.dataset.seePhoto], () => huntSheet(h, justEnded, back)));
   s.querySelector('[data-photo]').onchange = async e => { await addPhotos(h, e.target.files); huntSheet(h, justEnded, back); };
   const rm = s.querySelector('[data-rm]'); if (rm) rm.onclick = () => dropHunt(h, closeSheet);
 }
@@ -253,7 +259,7 @@ async function layerSheet() {
   s.querySelector('[data-here]').onclick = () => { const b = M.map.getBounds(); saveSheet('Map area ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]); };
   s.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const a = areas.find(q => q.id === b.dataset.go); if (!a.ok) return saveSheet(a.name, a.box, a); closeSheet(); st.follow = false; tools(); M.map.fitBounds([[a.box[0], a.box[1]], [a.box[2], a.box[3]]], { padding: 40 }); });
   s.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const a = areas.find(q => q.id === b.dataset.up); saveSheet(a.name, a.box, a); });
-  s.querySelectorAll('[data-drop]').forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = 'Removing…'; const a = areas.find(q => q.id === b.dataset.drop), rest = areas.filter(q => q !== a); await T.dropArea(T.plan(a.box, [...a.layers, ...T.SAVES]).urls, rest.flatMap(r => T.plan(r.box, r.layers).urls)); await store.del('areas', a.id); layerSheet(); });
+  s.querySelectorAll('[data-drop]').forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = 'Removing…'; const a = areas.find(q => q.id === b.dataset.drop), rest = areas.filter(q => q !== a); await T.dropArea(T.plan(a.box, [...a.layers, ...T.SAVES]).urls, rest.flatMap(r => T.plan(r.box, r.layers).urls)); await L.drop(a.box, rest.map(q => q.box)).catch(() => {}); await store.del('areas', a.id); layerSheet(); });
 }
 function saveSheet(name, box, old) {
   let layers = T.SAVES, p = T.plan(box, layers), ctl;
@@ -263,8 +269,10 @@ function saveSheet(name, box, old) {
     const was = old?.layers || [], area = old || { id: store.uid(), name, box, mb: p.mb, ok: false, made: Date.now() }; area.layers = [...new Set([...was, ...layers])]; await store.put('areas', area); await navigator.storage?.persist?.(); await awake(true);
     try {
       const r = await T.saveArea(p.urls, (d, t) => { if (d % 20 && d !== t) return; const b = s.querySelector('progress'); if (b) b.value = d / t * 100; msg(`${Math.round(d / t * 100)}% saved`); }, ctl.signal);
-      if (ctl.signal.aborted) return; const missing = await T.verify(p.urls); area.ok = missing.length === 0; if (r.bytes) area.mb = Math.max(area.mb && old ? area.mb : 0, Math.round(r.bytes / 1048576)) || area.mb; area.checked = Date.now(); if (area.ok) { if (was.includes('hills')) await T.dropArea(T.plan(box, ['hills']).urls, []); area.layers = layers; } await store.put('areas', area);
-      if (area.ok) { msg('Ready. Every map square was checked and will open with no signal.'); ok.textContent = 'Ready to use offline'; } else { msg(`${missing.length} map squares did not save. Check your connection and try again.`); ok.disabled = false; ok.textContent = 'Try again'; }
+      if (ctl.signal.aborted) return; const missing = await T.verify(p.urls); area.ok = missing.length === 0; if (r.bytes) area.mb = Math.max(area.mb && old ? area.mb : 0, Math.round(r.bytes / 1048576)) || area.mb; area.checked = Date.now(); if (area.ok) { if (was.includes('hills')) await T.dropArea(T.plan(box, ['hills']).urls, []); area.layers = layers; } let own = ''; await store.put('areas', area); // the map itself counts as saved even if property lines are cut short
+      if (area.ok && st.set.owners && !ctl.signal.aborted) { const q = await L.keep(box, (d, t) => msg(`Saving property lines, ${Math.round(d / t * 100)}%`), ctl.signal).catch(() => ({ missed: 1 })), gap = L.plan(box).gaps; if (ctl.signal.aborted) return; area.own = !!q.got; own = q.tooBig ? ' This area is too big to include property lines. Save a smaller part to get them.' : q.missed ? ' Some property lines did not save. Save this map again later to finish them.' : q.got ? ` Property lines are saved too${gap.length ? `, except ${gap.map(county).join(' and ')}` : ''}.` : ''; }
+      await store.put('areas', area);
+      if (area.ok) { msg('Ready. Every map square was checked and will open with no signal.' + own); ok.textContent = 'Ready to use offline'; } else { msg(`${missing.length} map squares did not save. Check your connection and try again.`); ok.disabled = false; ok.textContent = 'Try again'; }
     } catch (e) { msg(e.name === 'QuotaExceededError' ? 'Your phone is out of space for this map.' : 'Saving stopped. Check your connection and try again.'); ok.disabled = false; ok.textContent = 'Try again'; } finally { if (!st.hunt || !st.set.awake) awake(false); }
   };
 }
