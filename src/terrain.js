@@ -1,6 +1,6 @@
 // Everything drawn from ground height: contour lines, hill colors and shading, and the 3D view.
 // To change how the topo map looks, change the numbers in LOOK. Heights are in feet, zoom 10 is a county, zoom 14 is a hunting area.
-import mlcontour from 'maplibre-contour'; import { tile, LAYERS } from './tiles.js'; import { along } from './geo.js'; import { steepPixels, saddlesNear, slopeOf, sunAt } from './scout.js';
+import mlcontour from 'maplibre-contour'; import { tile, LAYERS } from './tiles.js'; import { along, destination } from './geo.js'; import { steepPixels, saddlesNear, slopeOf, sunAt, inSight, SIGHT } from './scout.js';
 const FT = 3.28084;
 export const LOOK = {
   // zoom: [feet between thin lines, feet between thick lines]
@@ -67,7 +67,8 @@ export async function standAt(map, at, turn = map.getBearing()) {
   c.addEventListener('pointerdown', e => { from = from ? null : [e.clientX, e.clientY]; }, o); addEventListener('pointerup', () => { from = null; }, o); addEventListener('pointercancel', () => { from = null; }, o);
   addEventListener('pointermove', e => { if (!from) return; look(map, -(e.clientX - from[0]) * .2, (e.clientY - from[1]) * .12); from = [e.clientX, e.clientY]; }, o);
 }
-export function look(map, turn, tip = 0) { eye.turn = (eye.turn + turn + 360) % 360; eye.tip = Math.max(60, Math.min(87, eye.tip + tip)); aim(map); }
+let due = 0; // redraw once a frame, however fast the finger moves
+export function look(map, turn, tip = 0) { eye.turn = (eye.turn + turn + 360) % 360; eye.tip = Math.max(60, Math.min(87, eye.tip + tip)); due ||= requestAnimationFrame(() => { due = 0; if (eye) aim(map); }); }
 export const standing = () => !!eye;
 export function leaveEye(map) { if (!eye) return null; const was = eye; was.off.abort(); eye = null; gestures.forEach(g => map[g].enable()); map.setMaxPitch(78); map.setMaxZoom(19); return was; }
 // ---------- sun ----------
@@ -91,6 +92,12 @@ export async function heightAt([lo, la]) {
 }
 export const feetAt = async at => Math.round(await heightAt(at));
 export const profile = line => Promise.all(along(line).map(heightAt));
+// Shapes covering the ground a hunter in a stand could see. Trees are not counted.
+export async function sightFrom(at) {
+  const { step, rays: N, reach } = SIGHT, n = Math.floor(reach / step), turn = i => i * 360 / N, g = await heightAt(at) / FT, rays = await Promise.all(Array.from({ length: N }, (_, i) => Promise.all(Array.from({ length: n }, async (_, k) => await heightAt(destination(at, turn(i), (k + 1) * step)) / FT)))), out = []; let seen = 0, all = 0;
+  inSight(g, rays).forEach((r, i) => { for (let k = 0; k < n; k++) { all += k + 1; if (!r[k]) continue; let e = k; while (e + 1 < n && r[e + 1]) all += ++e + 1; for (let q = k; q <= e; q++) seen += q + 1; const a = turn(i) - 180 / N, b = turn(i) + 180 / N, p = (d, t) => destination(at, t, d); out.push({ type: 'Polygon', coordinates: [[p((k + .5) * step, a), p((e + 1.5) * step, a), p((e + 1.5) * step, b), p((k + .5) * step, b), p((k + .5) * step, a)]] }); k = e; } });
+  return { shapes: out, share: seen / all };
+}
 // Everything about one spot: height, steepness and the way it faces.
 export async function groundAt([lo, la]) {
   const m = 12, dx = m / (111320 * Math.cos(la * Math.PI / 180)), dy = m / 110574, [c, w, e, n, s] = await Promise.all([[lo, la], [lo - dx, la], [lo + dx, la], [lo, la + dy], [lo, la - dy]].map(heightAt));

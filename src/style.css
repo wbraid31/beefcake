@@ -70,3 +70,4 @@ h3.g{display:flex;align-items:center;gap:9px;margin:18px 0 2px;font-size:18px}h3
 .bar3{padding-top:0!important}.bar3 .grab{height:44px;margin-bottom:-14px}.bar3.mini>:not(.grab):not(header){display:none}.bar3.mini header{margin:0!important}.bar3 .key{margin-top:8px;font-size:13.5px}
 @media (max-height:700px){.bar3 .btn,.bar3 .chip{min-height:44px}.bar3 .row,.bar3 .tricks{margin-top:4px!important}}
 [data-look=dim] .topo #map canvas{filter:brightness(.8) contrast(1.08)}
+.key i{flex:none}

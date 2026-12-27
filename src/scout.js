@@ -34,6 +34,9 @@ export async function saddlesNear([lo, la], getTile) {
   const t = await Promise.all([[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => getTile(z, tx + i, ty + j))); t.forEach((q, k) => { for (let j = 0; j < S; j++) g.set(q.data.subarray(j * S, (j + 1) * S), ((k >> 1) * S + j) * W + (k & 1) * S); });
   return findSaddles(g, W, W, EARTH / n / S * Math.cos(la * Math.PI / 180)).map(f => ({ at: [lonOf(tx + (f.x + .5) / S, n), latOf(ty + (f.y + .5) / S, n)], score: f.score }));
 }
+// Ground in plain sight of a hunter. rays[i] holds heights in meters every `step` meters along one direction. Returns true or false for each.
+export const SIGHT = { eye: 20 / 3.28084, deer: 3 / 3.28084, reach: 360, step: 12, rays: 120 }; // a 20 foot stand, a deer's back, about 400 yards
+export function inSight(ground, rays) { const e = ground + SIGHT.eye; return rays.map(r => { let steepest = -Infinity; return r.map((h, i) => { const d = (i + 1) * SIGHT.step, see = (h + SIGHT.deer - e) / d >= steepest; steepest = Math.max(steepest, (h - e) / d); return see; }); }); }
 // Where the sun is: compass direction and height above the horizon, in degrees.
 export function sunAt(t, [lo, la]) {
   const r = Math.PI / 180, d = (t - Date.UTC(2000, 0, 1, 12)) / 864e5, g = (357.529 + .98560028 * d) * r, q = 280.459 + .98564736 * d, L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = (23.439 - 3.6e-7 * d) * r;

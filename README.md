@@ -31,3 +31,10 @@ An offline-first public land hunting map and hunt log for Illinois, Interstate 8
 A site shows as Open only when its official page clearly says so. Anything unclear shows as Unverified. Posted signs and site staff overrule the app.
 
 Hunts, pins and photos stay on the phone. Nothing is sent to a server.
+
+## Terrain, 3D and stats: where to change things
+
+- `src/terrain.js`: contour lines, hill colors and 3D. Change `LOOK` for line spacing and colors, `EYE_FT` for how high "Stand here" is.
+- `src/scout.js`: steepness, saddles, line of sight and sun. Change `STEEP`, `SADDLE` or `SIGHT` to make them stricter or looser.
+- `src/stats.js`: hunt totals and stats by location. `ENOUGH` in `src/main.js` is how many hunts a location needs before it is ranked.
+- Ground heights come from the public Terrain Tiles set on AWS (USGS 3DEP in Illinois) and are saved with each offline area.

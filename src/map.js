@@ -17,7 +17,7 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
   const empty = { type: 'geojson', data: fc([]) };
   map = new maplibregl.Map({ container: 'map', center, zoom, minZoom: 5, maxZoom: 19, maxBounds: [[-94, 35.5], [-85, 43.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false,
     style: { version: 8, sources: { sat: src('sat'), topo: src('topo'), ...T3.sources(), units: { type: 'geojson', data, tolerance: .2 }, hunt: { type: 'geojson', data: area, tolerance: .2 }, sites: { type: 'geojson', data: sitePts(sites) },
-        counties: { type: 'geojson', data: places.countyLines, tolerance: .3 }, names: { type: 'geojson', data: fc([...places.county.map(([n, x, y]) => pt(n, x, y, { k: 'county' })), ...places.towns.map(([n, , x, y, p]) => pt(n, x, y, { k: 'town', p })), ...places.water.map(([n, x, y, a]) => pt(n, x, y, { k: 'water', p: a }))]) }, rivers: { type: 'geojson', data: fc(places.rivers), tolerance: .5 }, spot: empty, tool: empty, path: empty, scent: empty },
+        counties: { type: 'geojson', data: places.countyLines, tolerance: .3 }, names: { type: 'geojson', data: fc([...places.county.map(([n, x, y]) => pt(n, x, y, { k: 'county' })), ...places.towns.map(([n, , x, y, p]) => pt(n, x, y, { k: 'town', p })), ...places.water.map(([n, x, y, a]) => pt(n, x, y, { k: 'water', p: a }))]) }, rivers: { type: 'geojson', data: fc(places.rivers), tolerance: .5 }, spot: empty, tool: empty, path: empty, scent: empty, sight: empty },
       layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#9aa79b' } },
         { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 0 } }, ...T3.under, { id: 'topo', type: 'raster', source: 'topo', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 0, 'raster-opacity': .5 } }, ...T3.over,
         { id: 'fill', type: 'fill', source: 'hunt', paint: { 'fill-color': STATUS.none, 'fill-opacity': .13 } },
@@ -26,6 +26,7 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
         { id: 'inner', type: 'line', source: 'units', minzoom: 11, paint: { 'line-color': '#fff', 'line-opacity': .75, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
         { id: 'case', type: 'line', source: 'hunt', paint: { 'line-color': '#1a1200', 'line-opacity': .65, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 15, 5.5] } },
         { id: 'line', type: 'line', source: 'hunt', paint: { 'line-color': STATUS.none, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, .8, 15, 3] } },
+        { id: 'sight', type: 'fill', source: 'sight', paint: { 'fill-color': '#39ff6a', 'fill-opacity': .42, 'fill-antialias': false } },
         { id: 'scent', type: 'fill', source: 'scent', paint: { 'fill-color': '#fff', 'fill-opacity': .38, 'fill-outline-color': '#fff' } },
         { id: 'path', type: 'line', source: 'path', paint: { 'line-color': '#62d0ff', 'line-width': 4 } },
         { id: 'tool', type: 'line', source: 'tool', paint: { 'line-color': '#fff', 'line-width': 3, 'line-dasharray': [2, 1.4] } },
@@ -55,7 +56,7 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
 // Wait for the map's own setup only. Waiting for pictures would hang the app with no signal.
 let styled; export const ready = () => styled;
 export const draw = (id, geoms) => map.getSource(id)?.setData(fc(geoms.map(geometry => ({ type: 'Feature', properties: {}, geometry }))));
-export { feetAt, profile, groundAt, open3d, close3d, raise, spin, standAt, leaveEye, look, standing, sun, fly, landing, markSaddles } from './terrain.js';
+export { feetAt, profile, groundAt, sightFrom, open3d, close3d, raise, spin, standAt, leaveEye, look, standing, sun, fly, landing, markSaddles } from './terrain.js';
 export function base(which, three, more) {
   for (const l of ['sat', 'topo']) map.setLayoutProperty(l, 'visibility', l === which ? 'visible' : 'none'); T3.show(map, which === 'topo', three, more);
   map.setPaintProperty('counties', 'line-color', which === 'topo' ? '#5b2b7a' : '#fff');
