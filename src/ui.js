@@ -3,16 +3,23 @@ export const $ = s => document.querySelector(s);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const link = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 let undoFn, toastT;
-export function toast(msg, undo) { undoFn = undo; $('#toast').innerHTML = `<div>${esc(msg)}${undo ? ' <button data-undo style="background:none;border:0;color:#ffb48f;font-weight:750;padding:8px;pointer-events:auto">Undo</button>' : ''}</div>`; clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').innerHTML = ''; }, undo ? 6000 : 3200); }
+export function toast(msg, undo) { undoFn = undo; $('#toast').innerHTML = `<div>${esc(msg)}${undo ? ' <button data-undo style="background:none;border:0;color:#ffb48f;font-weight:750;padding:8px;pointer-events:auto">Undo</button>' : ''}</div>`; seat(); clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').innerHTML = ''; }, undo ? 6000 : 3200); }
 $('#toast').addEventListener('click', e => { if (e.target.closest('[data-undo]')) { $('#toast').innerHTML = ''; undoFn?.(); } });
+// Messages sit where they hide nothing: above an open sheet if there is room, otherwise just above the buttons at the bottom.
+export function seat() {
+  const t = $('#toast'), box = t.firstElementChild; if (!box) return; const s = $('#sheet'), p = $('#panel'), H = innerHeight, sat = parseFloat(getComputedStyle(t).getPropertyValue('--satpx')) || 0; t.style.top = t.style.bottom = 'auto';
+  if (!s.hidden) { const room = H - s.offsetHeight, h = box.offsetHeight; if (room - h - 10 >= sat + 4) t.style.top = room - h - 10 + 'px'; else t.style.bottom = '16px'; return; }
+  if (document.body.classList.contains('three')) { t.style.top = sat + 14 + 'px'; return; }
+  const dock = $('#dock'), low = !p.hidden ? p.offsetHeight + $('#nav').offsetHeight : dock && !dock.hidden && dock.offsetHeight ? H - dock.getBoundingClientRect().top : $('#nav').offsetHeight; t.style.bottom = low + 12 + 'px';
+}
 let onClose, back;
 export function sheet(title, body, { sub = '', close } = {}) {
-  const s = $('#sheet'); if (s.hidden) back = document.activeElement; onClose = close; s.innerHTML = `<div class="head"><div><h2 tabindex="-1">${esc(title)}</h2>${sub ? `<p class="soft">${sub}</p>` : ''}</div><button class="x" data-close aria-label="Close">✕</button></div>${body}`; s.hidden = false; $('#scrim').hidden = false; s.scrollTop = 0; s.querySelector('h2').focus({ preventScroll: true }); return s;
+  const s = $('#sheet'); if (s.hidden) back = document.activeElement; onClose = close; s.innerHTML = `<div class="head"><div><h2 tabindex="-1">${esc(title)}</h2>${sub ? `<p class="soft">${sub}</p>` : ''}</div><button class="x" data-close aria-label="Close">✕</button></div>${body}`; s.hidden = false; $('#scrim').hidden = false; s.scrollTop = 0; s.querySelector('h2').focus({ preventScroll: true }); seat(); return s;
 }
-export function closeSheet() { if ($('#sheet').hidden) return; $('#sheet').hidden = true; $('#scrim').hidden = true; $('#sheet').innerHTML = ''; const f = onClose; onClose = null; back?.focus?.({ preventScroll: true }); f?.(); }
+export function closeSheet() { if ($('#sheet').hidden) return; $('#sheet').hidden = true; $('#scrim').hidden = true; $('#sheet').innerHTML = ''; const f = onClose; onClose = null; back?.focus?.({ preventScroll: true }); f?.(); seat(); }
 $('#scrim').addEventListener('click', closeSheet); $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-export const chips = (name, list, on, wrap) => `<div class="chips ${wrap ? 'wrap' : ''}" data-chips="${name}">${list.map(([v, t]) => `<button type="button" class="chip ${v === on ? 'on' : ''}" aria-pressed="${v === on}" data-v="${esc(v)}">${esc(t)}</button>`).join('')}</div>`;
+export const chips = (name, list, on, wrap, icon) => `<div class="chips ${wrap ? 'wrap' : ''}" data-chips="${name}">${list.map(([v, t]) => `<button type="button" class="chip ${v === on ? 'on' : ''}" aria-pressed="${v === on}" data-v="${esc(v)}">${icon?.(v) || ''}${esc(t)}</button>`).join('')}</div>`;
 // Every field saves as it changes. There is no Save button to forget.
 export function bind(root, obj, onSave) {
   root.querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', () => { const v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? null : +el.value) : el.value.trim(); obj[el.dataset.f] = v; onSave(el.dataset.f); }));
