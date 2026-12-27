@@ -45,3 +45,6 @@ Hunts, pins and photos stay on the phone. Nothing is sent to a server.
 - Only the shape and owner name are requested. Mailing addresses are never asked for, and a test checks that.
 - DuPage, Effingham and Will do not allow outside use without permission, so they are left out. Peoria's terms are unclear, so its land is never kept on the phone.
 - Lines are tax maps, not surveys.
+
+## The how-to guide
+The words are in `src/guide.js`, one block per topic. It opens from Map settings and from the bottom of My hunts. New people also see a small "New here?" note once.
