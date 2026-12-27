@@ -1,5 +1,5 @@
 import * as maplibregl from 'maplibre-gl'; import 'maplibre-gl/dist/maplibre-gl.css';
-import { tile, LAYERS, Z1 } from './tiles.js'; import { MAPPED } from './rules.js'; import * as T3 from './terrain.js'; import { contains, edgeDistance, bbox, padBox, boxHas } from './geo.js';
+import { tile, LAYERS, Z1 } from './tiles.js'; import { MAPPED } from './rules.js'; import * as T3 from './terrain.js'; import { middle } from './parcels.js'; import { contains, edgeDistance, bbox, padBox, boxHas } from './geo.js';
 maplibregl.setWorkerUrl(new URL('./lib/maplibre-gl-worker.mjs', document.baseURI).href);
 maplibregl.addProtocol('bf', async (q, ctl) => { const [, l, z, x, y] = q.url.match(/bf:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/); return { data: l === 'steep' ? await T3.steepSquare(+z, +x, +y) : await tile(l, { z: +z, x: +x, y: +y }, ctl.signal) }; });
 T3.setup(maplibregl);
@@ -17,13 +17,17 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
   const empty = { type: 'geojson', data: fc([]) };
   map = new maplibregl.Map({ container: 'map', center, zoom, minZoom: 5, maxZoom: 19, maxBounds: [[-94, 35.5], [-85, 43.5]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false,
     style: { version: 8, sources: { sat: src('sat'), topo: src('topo'), ...T3.sources(), units: { type: 'geojson', data, tolerance: .2 }, hunt: { type: 'geojson', data: area, tolerance: .2 }, sites: { type: 'geojson', data: sitePts(sites) },
-        counties: { type: 'geojson', data: places.countyLines, tolerance: .3 }, names: { type: 'geojson', data: fc([...places.county.map(([n, x, y]) => pt(n, x, y, { k: 'county' })), ...places.towns.map(([n, , x, y, p]) => pt(n, x, y, { k: 'town', p })), ...places.water.map(([n, x, y, a]) => pt(n, x, y, { k: 'water', p: a }))]) }, rivers: { type: 'geojson', data: fc(places.rivers), tolerance: .5 }, spot: empty, tool: empty, path: empty, scent: empty, sight: empty, walk: empty },
+        counties: { type: 'geojson', data: places.countyLines, tolerance: .3 }, names: { type: 'geojson', data: fc([...places.county.map(([n, x, y]) => pt(n, x, y, { k: 'county' })), ...places.towns.map(([n, , x, y, p]) => pt(n, x, y, { k: 'town', p })), ...places.water.map(([n, x, y, a]) => pt(n, x, y, { k: 'water', p: a }))]) }, rivers: { type: 'geojson', data: fc(places.rivers), tolerance: .5 }, spot: empty, tool: empty, path: empty, scent: empty, sight: empty, walk: empty, parcels: empty, owners: empty, parcel: empty },
       layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#9aa79b' } },
         { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 0 } }, ...T3.under, { id: 'topo', type: 'raster', source: 'topo', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 0, 'raster-opacity': .5 } }, ...T3.over,
         { id: 'fill', type: 'fill', source: 'hunt', paint: { 'fill-color': STATUS.none, 'fill-opacity': .13 } },
         { id: 'off', type: 'fill', source: 'units', filter: NONE, paint: { 'fill-color': '#20242b', 'fill-opacity': .3 } },
         { id: 'no', type: 'fill', source: 'units', filter: ['==', ['get', 'hunt'], 'N'], paint: { 'fill-color': '#d6213f', 'fill-opacity': .36 } },
         { id: 'inner', type: 'line', source: 'units', minzoom: 11, paint: { 'line-color': '#fff', 'line-opacity': .75, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
+        { id: 'parcel-edge', type: 'line', source: 'parcels', minzoom: 14, paint: { 'line-color': '#1d0b33', 'line-opacity': .55, 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 2.2, 17, 4.6] } },
+        { id: 'parcels', type: 'line', source: 'parcels', minzoom: 14, paint: { 'line-color': '#e3c8ff', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1, 17, 2.2] } },
+        { id: 'parcel-fill', type: 'fill', source: 'parcel', paint: { 'fill-color': '#c79bff', 'fill-opacity': .25 } },
+        { id: 'parcel', type: 'line', source: 'parcel', layout: { 'line-join': 'round' }, paint: { 'line-color': '#c98bff', 'line-width': 4.5 } },
         { id: 'case', type: 'line', source: 'hunt', paint: { 'line-color': '#1a1200', 'line-opacity': .65, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 15, 5.5] } },
         { id: 'line', type: 'line', source: 'hunt', paint: { 'line-color': STATUS.none, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, .8, 15, 3] } },
         { id: 'sight', type: 'fill', source: 'sight', paint: { 'fill-color': '#39ff6a', 'fill-opacity': .42, 'fill-antialias': false } },
@@ -39,7 +43,8 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
         { id: 'sel', type: 'line', source: 'hunt', filter: NONE, layout: { 'line-join': 'round' }, paint: { 'line-color': SEL, 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 15, 5.5] } },
         { id: 'spot', type: 'circle', source: 'spot', paint: { 'circle-radius': 8, 'circle-color': SEL, 'circle-stroke-width': 3, 'circle-stroke-color': '#04222b' } },
         { id: 'sites', type: 'circle', source: 'sites', filter: ['any', ['==', ['get', 'drawn'], 0], ['<', ['zoom'], 9.5]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['+', 5, ['*', 4, ['get', 'sel']]], 11, ['+', 8, ['*', 4, ['get', 'sel']]]], 'circle-color': ['case', ['==', ['get', 'sel'], 1], SEL, ['match', ['get', 'status'], 'open', STATUS.open, 'permit', STATUS.permit, 'unverified', STATUS.unverified, 'closed', STATUS.closed, STATUS.none]], 'circle-stroke-width': 2, 'circle-stroke-color': '#10201a' } },
-        ...T3.labels, { id: 'river-names', type: 'symbol', source: 'rivers', minzoom: 8, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'text-font': ['Beefcake Regular'], 'text-size': 13, 'text-letter-spacing': .08, 'symbol-spacing': 420 }, paint: WATER },
+        ...T3.labels, { id: 'owner-names', type: 'symbol', source: 'owners', minzoom: 14.6, layout: { 'text-field': ['get', 'n'], 'text-font': ['Beefcake Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 14.6, 11.5, 17, 14], 'text-max-width': 8, 'text-padding': 3, 'symbol-sort-key': ['-', ['get', 'a']] }, paint: { 'text-color': '#f2e4ff', 'text-halo-color': '#1d0b33', 'text-halo-width': 1.7 } },
+        { id: 'river-names', type: 'symbol', source: 'rivers', minzoom: 8, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'text-font': ['Beefcake Regular'], 'text-size': 13, 'text-letter-spacing': .08, 'symbol-spacing': 420 }, paint: WATER },
         { id: 'water-names', type: 'symbol', source: 'names', filter: ['all', ['==', ['get', 'k'], 'water'], ['>=', ['get', 'p'], ['step', ['zoom'], 20, 9, 5, 10, 1.5, 11, .4, 12, .1, 13, .02, 14, 0]]], layout: { 'text-field': ['get', 'n'], 'text-font': ['Beefcake Regular'], 'text-size': 13.5, 'text-max-width': 7, 'symbol-sort-key': ['-', ['get', 'p']] }, paint: WATER },
         { id: 'town-names', type: 'symbol', source: 'names', filter: ['all', ['==', ['get', 'k'], 'town'], ['>=', ['get', 'p'], ['step', ['zoom'], 90000, 7, 30000, 8, 9000, 9, 3500, 10, 1000, 11, 0]]], layout: { 'text-field': ['get', 'n'], 'text-font': ['Beefcake Regular'], 'text-size': ['interpolate', ['linear'], ['get', 'p'], 500, 13, 10000, 15.5, 100000, 19], 'symbol-sort-key': ['-', ['get', 'p']], 'text-padding': 6 }, paint: { 'text-color': '#fff', 'text-halo-color': '#101512', 'text-halo-width': 1.8 } },
         { id: 'county-names', type: 'symbol', source: 'names', minzoom: 7.6, maxzoom: 12, filter: ['==', ['get', 'k'], 'county'], layout: { 'text-field': ['concat', ['upcase', ['get', 'n']], ' CO.'], 'text-font': ['Beefcake Regular'], 'text-size': 12, 'text-letter-spacing': .16, 'text-padding': 8 }, paint: { 'text-color': '#f3ead2', 'text-opacity': .85, 'text-halo-color': '#101512', 'text-halo-width': 1.4 } },
@@ -58,6 +63,10 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
 // Wait for the map's own setup only. Waiting for pictures would hang the app with no signal.
 let styled; export const ready = () => styled;
 export const draw = (id, geoms) => map.getSource(id)?.setData(fc(geoms.map(geometry => ({ type: 'Feature', properties: {}, geometry }))));
+// Private land: thin violet lines, with the owner's name in the middle once there is room for it.
+export function drawParcels(list) {
+  map.getSource('parcels')?.setData(fc(list.map(p => ({ type: 'Feature', properties: {}, geometry: p.geometry })))); map.getSource('owners')?.setData(fc(list.filter(p => p.owner && p.acres >= .4).map(p => { p.mid ||= middle(p.geometry); return pt(p.owner, ...p.mid, { a: p.acres }); })));
+}
 // The walking line, colored by how steep each part is.
 export const drawWalk = parts => map.getSource('walk')?.setData(fc(parts.map(p => ({ type: 'Feature', properties: { c: p.c }, geometry: { type: 'LineString', coordinates: p.line } }))));
 export { feetAt, profile, groundAt, sightFrom, open3d, close3d, raise, spin, standAt, leaveEye, look, standing, sun, fly, land, riding, steer, warm, PACE, markSaddles } from './terrain.js';

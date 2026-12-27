@@ -38,3 +38,10 @@ Hunts, pins and photos stay on the phone. Nothing is sent to a server.
 - `src/scout.js`: steepness, saddles, line of sight and sun. Change `STEEP`, `SADDLE` or `SIGHT` to make them stricter or looser.
 - `src/stats.js`: hunt totals and stats by location. `ENOUGH` in `src/main.js` is how many hunts a location needs before it is ranked.
 - Ground heights come from the public Terrain Tiles set on AWS (USGS 3DEP in Illinois) and are saved with each offline area.
+
+## Property lines and owners
+- The county list is in `scripts/parcels.py`. To add a county, add one line, then run `python3 scripts/parcels.py`.
+- Names come live from each county when you look at the land. They are never stored in this project. The phone keeps squares you have looked at for 60 days so they work with no signal.
+- Only the shape and owner name are requested. Mailing addresses are never asked for, and a test checks that.
+- DuPage, Effingham and Will do not allow outside use without permission, so they are left out. Peoria's terms are unclear, so its land is never kept on the phone.
+- Lines are tax maps, not surveys.
