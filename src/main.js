@@ -43,9 +43,9 @@ function banner() {
   if (!at) quiet = put('', st.gps === 'denied' ? '<b>Location is off</b><span>Tap to turn it on</span>' : '<b>Finding you…</b>', 'data-act="locate"');
   else {
     const { unit, near } = M.locate(at), u = unit?.properties, site = u && siteOf(u.site), yd = near / G.YARD, no = u?.hunt === 'N', close = near < WARN_YARDS * G.YARD, act = doing(), off = unit && !no && act && M.codeFor(unit, act) === 'n';
-    const cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', name = site ? site.name : 'Not on mapped public land';
-    const line = no ? `No hunting${u.unit ? ` in ${u.unit}` : ' in this area'}` : close ? `${Math.round(yd)} yards from the edge of hunting land` : off ? `${u.unit || 'This unit'}: no ${seasons.activities[act].name.toLowerCase()}` : u?.unit || light;
-    const html = put(cls, `<b>${esc(name)}</b><span>${esc(line)}</span>`, site ? `data-site="${site.id}" data-spot` : ''); st.unitHere = unit; if (cls) top.innerHTML = html; else quiet = html;
+    const cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', own = !unit && parcelHere(at), name = site ? site.name : own?.owner || 'Not on mapped public land';
+    const line = no ? `No hunting${u.unit ? ` in ${u.unit}` : ' in this area'}` : close ? `${Math.round(yd)} yards from the edge of hunting land` : off ? `${u.unit || 'This unit'}: no ${seasons.activities[act].name.toLowerCase()}` : u?.unit || (own?.owner ? 'Not mapped as public land' : light);
+    const html = put(cls, `<b>${esc(name)}</b><span>${esc(line)}</span>`, site ? `data-site="${site.id}" data-spot` : own ? 'data-act="whose"' : ''); st.unitHere = unit; if (cls) top.innerHTML = html; else quiet = html;
     const z = cls + (unit ? u.site + u.unit : ''); if (cls && z !== zone) alarm(cls); zone = z; if (unit) st.wasIn = true; else if (near === Infinity) st.wasIn = false;
   }
   if (st.wx) quiet += `<button class="where wx" data-tool="wind"><b>${esc(st.wx.speed ? `${st.wx.wind} ${st.wx.speed} mph` : 'Calm')}</b><span>${st.wx.temp}°${Date.now() - st.wx.got > 72e5 ? `, ${age(st.wx.got)}` : ''}</span></button>`;
@@ -284,7 +284,7 @@ function land() {
     const z = M.map.getZoom(), c = M.map.getCenter().toArray(); if (!st.set.owners || z < L.SHOW || st.tab !== 'map') { L.stop(); st.landBusy = false; st.landWait = null; if (st.land.length) { st.land = []; M.drawParcels([]); } return landNote(''); }
     const b = M.map.getBounds(), k = st.three ? .012 : 0, view = k ? [c[0] - k, c[1] - k, c[0] + k, c[1] + k] : [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], name = L.countyAt(c), m = name && L.mapOf(name);
     if (!name) landNote(''); else if (!m) landNote(st.landNo?.includes(name) ? `${county(name)} doesn't allow its map in other apps` : `No free property lines for ${county(name)} yet`);
-    let drawn = 0; L.onScreen(view, ({ parcels, failed, done }) => { const now = Date.now(); if (!done && now - drawn < 350) return; drawn = now; st.land = parcels; M.drawParcels(parcels); if (done) st.landBusy = false;
+    let drawn = 0; L.onScreen(view, ({ parcels, failed, done }) => { const now = Date.now(); if (!done && now - drawn < 350) return; drawn = now; st.land = parcels; M.drawParcels(parcels); if (done) { st.landBusy = false; banner(); }
       if (st.landWait) { const at = st.landWait, own = L.parcelAt(parcels, at); if (own || done) st.landWait = null; if (own && !st.three && $('#panel').hidden && st.tool !== 'measure') landSheet(own, at); else if (done && !own && !failed.length) toast('No property is mapped at that spot.'); }
       if (done && m) landNote(failed.includes(name) ? (navigator.onLine ? `${county(name)}'s map is not answering. Move the map to try again.` : 'Property lines need a signal the first time') : ''); });
   }, 220);
@@ -406,6 +406,7 @@ function go(tab) { if (tab !== 'map') close3d(); st.tab = tab; document.querySel
 document.addEventListener('click', e => {
   audio?.resume?.(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site, 'spot' in d ? { unit: st.unitHere, at: here() } : {}); if (d.see) return see(d.see);
+  if (d.act === 'whose') { const at = here(), own = at && parcelHere(at); if (own) landSheet(own, at); return; }
   if (d.tool === 'me' || d.act === 'locate') { if (st.gps === 'denied') return sheet('Turn on location', '<p>Beefcake needs your location to show where you are.</p><p><b>iPhone:</b> open Settings, Privacy and Security, Location Services, Safari Websites, then choose While Using the App.</p><p><b>Android:</b> open Settings, Location, App permissions, Chrome, then Allow.</p><p>Then close Beefcake and open it again.</p>'); st.follow = true; if (st.pos) M.map.easeTo({ center: here(), zoom: Math.max(15, M.map.getZoom()) }); else gps(); tools(); }
   if (d.tool === 'three') open3d(); if (d.act === 'flat') close3d(); if (d.turn) M.standing() ? M.look(M.map, +d.turn) : (calm(), M.map.easeTo({ bearing: M.map.getBearing() + +d.turn, duration: 350 })); if (st.three && d.act) act3d(d.act); if ('tall' in d) { st.set.tall = st.set.tall % 3 + 1; saveSet(); M.raise(M.map, st.set.tall); bar3d(); }
   if (d.act === 'filter') { closePanel(true); if (st.sel) { st.fromList = false; dropSite(); } find(); } if (d.act === 'unfilter') clearFilter();
