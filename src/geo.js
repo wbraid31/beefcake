@@ -79,3 +79,12 @@ export function prettyDistance(m) {
   if (m < 1000 * YARD) return `${Math.round(m / YARD)} yd`;
   const mi = m / 1609.344; return `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi`;
 }
+
+// Points spread evenly along a line, for reading the ground under it.
+export function along(line, count = 100) {
+  const d = [0]; for (let i = 1; i < line.length; i++) d.push(d[i - 1] + distance(line[i - 1], line[i])); const total = d[d.length - 1]; if (!total) return [line[0]];
+  const n = Math.min(count, Math.max(2, Math.ceil(total / 10))); let k = 1;
+  return Array.from({ length: n + 1 }, (_, i) => { const at = total * i / n; while (k < d.length - 1 && d[k] < at) k++; const f = (at - d[k - 1]) / (d[k] - d[k - 1] || 1); return [0, 1].map(q => line[k - 1][q] + (line[k][q] - line[k - 1][q]) * f); });
+}
+// Total climb and drop in feet. Wiggles under 5 feet are noise in the height data, not hills.
+export function climb(h) { let up = 0, down = 0, last = h[0]; for (const v of h) if (Math.abs(v - last) >= 5) { v > last ? up += v - last : down += last - v; last = v; } return { up: Math.round(up), down: Math.round(down), h }; }

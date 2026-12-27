@@ -1,5 +1,5 @@
 // National Weather Service forecast. The last good forecast is kept, with its age, for use without signal.
-import { fromCompass, compass, distance } from './geo.js'; import { save, setting } from './store.js';
+import { fromCompass, distance } from './geo.js'; import { save, setting } from './store.js';
 const API = 'https://api.weather.gov'; let busy;
 export async function weather(at, { fresh = false } = {}) {
   const old = await setting('weather'); const near = old && distance(old.at, at) < 25000;
@@ -15,5 +15,5 @@ export async function weather(at, { fresh = false } = {}) {
     return pick(await busy);
   } catch { return near ? pick(old) : null; }
 }
-function pick(w) { const now = Date.now(); const h = w.hours.filter(x => x.t <= now + 60000).pop() || w.hours[0]; if (!h || now - h.t > 2 * 36e5) return null; return { ...h, got: w.got, from: fromCompass(h.wind), wind: h.wind || compass(0) }; }
+function pick(w) { const now = Date.now(); const h = w.hours.filter(x => x.t <= now + 60000).pop() || w.hours[0]; if (!h || now - h.t > 2 * 36e5) return null; return { ...h, got: w.got, from: h.speed ? fromCompass(h.wind) : null, wind: h.speed && h.wind ? h.wind : 'Calm' }; }
 export const age = t => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? 'just now' : m < 90 ? `${m} min ago` : `${Math.round(m / 60)} hr ago`; };

@@ -1,7 +1,7 @@
 import * as maplibregl from 'maplibre-gl'; import 'maplibre-gl/dist/maplibre-gl.css';
 import { tile, LAYERS, Z1 } from './tiles.js'; import { MAPPED } from './rules.js'; import * as T3 from './terrain.js'; import { contains, edgeDistance, bbox, padBox, boxHas } from './geo.js';
 maplibregl.setWorkerUrl(new URL('./lib/maplibre-gl-worker.mjs', document.baseURI).href);
-maplibregl.addProtocol('bf', async (q, ctl) => { const [, l, z, x, y] = q.url.match(/bf:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/); return { data: await tile(l, { z: +z, x: +x, y: +y }, ctl.signal) }; });
+maplibregl.addProtocol('bf', async (q, ctl) => { const [, l, z, x, y] = q.url.match(/bf:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/); return { data: l === 'steep' ? await T3.steepSquare(+z, +x, +y) : await tile(l, { z: +z, x: +x, y: +y }, ctl.signal) }; });
 T3.setup(maplibregl);
 const pt = (n, x, y, more) => ({ type: 'Feature', properties: { n, ...more }, geometry: { type: 'Point', coordinates: [x, y] } });
 const fc = f => ({ type: 'FeatureCollection', features: f });
@@ -55,9 +55,9 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
 // Wait for the map's own setup only. Waiting for pictures would hang the app with no signal.
 let styled; export const ready = () => styled;
 export const draw = (id, geoms) => map.getSource(id)?.setData(fc(geoms.map(geometry => ({ type: 'Feature', properties: {}, geometry }))));
-export { feetAt, open3d, close3d, raise } from './terrain.js';
-export function base(which, three) {
-  for (const l of ['sat', 'topo']) map.setLayoutProperty(l, 'visibility', l === which ? 'visible' : 'none'); T3.show(map, which === 'topo', three);
+export { feetAt, profile, groundAt, open3d, close3d, raise, spin, standAt, leaveEye, look, standing, sun, fly, landing, markSaddles } from './terrain.js';
+export function base(which, three, more) {
+  for (const l of ['sat', 'topo']) map.setLayoutProperty(l, 'visibility', l === which ? 'visible' : 'none'); T3.show(map, which === 'topo', three, more);
   map.setPaintProperty('counties', 'line-color', which === 'topo' ? '#5b2b7a' : '#fff');
 }
 // Color areas by the hunt filter, and light up the chosen area.
