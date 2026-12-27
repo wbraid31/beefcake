@@ -71,3 +71,7 @@ h3.g{display:flex;align-items:center;gap:9px;margin:18px 0 2px;font-size:18px}h3
 @media (max-height:700px){.bar3 .btn,.bar3 .chip{min-height:44px}.bar3 .row,.bar3 .tricks{margin-top:4px!important}}
 [data-look=dim] .topo #map canvas{filter:brightness(.8) contrast(1.08)}
 .key i{flex:none}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.bigbtn{margin:0;min-height:88px;border:0;border-radius:18px;display:grid;justify-items:center;align-content:center;gap:5px;font-size:18px;font-weight:750;cursor:pointer;position:relative}.bigbtn .art,.bigbtn .ico{width:34px;height:34px}.harvest{background:var(--go);color:var(--go-ink)}.photo-add{background:var(--pine);color:var(--pine-ink)}
+.bigbtn input,.four input{position:absolute!important;inset:0;width:100%!important;height:100%;min-height:0!important;opacity:0;padding:0!important;cursor:pointer}.bigbtn:focus-within,.four label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.four .btn{margin:0;position:relative;font-size:14.5px;gap:2px;align-content:center;min-height:60px;min-width:0;padding:5px 2px;cursor:pointer}.four .art,.four .ico{width:24px;height:24px}
+.huntrow{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}.huntrow .item{border:0;flex:1;min-width:0}.bin{flex:none;width:52px;min-height:48px;border:0;background:none;color:var(--closed);display:grid;place-items:center}.btn .ico{width:22px;height:22px}.btn.bad{display:flex!important;align-items:center;justify-content:center;gap:7px}

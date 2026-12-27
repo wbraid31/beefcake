@@ -63,6 +63,38 @@
 40.22456
 ]
 },
+"annbriar-karst-sna": {
+"acres": 160,
+"units": 2,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-90.22197,
+38.32567
+],
+"box": [
+-90.22897,
+38.32208,
+-90.21502,
+38.3293
+]
+},
 "argyle-lake-sp": {
 "acres": 946,
 "units": 11,
@@ -1279,6 +1311,38 @@
 39.26342
 ]
 },
+"dixon-springs-sp": {
+"acres": 577,
+"units": 15,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "s",
+"deer_muzzle": "c",
+"deer_late": "n",
+"turkey_spring": "s",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "n",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "n"
+},
+"center": [
+-88.65178,
+37.38564
+],
+"box": [
+-88.67927,
+37.37657,
+-88.64262,
+37.3913
+]
+},
 "donnelley-sfwa-putnam-co-unit": {
 "acres": 234,
 "units": 3,
@@ -1407,7 +1471,7 @@
 39.52116
 ]
 },
-"edward-r-madigan-sfwa": {
+"edward-r-madigan-sp": {
 "acres": 541,
 "units": 16,
 "c": {
@@ -3551,6 +3615,38 @@
 40.12715
 ]
 },
+"mississippi-river-pool-22": {
+"acres": 4091,
+"units": 7,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "c",
+"deer_muzzle": "c",
+"deer_late": "cn",
+"turkey_spring": "c",
+"turkey_fall_gun": "c",
+"turkey_fall_bow": "o",
+"duck": "o",
+"dove": "o",
+"squirrel": "o",
+"rabbit": "o",
+"pheasant": "o",
+"woodcock": "o",
+"coyote": "o",
+"furbearer": "o",
+"trapping": "o"
+},
+"center": [
+-91.43708,
+39.87469
+],
+"box": [
+-91.44486,
+39.64557,
+-91.24611,
+39.89252
+]
+},
 "mississippi-river-pool-24": {
 "acres": 3837,
 "units": 9,
@@ -3773,6 +3869,38 @@
 40.12964,
 -89.92767,
 40.13371
+]
+},
+"park-stanowy-buffalo-rock": {
+"acres": 193,
+"units": 5,
+"c": {
+"deer_archery": "o",
+"deer_firearm": "n",
+"deer_muzzle": "n",
+"deer_late": "n",
+"turkey_spring": "n",
+"turkey_fall_gun": "n",
+"turkey_fall_bow": "n",
+"duck": "n",
+"dove": "n",
+"squirrel": "n",
+"rabbit": "n",
+"pheasant": "n",
+"woodcock": "n",
+"coyote": "n",
+"furbearer": "n",
+"trapping": "n"
+},
+"center": [
+-88.92013,
+41.3255
+],
+"box": [
+-88.93075,
+41.32069,
+-88.91427,
+41.32945
 ]
 },
 "paul-c-burris-ha": {

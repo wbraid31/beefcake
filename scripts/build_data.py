@@ -79,6 +79,7 @@ def owner(slug,name):
     from match import assign
     rules=WHO.get(slug,[]); names={n for n,_ in rules}; got={o for n,o,_ in OWN if (n or '').strip() in names and o}
     if slug=='shawnee-national-forest' or slug in ('oakwood-bottoms-fl','larue-swamp-fl','bluff-lakes-fl','midewin-national-tallgrass-prairie'): return ['Federal','US Forest Service']
+    if slug=='city-of-carbondale-cedar-lake': return ['City','City of Carbondale']
     if slug.endswith('-nwr'): return ['Federal','US Fish and Wildlife Service']
     if slug.endswith('-fl') or slug.startswith('mississippi-river-pool'): return ['Federal','Army Corps of Engineers']
     army=any('Army' in o or 'USACOE' in o for o in got); state=any('Illinois Department of Natural' in o or 'Historic Pres' in o for o in got)
@@ -90,7 +91,7 @@ import sys; sys.path.insert(0,'scripts'); from match import assign
 WHO=assign([{'id':k,'mapname':v['mapname'],'name':v['title']} for k,v in raw.items()],[{'Name':n} for n in json.load(open('data/mapnames.json'))])
 sites=[]
 for slug,v in raw.items():
-    if not v['title']: continue
+    if not v['title'] or v['title']=='undefined': continue # the state renamed or removed this page
     secs=v['sections']; rules={}; info={}
     for a,(g,h) in MAP.items():
         for s in secs:
