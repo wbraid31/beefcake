@@ -1,11 +1,15 @@
 // Map pictures. The phone looks in saved areas first, then in recently seen maps, then online.
-import { tilesFor } from './geo.js';
+import { tilesFor, padBox } from './geo.js';
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services';
 export const LAYERS = {
   sat: { name: 'Satellite', url: t => `${USGS}/USGSImageryOnly/MapServer/tile/${t.z}/${t.y}/${t.x}`, kb: 23 },
   topo: { name: 'Topo', url: t => `${USGS}/USGSTopo/MapServer/tile/${t.z}/${t.y}/${t.x}`, kb: 15 },
-  hills: { name: 'Terrain shading', url: t => `${USGS}/USGSShadedReliefOnly/MapServer/tile/${t.z}/${t.y}/${t.x}`, kb: 5 },
+  // Ground height. Each color in the picture stands for a height in meters. Contour lines, hill shading and 3D are all drawn from this.
+  dem: { name: 'Terrain', url: t => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${t.z}/${t.x}/${t.y}.png`, kb: 85, max: 14 },
+  hills: { name: 'Old shading, only here so it can be cleared from phones that saved it', url: t => `${USGS}/USGSShadedReliefOnly/MapServer/tile/${t.z}/${t.y}/${t.x}`, kb: 5 },
 };
+// What a saved map holds today. Areas saved before this changed are offered an update.
+export const SAVES = ['sat', 'topo', 'dem'], current = a => SAVES.every(l => a.layers.includes(l));
 export const Z0 = 9, Z1 = 16;
 const SAVED = 'beefcake-saved-v1', RECENT = 'beefcake-recent-v1', RECENT_MAX = 2500;
 let seen = 0;
@@ -18,7 +22,8 @@ export async function tile(layer, t, signal) {
   if (++seen % 200 === 0) c.keys().then(k => k.length > RECENT_MAX && Promise.all(k.slice(0, k.length - RECENT_MAX).map(x => c.delete(x))));
   return r.arrayBuffer();
 }
-export const plan = (box, layers) => { const t = tilesFor(box, Z0, Z1); return { count: t.length * layers.length, mb: Math.max(1, Math.round(layers.reduce((n, l) => n + t.length * LAYERS[l].kb, 0) / 1024)), urls: layers.flatMap(l => t.map(LAYERS[l].url)) }; };
+// Terrain reaches a little past the box, because hills at the edge are drawn using the squares next door.
+export const plan = (box, layers) => { const per = layers.map(l => ({ l, t: tilesFor(l === 'dem' ? padBox(box, 2500) : box, Z0, LAYERS[l].max || Z1) })); return { count: per.reduce((n, x) => n + x.t.length, 0), mb: Math.max(1, Math.round(per.reduce((n, x) => n + x.t.length * LAYERS[x.l].kb, 0) / 1024)), urls: per.flatMap(x => x.t.map(LAYERS[x.l].url)) }; };
 export async function saveArea(urls, onStep, signal) {
   const c = await caches.open(SAVED), queue = [...new Set(urls)], total = queue.length; let done = 0, bytes = 0, bad = 0; const failed = [];
   const worker = async () => {
