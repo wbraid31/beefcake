@@ -88,3 +88,20 @@ export function along(line, count = 100) {
 }
 // Total climb and drop in feet. Wiggles under 5 feet are noise in the height data, not hills.
 export function climb(h) { let up = 0, down = 0, last = h[0]; for (const v of h) if (Math.abs(v - last) >= 5) { v > last ? up += v - last : down += last - v; last = v; } return { up: Math.round(up), down: Math.round(down), h }; }
+// How hard a walk is. To make ratings stricter or looser, change these numbers.
+export const WALK = {
+  grades: [[5, '#3ddc84'], [10, '#ffd43b'], [17, '#ff8f1f'], [90, '#e5343f']], // slope in degrees up to, color on the line
+  steep: [9, 16, 25], // steepest 50 yards in degrees: under the first is easy, under the second moderate, under the third hard
+  effort: [30, 70, 130], // climb and distance together, same order
+  words: ['Easy', 'Moderate', 'Hard', 'Very hard'],
+  offTrail: .6, // walking through woods is about 6 tenths as fast as on a trail
+};
+export const gradeColor = deg => WALK.grades.find(([max]) => Math.abs(deg) < max)[1];
+// pts are evenly spaced points, h their heights in feet. Speed follows Tobler's hiking function.
+export function walk(pts, h) {
+  const s = h.map((v, i) => { const a = h.slice(Math.max(0, i - 1), i + 2); return a.reduce((x, y) => x + y, 0) / a.length; }), d = pts.slice(1).map((p, i) => distance(pts[i], p)), far = d.reduce((a, b) => a + b, 0), g = d.map((m, i) => m ? (s[i + 1] - s[i]) / 3.28084 / m : 0);
+  const mins = dir => d.reduce((t, m, i) => t + m / (6000 * Math.exp(-3.5 * Math.abs(dir * g[i] + .05)) * WALK.offTrail) * 60, 0), n = Math.max(1, Math.round(46 / (far / d.length || 1)));
+  let steep = 0, at = 0; for (let i = 0; i + 1 <= d.length; i++) { const e = Math.min(d.length, i + n), m = d.slice(i, e).reduce((a, b) => a + b, 0); if (m < 20 && d.length > 3) continue; const v = Math.atan((s[e] - s[i]) / 3.28084 / m) * 180 / Math.PI || 0; if (Math.abs(v) > Math.abs(steep)) { steep = v; at = i; } }
+  const c = climb(h), rank = (v, l) => { const i = l.findIndex(x => v < x); return i < 0 ? l.length : i; }, score = up => Math.sqrt(up * 2 * far / 1609.344), rate = up => Math.max(rank(Math.abs(steep), WALK.steep), rank(score(up), WALK.effort));
+  return { ...c, far, steep, at, deg: g.map(v => Math.atan(v) * 180 / Math.PI), mins: mins(1), back: mins(-1), level: rate(c.up), backLevel: rate(c.down), word: WALK.words[rate(c.up)], backWord: WALK.words[rate(c.down)] };
+}

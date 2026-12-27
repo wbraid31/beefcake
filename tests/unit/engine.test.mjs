@@ -41,3 +41,9 @@ test('the sun crosses the horizon at sunrise and sunset, and is south at noon', 
 test('steepness colors stay off flat ground', () => { const flat = steepPixels({ width: 8, height: 8, data: new Float32Array(64) }, 14, 6341); assert.ok(flat.every(v => v === 0)); const cliff = steepPixels({ width: 8, height: 8, data: Float32Array.from({ length: 64 }, (_, i) => (i % 8) * 400) }, 14, 6341); assert.equal(cliff[3], 255); });
 import { inSight, SIGHT } from '../../src/scout.js';
 test('a rise hides the low ground behind it, and flat ground is all in sight', () => { const [flat, rise, bowl] = inSight(100, [Array(20).fill(100), [100, 100, 100, 112, ...Array(16).fill(100)], Array.from({ length: 20 }, (_, i) => 100 + i)]); assert.ok(flat.every(Boolean) && bowl.every(Boolean)); assert.ok(rise.slice(0, 4).every(Boolean)); assert.ok(!rise.slice(4).some(Boolean)); assert.ok(SIGHT.reach > 300); });
+
+import { walk, WALK, gradeColor } from '../../src/geo.js';
+test('walks are rated by climb and steepness, and the way back is worked out too', () => {
+  const line = along([[-89, 37.6], [-89, 37.609]], 300), hill = f => walk(line, line.map((_, i) => 500 + f(i / (line.length - 1)))); const flat = hill(() => 0), up = hill(x => 300 * x), knob = hill(x => 200 * Math.sin(x * Math.PI)), cliff = hill(x => x > .5 ? 120 : 0);
+  assert.equal(flat.word, 'Easy'); assert.deepEqual([flat.up, flat.down], [0, 0]); assert.ok(flat.mins > 14 && flat.mins < 24, flat.mins); assert.ok(up.up > 290 && up.down === 0 && up.mins > flat.mins); assert.ok(up.steep > 4 && up.steep < 7); assert.ok(Math.abs(knob.up - knob.down) < 12 && Math.abs(knob.mins - knob.back) < 1); assert.ok(cliff.steep > 20 && cliff.level >= 2); assert.ok(up.back < up.mins); assert.equal(gradeColor(-30), WALK.grades[3][1]); assert.ok(Math.abs(flat.far - 1001) < 5);
+});
