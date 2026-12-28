@@ -2,7 +2,7 @@ import './style.css';
 import * as store from './store.js'; import * as M from './map.js'; import * as G from './geo.js';
 import { sunTimes, clock, ymdOf, moon } from './sun.js'; import { weather, age } from './weather.js';
 import { evaluateSpot, search, LABEL } from './rules.js'; import { steepName, STEEP } from './scout.js'; import { ART } from './animals.js'; import { totals, hoursOf, seenIn, takenIn, NOWHERE } from './stats.js';
-import * as L from './parcels.js'; import * as Guide from './guide.js'; import * as T from './tiles.js'; import { $, esc, link, toast, sheet, closeSheet, panel, closePanel, panelHeight, setSnap, chips, bind, field, num, pick, note } from './ui.js';
+import * as L from './parcels.js'; import * as Guide from './guide.js'; import * as T from './tiles.js'; import { $, esc, link, toast, toastLater, sheet, closeSheet, panel, closePanel, panelHeight, setSnap, chips, bind, field, num, pick, note } from './ui.js';
 
 const HOME = [-89.4, 38.75], WARN_YARDS = 100;
 const st = { tab: 'map', pos: null, follow: true, hunt: null, pins: [], wx: null, find: { activity: 'deer_archery', weapon: '', day: '', sort: 'near', on: false }, sel: null, spot: null, three: null, land: [], set: { base: 'sat', owners: true, lines: 'light', pace: 'Normal', tall: 2, sound: false, path: false, look: 'auto', wind: '' }, tool: null, scentAt: null };
@@ -232,7 +232,7 @@ function forgotten() {
 async function shrink(f) { try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * k; c.height = b.height * k; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); return await new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(), 'image/jpeg', .85)); } catch { return f; } }
 
 // Phones get lost and dropped. Offer a backup once a few hunts are not in one.
-async function nudge() { const last = await store.setting('backup', 0), n = (await store.all('hunts')).filter(h => h.end && (h.edited || h.end) > last).length; if (n >= 5 && n % 5 === 0) toast(`${n} hunts are not backed up yet. Open My hunts and tap Save a backup.`); }
+async function nudge() { const last = await store.setting('backup', 0), n = (await store.all('hunts')).filter(h => h.end && (h.edited || h.end) > last).length; if (n >= 5 && n % 5 === 0) toastLater(`${n} hunts are not backed up yet. Open My hunts and tap Save a backup.`); }
 // ---------- pins ----------
 const WINDS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], sits = p => p.type === 'stand' || p.type === 'blind', suits = (p, w) => p.winds?.length ? p.winds.some(x => { const a = G.fromCompass(w); return a != null && Math.abs((a - G.fromCompass(x) + 540) % 360 - 180) <= 23; }) : null;
 function pinSheet(p, isNew) {
@@ -470,6 +470,6 @@ async function boot() {
   forgotten(); if (!(await store.setting('toured')) && !st.hunt && !st.pins.length && !(await store.all('hunts')).length) hello(true);
   setInterval(() => { const c = $('#clock'); if (c && st.hunt) c.textContent = span(st.hunt); }, 5000); setInterval(() => { look(); banner(); }, 60000); setInterval(refreshWx, 15 * 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { look(); gps(); refreshWx(); if (st.hunt && st.set.awake) awake(true); if ($('#sheet').hidden) forgotten(); } }); addEventListener('online', () => refreshWx());
-  if ('serviceWorker' in navigator && import.meta.env.PROD) { const first = !navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => { st.offline = 'ready'; if (first) toast('Beefcake is ready to open with no signal.'); }).catch(() => { st.offline = 'failed'; if (navigator.onLine) toast('Offline mode is not set up yet. Open Beefcake again with a signal.'); }); } document.body.dataset.ready = '1';
+  if ('serviceWorker' in navigator && import.meta.env.PROD) { const first = !navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => { st.offline = 'ready'; if (first) toastLater('Beefcake is ready to open with no signal.'); }).catch(() => { st.offline = 'failed'; if (navigator.onLine) toastLater('Offline mode is not set up yet. Open Beefcake again with a signal.'); }); } document.body.dataset.ready = '1';
 }
 boot().catch(e => { console.error(e); const gl = /webgl/i.test(e.message + e.name); $('#top').innerHTML = `<div class="where out"><b>Beefcake could not open</b><span>${gl ? 'This browser cannot draw the map. Try Safari on iPhone or Chrome on Android.' : 'Connect to the internet and open it again.'}</span></div>`; });
