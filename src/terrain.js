@@ -56,17 +56,17 @@ export const PITCH = 62, EYE_FT = 90; // EYE_FT: how high the Stand here view is
 const PAD = { top: 0, left: 0, right: 0, bottom: 0 };
 export function raise(map, times) { map.setTerrain({ source: 'ground', exaggeration: times }); }
 export function open3d(map, { center, zoom, times, low }) {
-  map.setMaxPitch(78); raise(map, times); map.setSky({ 'sky-color': '#7fb2dc', 'horizon-color': '#e8f1f5', 'fog-color': '#dfe8ea', 'sky-horizon-blend': .6, 'horizon-fog-blend': .6, 'fog-ground-blend': .85 });
+  map.setCenterClampedToGround(true); map.setMaxPitch(78); raise(map, times); map.setSky({ 'sky-color': '#7fb2dc', 'horizon-color': '#e8f1f5', 'fog-color': '#dfe8ea', 'sky-horizon-blend': .6, 'horizon-fog-blend': .6, 'fog-ground-blend': .85 });
   map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); map.touchPitch.enable(); map.easeTo({ center, zoom, pitch: PITCH, bearing: 0, padding: { ...PAD, bottom: low }, duration: 700 });
 }
 export function close3d(map) {
-  land(); leaveEye(map); sun(map, null); map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.touchPitch.disable(); map.stop(); map.jumpTo({ pitch: 0, bearing: 0, padding: PAD }); map.setTerrain(null); map.setMaxPitch(60);
+  land(); leaveEye(map); sun(map, null); map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.touchPitch.disable(); map.stop(); map.setCenterClampedToGround(true); map.jumpTo({ pitch: 0, bearing: 0, padding: PAD, elevation: 0 }); map.setTerrain(null); map.setMaxPitch(60);
 }
 // ---------- standing at a spot, looking out ----------
 let eye = null; const gestures = ['dragPan', 'scrollZoom', 'boxZoom', 'dragRotate', 'keyboard', 'doubleClickZoom', 'touchZoomRotate', 'touchPitch'];
 const aim = map => { map.jumpTo({ ...map.calculateCameraOptionsFromCameraLngLatAltRotation(eye.at, eye.alt, eye.turn, eye.tip), padding: PAD }); };
 export async function standAt(map, at, turn = map.getBearing()) {
-  const ft = await heightAt(at); map.stop(); eye = { at, alt: (ft + EYE_FT) / FT, turn, tip: 80 }; gestures.forEach(g => map[g].disable()); map.setMaxZoom(23); map.setMaxPitch(88); raise(map, 1); aim(map);
+  const ft = await heightAt(at); map.stop(); map.setCenterClampedToGround(true); eye = { at, alt: (ft + EYE_FT) / FT, turn, tip: 80 }; gestures.forEach(g => map[g].disable()); map.setMaxZoom(23); map.setMaxPitch(88); raise(map, 1); aim(map);
   const c = map.getCanvasContainer(); let from = null; eye.off = new AbortController(); const o = { signal: eye.off.signal };
   c.addEventListener('pointerdown', e => { from = from ? null : [e.clientX, e.clientY]; }, o); addEventListener('pointerup', () => { from = null; }, o); addEventListener('pointercancel', () => { from = null; }, o);
   addEventListener('pointermove', e => { if (!from) return; look(map, -(e.clientX - from[0]) * .2, (e.clientY - from[1]) * .12); from = [e.clientX, e.clientY]; }, o);
@@ -87,7 +87,7 @@ export const PACE = { Slow: .5, Normal: 1, Fast: 2.2 }, FLY = { turn: 16, line: 
 let ride = null; const M_PER_PX = (map) => 78271.517 * Math.cos(map.getCenter().lat * Math.PI / 180) / 2 ** map.getZoom();
 export const land = () => { ride = null; }, riding = () => ride;
 function go(map, r) {
-  land(); map.stop(); ride = r; r.last = null;
+  land(); map.stop(); map.setCenterClampedToGround(r.kind !== 'stick'); ride = r; r.last = null;
   const step = now => { if (ride !== r) return; const dt = Math.min(.1, (now - (r.last ?? now)) / 1000); r.last = now; if (!r.paused && dt > 0) r.move(dt); if (ride === r) requestAnimationFrame(step); }; requestAnimationFrame(step); return r;
 }
 export const spin = (map, pace) => go(map, { kind: 'spin', pace, move(dt) { map.jumpTo({ bearing: map.getBearing() + FLY.turn * this.pace * dt }); } });
@@ -110,23 +110,26 @@ const mppAt = (lat, zoom) => 40075016.686 * Math.cos(lat * RAD) / (512 * 2 ** zo
 // Where the camera really is: behind the middle of the screen and up in the air.
 export function cameraOf(map) {
   const c = map.getCenter().toArray(), tip = map.getPitch(), turn = map.getBearing(), far = LENS * map.getContainer().clientHeight * mppAt(c[1], map.getZoom());
-  return { at: destination(c, turn + 180, far * Math.sin(tip * RAD)), alt: map.getCameraTargetElevation() + far * Math.cos(tip * RAD), turn, tip, far };
+  return { at: destination(c, turn + 180, far * Math.sin(tip * RAD)), alt: map.getCameraTargetElevation() + far * Math.cos(tip * RAD), turn, tip, far, ground: map.getCameraTargetElevation() };
 }
-// Point the map from that camera. Follows the line of sight until it meets the ground, so nothing jumps when you let go.
+// Point the map from that camera. The middle of the screen goes where the line of sight meets the ground. Its height is
+// worked out from the camera, never the other way around, so land that is still loading cannot drop or lift you.
 function place(map, cam) {
-  const s = Math.sin(cam.tip * RAD), c = Math.cos(cam.tip * RAD), gap = d => { const p = destination(cam.at, cam.turn, d * s), g = map.queryTerrainElevation(p); return [cam.alt - d * c - (g ?? cam.ground ?? 0), p]; };
+  const s = Math.sin(cam.tip * RAD), c = Math.cos(cam.tip * RAD), gap = d => { const p = destination(cam.at, cam.turn, d * s), g = map.queryTerrainElevation(p); return [cam.alt - d * c - (g || cam.ground), p]; };
   let lo = 0, hi = Math.max(cam.far, 50), n = 0; while (gap(hi)[0] > 0 && n++ < 24) { lo = hi; hi *= 1.25; } for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; gap(m)[0] > 0 ? lo = m : hi = m; }
-  cam.far = hi; const at = gap(hi)[1]; cam.ground = map.queryTerrainElevation(at) ?? cam.ground;
-  map.jumpTo({ center: at, zoom: Math.log2(40075016.686 * Math.cos(at[1] * RAD) * LENS * map.getContainer().clientHeight / (512 * hi)), bearing: cam.turn, pitch: cam.tip });
+  cam.far = hi; const at = gap(hi)[1]; cam.ground = map.queryTerrainElevation(at) || cam.ground;
+  map.jumpTo({ center: at, zoom: Math.log2(40075016.686 * Math.cos(at[1] * RAD) * LENS * map.getContainer().clientHeight / (512 * hi)), bearing: cam.turn, pitch: cam.tip, elevation: cam.alt - hi * c });
 }
 // go: [right, forward] and see: [right, up], each from -1 to 1. Either one can be left out.
 export function steer(map, { go: move, see }, pace = 1) {
   if (ride?.kind !== 'stick') {
-    if (!move?.some(Boolean) && !see?.some(Boolean)) return; const cam = cameraOf(map), under = () => map.queryTerrainElevation(cam.at) ?? 0, high = Math.max(40, cam.alt - under()), v = [0, 0, 0, 0];
+    if (!move?.some(Boolean) && !see?.some(Boolean)) return; const cam = cameraOf(map), rise = Math.max(40, cam.alt - cam.ground), v = [0, 0, 0, 0]; let under = null, high = null, asking = false;
+    // The height of the ground below you comes from the height squares, because the map does not load what is behind the view.
+    const sound = () => { if (asking) return; asking = true; heightAt(cam.at).then(ft => { under = ft / FT * (map.getTerrain()?.exaggeration || 1); high ??= Math.max(40, cam.alt - under); }).catch(() => {}).finally(() => { asking = false; }); }; sound();
     go(map, { kind: 'stick', want: [0, 0, 0, 0], move(dt) {
       const k = 1 - Math.exp(-dt / .11); this.want.forEach((w, i) => { v[i] += (w - v[i]) * k; }); if (!this.want.some(Boolean) && v.every(x => Math.abs(x) < .01)) return land();
       cam.turn = (cam.turn + v[2] * FLY.stick * dt + 360) % 360; cam.tip = Math.max(LOOKS[0], Math.min(LOOKS[1], cam.tip + v[3] * 38 * dt)); const l = Math.hypot(v[0], v[1]);
-      if (l > .001) { cam.at = destination(cam.at, cam.turn + Math.atan2(v[0], v[1]) / RAD, l * high * 1.15 * this.pace * dt); const g = under(); cam.alt += (g + high - cam.alt) * (1 - Math.exp(-dt / 1.4)); cam.alt = Math.max(cam.alt, g + Math.min(30, high)); }
+      if (l > .001) { cam.at = destination(cam.at, cam.turn + Math.atan2(v[0], v[1]) / RAD, l * rise * 1.15 * this.pace * dt); sound(); if (high != null) cam.alt = Math.max(cam.alt + (under + high - cam.alt) * (1 - Math.exp(-dt / 1.4)), under + 30); }
       place(map, cam);
     } });
   }
