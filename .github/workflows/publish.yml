@@ -5,7 +5,7 @@ permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   test:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     strategy: { fail-fast: true, matrix: { part: [1, 2, 3, 4, 5] } }
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,7 @@ jobs:
       - run: CHROME=$(node -e "console.log(require('@playwright/test').chromium.executablePath())") npx playwright test --shard=${{ matrix.part }}/5
   publish:
     needs: test
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     environment: { name: github-pages, url: '${{ steps.go.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
