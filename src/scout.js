@@ -16,7 +16,8 @@ export function steepPixels({ width: W, height: H, data }, z, y) {
   return out;
 }
 // A saddle is a low spot on a ridge: ground rises on two opposite sides and falls away on the other two. Deer often cross there.
-export function findSaddles(grid, W, H, cell) {
+// ok(x, y) can turn a spot down, for example when it is not on public land. That happens before the best ones are picked.
+export function findSaddles(grid, W, H, cell, ok = () => true) {
   const R = Math.max(2, Math.round(SADDLE.reach / cell)), k = Math.max(1, Math.round(20 / cell)), ring = Array.from({ length: 24 }, (_, i) => [Math.round(Math.cos(i / 24 * 2 * Math.PI) * R), Math.round(Math.sin(i / 24 * 2 * Math.PI) * R)]);
   const h = new Float32Array(W * H); for (let y = k; y < H - k; y++) for (let x = k; x < W - k; x++) { let t = 0; for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) t += grid[(y + j) * W + x + i]; h[y * W + x] = t / (2 * k + 1) ** 2; }
   const found = [], M = R + k + 1, d = new Float32Array(24);
@@ -26,13 +27,13 @@ export function findSaddles(grid, W, H, cell) {
     const arcs = []; let s = 0; while (d[s] > 0 === d[(s + 23) % 24] > 0) s++; for (let i = 0, best = 0; i < 24; i++) { const v = d[(s + i) % 24]; best = Math.abs(v) > Math.abs(best) ? v : best; if (d[(s + i + 1) % 24] > 0 !== v > 0 || i === 23) { arcs.push(best); best = 0; } }
     const up = Math.min(...arcs.filter(v => v > 0)), down = -Math.max(...arcs.filter(v => v <= 0)); if (up >= SADDLE.rise && down >= SADDLE.dip) found.push({ x, y, score: Math.min(up, down) - Math.hypot(gx, gy) });
   }
-  found.sort((a, b) => b.score - a.score); const keep = []; for (const f of found) if (!keep.some(q => Math.hypot(q.x - f.x, q.y - f.y) * cell < SADDLE.apart)) { keep.push(f); if (keep.length >= SADDLE.most) break; } return keep;
+  found.sort((a, b) => b.score - a.score); const keep = []; for (const f of found) if (!keep.some(q => Math.hypot(q.x - f.x, q.y - f.y) * cell < SADDLE.apart) && ok(f.x, f.y)) { keep.push(f); if (keep.length >= SADDLE.most) break; } return keep;
 }
 // Saddles within about two miles of a point. getTile(z, x, y) gives a square of heights in meters.
-export async function saddlesNear([lo, la], getTile) {
+export async function saddlesNear([lo, la], getTile, ok = () => true) {
   const z = 13, n = 2 ** z, S = 256, X = (lo + 180) / 360 * n, Y = (1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2 * n, tx = Math.floor(X - .5), ty = Math.floor(Y - .5), W = S * 2, g = new Float32Array(W * W);
   const t = await Promise.all([[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => getTile(z, tx + i, ty + j))); t.forEach((q, k) => { for (let j = 0; j < S; j++) g.set(q.data.subarray(j * S, (j + 1) * S), ((k >> 1) * S + j) * W + (k & 1) * S); });
-  return findSaddles(g, W, W, EARTH / n / S * Math.cos(la * Math.PI / 180)).map(f => ({ at: [lonOf(tx + (f.x + .5) / S, n), latOf(ty + (f.y + .5) / S, n)], score: f.score }));
+  const at = (x, y) => [lonOf(tx + (x + .5) / S, n), latOf(ty + (y + .5) / S, n)]; return findSaddles(g, W, W, EARTH / n / S * Math.cos(la * Math.PI / 180), (x, y) => ok(at(x, y))).map(f => ({ at: at(f.x, f.y), score: f.score }));
 }
 // Ground in plain sight of a hunter. rays[i] holds heights in meters every `step` meters along one direction. Returns true or false for each.
 export const SIGHT = { eye: 20 / 3.28084, deer: 3 / 3.28084, reach: 360, step: 12, rays: 120 }; // a 20 foot stand, a deer's back, about 400 yards

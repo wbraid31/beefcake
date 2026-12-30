@@ -48,3 +48,9 @@ Hunts, pins and photos stay on the phone. Nothing is sent to a server.
 
 ## The how-to guide
 The words are in `src/guide.js`, one block per topic. It opens from Map settings and from the bottom of My hunts. New people also see a small "New here?" note once.
+
+## Roads and parking
+- State parking lots, check stations and boat ramps come live from the Illinois DNR hunter map and are refreshed once a month.
+- Everyday roads come live from the US Census road map, only near hunting land. Roads it marks as private are left out.
+- Shawnee and refuge roads, trailheads and lots are packed in `public/data/access.json`. Once a year, run `python3 scripts/access.py` to refresh them, because the Forest Service updates its opening dates.
+- Saddles are only marked where hunting is allowed on public land.

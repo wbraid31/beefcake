@@ -45,11 +45,11 @@ export function show(map, topo, three, { steep, saddles, lines = 'bold' } = {}) 
   P('bg', 'background-color', three && !topo ? '#56634a' : '#9aa79b'); vis(map, 'shade', topo || three); map.setPaintProperty('shade', 'hillshade-exaggeration', topo ? .8 : .75);
   vis(map, 'steep', !!steep); for (const l of ['saddle-dots', 'saddle-names']) vis(map, l, !!saddles); if (saddles) markSaddles(map); else marked = null;
 }
-let marked = null, marking = 0;
+let marked = null, marking = 0, allowed = () => true; export const saddlesWhere = f => { allowed = f; };
 // Look for saddles around the middle of the screen, and again after moving a mile or so.
 export async function markSaddles(map) {
   const c = map.getCenter(); if (map.getZoom() < 11 || (marked && marked.distanceTo(c) < 1800)) return; const n = ++marking; marked = c;
-  try { const l = await saddlesNear([c.lng, c.lat], (z, x, y) => dem.getDemTile(z, x, y)); if (n === marking) map.getSource('saddles').setData({ type: 'FeatureCollection', features: l.map(s => ({ type: 'Feature', properties: { score: s.score }, geometry: { type: 'Point', coordinates: s.at } })) }); } catch { if (n === marking) marked = null; }
+  try { const l = await saddlesNear([c.lng, c.lat], (z, x, y) => dem.getDemTile(z, x, y), allowed); if (n === marking) map.getSource('saddles').setData({ type: 'FeatureCollection', features: l.map(s => ({ type: 'Feature', properties: { score: s.score }, geometry: { type: 'Point', coordinates: s.at } })) }); } catch { if (n === marking) marked = null; }
 }
 // ---------- 3D ----------
 export const PITCH = 62, EYE_FT = 90; // EYE_FT: how high the Stand here view is. Lower than about 60 and the ground nearby turns to a blur.
