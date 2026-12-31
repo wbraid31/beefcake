@@ -119,3 +119,6 @@ h3.g{display:flex;align-items:center;gap:9px;margin:18px 0 2px;font-size:18px}h3
 .badge.lot,.glot{color:#fff!important;font-style:normal;font-weight:800;font-size:18px;background:#1766d6}.lot.check{background:#8a3ffc}.lot.boat,.glot.boat{background:#0b7f8c}.lot.trail,.glot.trail{background:#4b6b1f}.badge.lot{border-radius:50%;width:38px;height:38px;justify-self:center}
 .glot{width:42px;height:42px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}.gmap .r0{stroke:#fff;stroke-width:5}.gmap .r1{stroke:#b9f56b;stroke-width:5}.gmap .r2{stroke:#ff5a4f;stroke-width:5;stroke-dasharray:10 8;stroke-linecap:butt}
 .roadsay{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px}.roadsay i{width:15px;height:15px;border-radius:50%;background:#e0a800;flex:none}.roadsay.yes i{background:#3f9b2f}.roadsay.no i{background:#e0392d}
+.me.old{background:#8b938d;box-shadow:0 0 0 2px #8b938d66,0 2px 8px #0008}
+/* iPhone home screen apps come up one status bar short, which leaves a black strip under the buttons. */
+@supports (-webkit-touch-callout:none){@media (display-mode:standalone){html{min-height:calc(100% + var(--sat))}}}

@@ -46,7 +46,10 @@ function banner() {
   if (st.tab !== 'map') return; chip();
   if (st.tool === 'measure') { const p = st.points || []; top.innerHTML = `<div class="where measure"><b>${measured()}${st.rise ? ` <em class="lv${st.rise.level}">${st.rise.word}</em>` : ''}</b>${st.rise ? walkText(st.rise) : ''}${st.rise ? '' : `<span>${p.length > 1 ? 'Reading the ground…' : p.length ? 'Tap where you want to walk to.' : 'Tap where the walk starts, then where it goes.'}</span>`}<div class="row">${p.length ? '<button class="btn" data-act="unpoint">Undo</button>' : ''}${p.length > 1 ? '<button class="btn" data-tool="three">3D</button>' : ''}<button class="btn dark" data-tool="rule">Done</button></div></div>`; return; }
   const at = here(), s = sunTimes(today(), at || HOME), light = Date.now() < s.set ? `Sunrise ${clock(s.rise)}, sunset ${clock(s.set)}` : `Sunset was ${clock(s.set)}`;
-  if (!at) quiet = put('', st.gps === 'denied' ? '<b>Location is off</b><span>Tap to turn it on</span>' : '<b>Finding you…</b>', 'data-act="locate"');
+  const old = at && Date.now() - st.pos.t > OLD; document.querySelector('.me')?.classList.toggle('old', !!old || st.gps === 'denied');
+  if (st.gps === 'denied') quiet = put('', '<b>Location is off</b><span>Tap to turn it on</span>', 'data-act="locate"');
+  else if (!at) quiet = put('', st.gps === 'lost' ? '<b>No location yet</b><span>Tap to try again</span>' : '<b>Finding you…</b>', 'data-act="locate"');
+  else if (old) { quiet = put('', `<b>Lost your location</b><span>Last seen ${age(st.pos.t)}. Tap to try again</span>`, 'data-act="locate"'); }
   else {
     const { unit, near } = M.locate(at), u = unit?.properties, site = u && siteOf(u.site), yd = near / G.YARD, no = u?.hunt === 'N', close = near < WARN_YARDS * G.YARD, act = doing(), off = unit && !no && act && M.codeFor(unit, act) === 'n';
     const cls = no || (!unit && st.wasIn) ? 'out' : close || off ? 'warn' : '', own = !unit && parcelHere(at), name = site ? M.short(site.name) : own?.owner || 'Not on mapped public land';
@@ -151,17 +154,29 @@ let pinMarks = [];
 function drawPins() { pinMarks.forEach(m => m.remove()); pinMarks = st.pins.map(p => { const b = document.createElement('button'); b.className = 'pin'; b.style.border = '3px solid #fff'; b.setAttribute('aria-label', p.name || PIN[p.type][0]); b.innerHTML = `<span>${pinArt(p.type)}</span>`; const w = document.createElement('div'); w.append(b); b.onclick = e => { e.stopPropagation(); pinSheet(p); }; return M.marker(w, p.at, 'bottom'); }); }
 function drawPath() { M.draw('path', st.hunt?.path?.length > 1 ? [{ type: 'LineString', coordinates: st.hunt.path }] : []); }
 
+// Finding you. Phones drop location for many reasons, so this keeps trying and always says when the spot is old.
+const OLD = 12e4, STALL = 45e3;
+function gotSpot(p) {
+  const first = !st.pos; st.gps = 'ok'; st.pos = { at: [p.coords.longitude, p.coords.latitude], acc: p.coords.accuracy, t: Date.now() };
+  if (!me) { const e = document.createElement('div'); e.className = 'me'; me = M.marker(e, st.pos.at); } else me.setLngLat(st.pos.at);
+  if (st.hunt && !st.hunt.at) { const u = M.locate(st.pos.at).unit?.properties; Object.assign(st.hunt, { at: st.pos.at, site: st.hunt.site || u?.site || null, unit: st.hunt.unit || u?.unit || null }); saveHunt(st.hunt); }
+  if (st.findMe && !first) { st.findMe = false; M.map.easeTo({ center: st.pos.at, zoom: Math.max(15, M.map.getZoom()) }); }
+  else if (first) { if (!st.sel || st.findMe) M.map.jumpTo({ center: st.pos.at, zoom: 14 }); st.findMe = false; refreshWx(); look(); } else if (st.follow && st.tab === 'map' && !st.three) M.map.easeTo({ center: st.pos.at, duration: 400 });
+  if (st.hunt && st.set.path && st.pos.acc < 40) { const q = st.hunt.path ||= []; if (!q.length || G.distance(q[q.length - 1], st.pos.at) > 8) { q.push(st.pos.at.map(v => +v.toFixed(6))); saveHunt(st.hunt); drawPath(); } }
+  banner(); if (first) tools();
+}
+function gpsHelp() { sheet('Turn on location', '<p>Your phone is not sharing your location with Beefcake.</p><h3>iPhone</h3><ol class="steps"><li><span>Open <b>Settings</b>, then <b>Privacy and Security</b>, then <b>Location Services</b>. Make sure it is on.</span></li><li><span>Tap <b>Safari Websites</b> and choose <b>While Using the App</b>. Turn on <b>Precise Location</b>.</span></li></ol><h3>Android</h3><ol class="steps"><li><span>Open <b>Settings</b>, then <b>Location</b>. Make sure it is on.</span></li><li><span>Tap <b>App permissions</b>, then <b>Chrome</b>, then <b>Allow</b>.</span></li></ol><p class="tip">Then close Beefcake all the way and open it again.</p>'); }
 function gps() {
   if (!navigator.geolocation) { st.gps = 'denied'; return banner(); }
-  if (st.watch != null) navigator.geolocation.clearWatch(st.watch);
-  st.watch = navigator.geolocation.watchPosition(p => {
-    const first = !st.pos; st.gps = 'ok'; st.pos = { at: [p.coords.longitude, p.coords.latitude], acc: p.coords.accuracy, t: Date.now() };
-    if (!me) { const e = document.createElement('div'); e.className = 'me'; me = M.marker(e, st.pos.at); } else me.setLngLat(st.pos.at);
-    if (st.hunt && !st.hunt.at) { const u = M.locate(st.pos.at).unit?.properties; Object.assign(st.hunt, { at: st.pos.at, site: st.hunt.site || u?.site || null, unit: st.hunt.unit || u?.unit || null }); saveHunt(st.hunt); } if (first) { if (!st.sel) M.map.jumpTo({ center: st.pos.at, zoom: 14 }); refreshWx(); look(); } else if (st.follow && st.tab === 'map') M.map.easeTo({ center: st.pos.at, duration: 400 });
-    if (st.hunt && st.set.path && st.pos.acc < 40) { const q = st.hunt.path ||= []; if (!q.length || G.distance(q[q.length - 1], st.pos.at) > 8) { q.push(st.pos.at.map(v => +v.toFixed(6))); saveHunt(st.hunt); drawPath(); } }
-    banner(); if (first) tools();
-  }, e => { if (e.code === 1) { st.gps = 'denied'; if (!st.pos) banner(); } }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
+  if (st.watch != null) navigator.geolocation.clearWatch(st.watch); st.asked = Date.now();
+  st.watch = navigator.geolocation.watchPosition(gotSpot, e => {
+    if (e.code === 1) { st.gps = 'denied'; if (st.findMe) { st.findMe = false; gpsHelp(); } return banner(); }
+    // No exact fix: under trees or indoors. A rough spot from cell towers is better than nothing.
+    if (!st.pos) st.gps = 'lost'; banner(); navigator.geolocation.getCurrentPosition(p => { if (!st.pos || Date.now() - st.pos.t > STALL) gotSpot(p); }, () => {}, { enableHighAccuracy: false, maximumAge: 6e4, timeout: 15000 });
+  }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 30000 });
 }
+// Some phones quietly stop sending location, for example after the screen locks. Start it again when that happens.
+function gpsCheck() { if (document.visibilityState !== 'visible' || st.gps === 'denied') return; const quiet = Date.now() - (st.pos?.t || 0); if (quiet > STALL && Date.now() - (st.asked || 0) > STALL) gps(); if (quiet > OLD) banner(); }
 async function refreshWx(fresh) { const w = await weather(here() || M.map.getCenter().toArray(), { fresh }).catch(() => null); st.wx = w; if (st.hunt && !st.hunt.weather && w) { st.hunt.weather = { temp: w.temp, wind: w.wind, speed: w.speed, sky: w.sky }; saveHunt(st.hunt); } banner(); scent(); return w; }
 let lock; async function awake(on) { try { if (on && !lock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } if (!on) { await lock?.release(); lock = null; } } catch { /* not supported on this phone */ } }
 
@@ -250,7 +265,7 @@ function pinSheet(p, isNew) {
   s.querySelector('[data-scent]').onclick = () => { closeSheet(); st.scentAt = p.at; if (w == null) windSheet(); scent(); tools(); }; s.querySelector('[data-ring]').onclick = () => { closeSheet(); st.rings = p.at; drawTool(); M.map.easeTo({ center: p.at, zoom: 18 }); toast('Rings at 20, 30 and 40 yards. Tap the ruler to clear.'); };
   const hb = s.querySelector('[data-hunt]'); if (hb) hb.onclick = () => { closeSheet(); startHunt(p); };
 }
-async function addPin(at) { if (!at) return toast('Waiting for your location. You can also press and hold the map.'); const p = { id: store.uid(), at, type: 'stand', name: '', notes: '', edited: Date.now() }; st.pins.push(p); await store.put('pins', p); drawPins(); pinSheet(p, true); }
+async function addPin(at) { if (!at) return toast(st.gps === 'denied' ? 'Location is off. Press and hold the map to drop a pin there.' : 'Waiting for your location. You can also press and hold the map.'); const p = { id: store.uid(), at, type: 'stand', name: '', notes: '', edited: Date.now() }; st.pins.push(p); await store.put('pins', p); drawPins(); pinSheet(p, true); }
 // The next 24 hours of wind, and which of your stands each wind suits.
 function windHours(hours) {
   const l = hours.filter(x => x.t > Date.now() - 36e5 && x.t < Date.now() + 24 * 36e5), mine = st.pins.filter(p => sits(p) && p.winds?.length), arrow = w => { const d = G.fromCompass(w); return d == null ? '' : `<svg viewBox="0 0 24 24" class="arrow" style="transform:rotate(${d + 180}deg)"><path d="M12 21V4m-6 6 6-6 6 6"/></svg>`; };
@@ -472,7 +487,7 @@ document.addEventListener('click', e => {
   if (d.tab) return closeSheet(), go(d.tab); if (d.site) return siteSheet(d.site, 'spot' in d ? { unit: st.unitHere, at: here() } : {}); if (d.see) return see(d.see);
   if (d.act === 'guide') return guide(); if (d.act === 'nohello') { store.save('toured', true); return hello(false); }
   if (d.act === 'whose') { const at = here(), own = at && parcelHere(at); if (own) landSheet(own, at); return; }
-  if (d.tool === 'me' || d.act === 'locate') { if (st.gps === 'denied') return sheet('Turn on location', '<p>Beefcake needs your location to show where you are.</p><p><b>iPhone:</b> open Settings, Privacy and Security, Location Services, Safari Websites, then choose While Using the App.</p><p><b>Android:</b> open Settings, Location, App permissions, Chrome, then Allow.</p><p>Then close Beefcake and open it again.</p>'); st.follow = true; if (st.pos) M.map.easeTo({ center: here(), zoom: Math.max(15, M.map.getZoom()) }); else gps(); tools(); }
+  if (d.tool === 'me' || d.act === 'locate') { st.follow = true; const fresh = st.pos && st.gps !== 'denied' && Date.now() - st.pos.t < STALL; if (st.pos && st.gps !== 'denied') M.map.easeTo({ center: here(), zoom: Math.max(15, M.map.getZoom()) }); if (!fresh) { st.findMe = true; gps(); } tools(); }
   if (d.tool === 'three') open3d(); if (d.act === 'flat') close3d(); if (d.turn) M.look(M.map, +d.turn); if (st.three && d.act) act3d(d.act); if ('tall' in d) { st.set.tall = st.set.tall % 3 + 1; saveSet(); M.raise(M.map, st.set.tall); bar3d(); }
   if (d.act === 'filter') { closePanel(true); if (st.sel) { st.fromList = false; dropSite(); } find(); } if (d.act === 'unfilter') clearFilter();
   if (d.tool === 'topo') { st.set.base = st.set.base === 'topo' ? 'sat' : 'topo'; saveSet(); M.base(st.set.base, !!st.three, st.set); tools(); if (st.three) { if (st.three.sun != null) M.sun(M.map, sunTime()); bar3d(); } }
@@ -491,7 +506,8 @@ async function boot() {
   M.map.on('dragstart', () => { if (st.follow) { st.follow = false; tools(); } }); M.map.on('moveend', () => { land(); roads(); if (st.set.saddles) M.markSaddles(M.map); if (!st.three) store.save('view', { c: M.map.getCenter().toArray(), z: M.map.getZoom() }); });
   Promise.all(['parcels', 'counties'].map(f => grab(f + '.json'))).then(([m, c]) => { L.setup(m.counties, c); st.landNo = m.permission; land(); }).catch(() => {});
   grab('access.json').then(a => { Way.setup(M.hunt.length ? [...M.hunt, ...M.units] : M.units, a); parksDraw(); roads(); return Way.loadLots(parksDraw); }).catch(() => {});
-  gps(); refreshWx(); if (st.hunt && st.set.awake) awake(true);
+  navigator.storage?.persist?.().catch(() => {}); // ask the phone never to clear hunts and pins to save space
+  gps(); setInterval(gpsCheck, 15000); addEventListener('pageshow', e => { if (e.persisted) gps(); }); refreshWx(); if (st.hunt && st.set.awake) awake(true);
   forgotten(); if (!(await store.setting('toured')) && !st.hunt && !st.pins.length && !(await store.all('hunts')).length) hello(true);
   setInterval(() => { const c = $('#clock'); if (c && st.hunt) c.textContent = span(st.hunt); }, 5000); setInterval(() => { look(); banner(); }, 60000); setInterval(refreshWx, 15 * 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { look(); gps(); refreshWx(); if (st.hunt && st.set.awake) awake(true); if ($('#sheet').hidden) forgotten(); } }); addEventListener('online', () => refreshWx());
