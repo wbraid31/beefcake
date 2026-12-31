@@ -11,14 +11,15 @@ function group(hunts, key) {
   return [...m.values()].map(g => ({ ...g, rate: g.hours >= 0.25 ? g.seen / g.hours : null }));
 }
 export const byBest = (a, b) => (b.rate ?? -1) - (a.rate ?? -1);
-export function totals(hunts) {
+// spotOf gives the key a hunt's spot is counted under, nameOf its name.
+export function totals(hunts, spotOf = h => h.stand || null, nameOf = h => h.stand) {
   const done = hunts.filter(h => h.end);
   const part = h => { const x = new Date(h.start).getHours(); return x < 10 ? 'Morning' : x < 14 ? 'Midday' : 'Evening'; };
   const temp = h => h.weather?.temp == null ? null : h.weather.temp < 32 ? 'Below 32°' : h.weather.temp < 50 ? '32° to 49°' : 'Over 50°';
   const all = group(done, () => 'all')[0] || { hunts: 0, hours: 0, seen: 0, harvest: 0, rate: null };
   const by = key => group(done, key).sort(byBest), animals = new Map(); for (const h of done) for (const x of h.seen || []) if (x.a) animals.set(x.a, (animals.get(x.a) || 0) + (x.n || 1));
   return {
-    all, years: group(done, h => seasonYear(h.start)).sort((a, b) => b.key - a.key), stands: by(h => h.stand && h.weather?.wind ? `${h.stand} · ${h.weather.wind} wind` : h.stand || null), times: by(part), temps: by(temp),
-    places: by(h => h.site || NOWHERE), spots: by(h => h.stand || h.unit || null), winds: by(h => h.weather?.wind || null), months: by(h => new Date(h.start).toLocaleDateString('en-US', { month: 'long' })), acts: by(h => h.activity || null), animals: [...animals].sort((a, b) => b[1] - a[1]),
+    list: done, all, years: group(done, h => seasonYear(h.start)).sort((a, b) => b.key - a.key), stands: by(h => nameOf(h) && h.weather?.wind ? `${nameOf(h)} · ${h.weather.wind} wind` : nameOf(h) || null), times: by(part), temps: by(temp),
+    places: by(h => h.site || NOWHERE), spots: by(spotOf), units: by(h => h.unit || null), winds: by(h => h.weather?.wind || null), months: by(h => new Date(h.start).toLocaleDateString('en-US', { month: 'long' })), acts: by(h => h.activity || null), animals: [...animals].sort((a, b) => b[1] - a[1]),
   };
 }

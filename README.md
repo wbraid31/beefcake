@@ -54,3 +54,9 @@ The words are in `src/guide.js`, one block per topic. It opens from Map settings
 - Everyday roads come live from the US Census road map, only near hunting land. Roads it marks as private are left out.
 - Shawnee and refuge roads, trailheads and lots are packed in `public/data/access.json`. Once a year, run `python3 scripts/access.py` to refresh them, because the Forest Service updates its opening dates.
 - Saddles are only marked where hunting is allowed on public land.
+
+## Hunting spots: where to change things
+
+- `src/spots.js`: how a hunt is matched to a stand or drawn area. Change `NEAR` for how close counts as the same stand and `SAT` for how long counts as sitting.
+- A spot is a pin. A drawn area is a pin of type `zone` with a `ring` of corners. Each hunt keeps the pin's id in `spot`.
+- `src/stats.js`: `totals` adds up hunts for each spot. Spots and locations are ranked after 3 hunts (`ENOUGH` in `src/main.js`).

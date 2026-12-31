@@ -82,12 +82,12 @@ export function sun(map, t) {
   P('hillshade-method', s ? 'combined' : 'igor'); P('hillshade-illumination-direction', s ? Math.round(s.from) : 335); P('hillshade-illumination-altitude', s ? Math.max(2, Math.round(s.up)) : 45); P('hillshade-shadow-color', s ? '#10142e' : '#3b2a1a'); P('hillshade-highlight-color', s ? (s.up < 12 ? '#ffd08a' : '#fff3cf') : '#fffbe8'); if (s) P('hillshade-exaggeration', 1); return s;
 }
 // ---------- flying ----------
-// One engine moves the camera for all of these: circling, flying a line, and the thumb pads.
-export const PACE = { Slow: .5, Normal: 1, Fast: 2.2 }, FLY = { turn: 16, line: 95, stick: 85 }; // degrees a second, meters a second along a line, degrees a second at full stick
+// One engine moves the camera for all of these: circling and flying a line.
+export const PACE = { Slow: .5, Normal: 1, Fast: 2.2 }, FLY = { turn: 16, line: 95 }; // degrees a second, meters a second along a line
 let ride = null; const M_PER_PX = (map) => 78271.517 * Math.cos(map.getCenter().lat * Math.PI / 180) / 2 ** map.getZoom();
 export const land = () => { ride = null; }, riding = () => ride;
 function go(map, r) {
-  land(); map.stop(); map.setCenterClampedToGround(r.kind !== 'stick'); ride = r; r.last = null;
+  land(); map.stop(); map.setCenterClampedToGround(true); ride = r; r.last = null;
   const step = now => { if (ride !== r) return; const dt = Math.min(.1, (now - (r.last ?? now)) / 1000); r.last = now; if (!r.paused && dt > 0) r.move(dt); if (ride === r) requestAnimationFrame(step); }; requestAnimationFrame(step); return r;
 }
 export const spin = (map, pace) => go(map, { kind: 'spin', pace, move(dt) { map.jumpTo({ bearing: map.getBearing() + FLY.turn * this.pace * dt }); } });
@@ -102,38 +102,6 @@ export function fly(map, line, pace, { tick, done }) {
 export async function warm(line, layer) {
   const want = new Map(); for (const [lo, la] of along(line, 60)) for (const [l, z] of [[layer, 13], [layer, 14], [layer, 15], ['dem', 13], ['dem', 14]]) { const N = 2 ** z, x = Math.floor((lo + 180) / 360 * N), y = Math.floor((1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2 * N); for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) want.set(`${l}${z}/${x + i}/${y + j}`, [l, { z, x: x + i, y: y + j }]); }
   const q = [...want.values()].slice(0, 500); await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const [l, t] = q.shift(); await tile(l, t).catch(() => {}); } }));
-}
-// ---------- free flight: the two thumb pads ----------
-// The camera itself moves here, like a drone. (Turning the map the usual way swings the camera around the middle of the screen.)
-const RAD = Math.PI / 180, LENS = 1.5, LOOKS = [25, 76]; // LENS: camera distance in screen heights. LOOKS: how far down and up you can look, in degrees
-const mppAt = (lat, zoom) => 40075016.686 * Math.cos(lat * RAD) / (512 * 2 ** zoom);
-// Where the camera really is: behind the middle of the screen and up in the air.
-export function cameraOf(map) {
-  const c = map.getCenter().toArray(), tip = map.getPitch(), turn = map.getBearing(), far = LENS * map.getContainer().clientHeight * mppAt(c[1], map.getZoom());
-  return { at: destination(c, turn + 180, far * Math.sin(tip * RAD)), alt: map.getCameraTargetElevation() + far * Math.cos(tip * RAD), turn, tip, far, ground: map.getCameraTargetElevation() };
-}
-// Point the map from that camera. The middle of the screen goes where the line of sight meets the ground. Its height is
-// worked out from the camera, never the other way around, so land that is still loading cannot drop or lift you.
-function place(map, cam) {
-  const s = Math.sin(cam.tip * RAD), c = Math.cos(cam.tip * RAD), gap = d => { const p = destination(cam.at, cam.turn, d * s), g = map.queryTerrainElevation(p); return [cam.alt - d * c - (g || cam.ground), p]; };
-  let lo = 0, hi = Math.max(cam.far, 50), n = 0; while (gap(hi)[0] > 0 && n++ < 24) { lo = hi; hi *= 1.25; } for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; gap(m)[0] > 0 ? lo = m : hi = m; }
-  cam.far = hi; const at = gap(hi)[1]; cam.ground = map.queryTerrainElevation(at) || cam.ground;
-  map.jumpTo({ center: at, zoom: Math.log2(40075016.686 * Math.cos(at[1] * RAD) * LENS * map.getContainer().clientHeight / (512 * hi)), bearing: cam.turn, pitch: cam.tip, elevation: cam.alt - hi * c });
-}
-// go: [right, forward] and see: [right, up], each from -1 to 1. Either one can be left out.
-export function steer(map, { go: move, see }, pace = 1) {
-  if (ride?.kind !== 'stick') {
-    if (!move?.some(Boolean) && !see?.some(Boolean)) return; const cam = cameraOf(map), rise = Math.max(40, cam.alt - cam.ground), v = [0, 0, 0, 0]; let under = null, high = null, asking = false;
-    // The height of the ground below you comes from the height squares, because the map does not load what is behind the view.
-    const sound = () => { if (asking) return; asking = true; heightAt(cam.at).then(ft => { under = ft / FT * (map.getTerrain()?.exaggeration || 1); high ??= Math.max(40, cam.alt - under); }).catch(() => {}).finally(() => { asking = false; }); }; sound();
-    go(map, { kind: 'stick', want: [0, 0, 0, 0], move(dt) {
-      const k = 1 - Math.exp(-dt / .11); this.want.forEach((w, i) => { v[i] += (w - v[i]) * k; }); if (!this.want.some(Boolean) && v.every(x => Math.abs(x) < .01)) return land();
-      cam.turn = (cam.turn + v[2] * FLY.stick * dt + 360) % 360; cam.tip = Math.max(LOOKS[0], Math.min(LOOKS[1], cam.tip + v[3] * 38 * dt)); const l = Math.hypot(v[0], v[1]);
-      if (l > .001) { cam.at = destination(cam.at, cam.turn + Math.atan2(v[0], v[1]) / RAD, l * rise * 1.15 * this.pace * dt); sound(); if (high != null) cam.alt = Math.max(cam.alt + (under + high - cam.alt) * (1 - Math.exp(-dt / 1.4)), under + 30); }
-      place(map, cam);
-    } });
-  }
-  ride.pace = pace; const curve = x => x * Math.abs(x) ** .4; if (move) { ride.want[0] = curve(move[0]); ride.want[1] = curve(move[1]); } if (see) { ride.want[2] = see[0] * Math.abs(see[0]); ride.want[3] = see[1] * Math.abs(see[1]); }
 }
 // Height of the ground in feet, read straight from the height squares and smoothed between them.
 export async function heightAt([lo, la]) {

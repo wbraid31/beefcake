@@ -19,7 +19,7 @@ export function ownerOf(p, m) {
 }
 const ring = (r, k) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * k) * r[i][1] - (r[i][0] * k) * r[j][1]; return Math.abs(a) / 2 * 110900 ** 2; };
 export function acresOf(g) { const k = Math.cos((g.type === 'Polygon' ? g.coordinates[0][0] : g.coordinates[0][0][0])[1] * Math.PI / 180) * 1.0038, one = p => ring(p[0], k) - p.slice(1).reduce((t, h) => t + ring(h, k), 0); return (g.type === 'Polygon' ? one(g.coordinates) : g.coordinates.reduce((t, p) => t + one(p), 0)) / 4046.856; }
-export const prettyAcres = a => a < 1 ? 'Under 1 acre' : a < 10 ? `About ${a.toFixed(1)} acres` : `About ${Math.round(a)} acres`;
+export const prettyAcres = a => a < 1 ? 'Under 1 acre' : a < 10 ? `About ${a.toFixed(1)} acres` : `About ${Math.round(a).toLocaleString('en-US')} acres`;
 // A point well inside the shape for its name, even when it is shaped like an L.
 export function middle(g) {
   const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates, p = polys.reduce((a, b) => b[0].length && ring(b[0], 1) > ring(a[0], 1) ? b : a), b = bbox({ type: 'Polygon', coordinates: p }); let best = null;
