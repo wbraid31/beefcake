@@ -3,10 +3,10 @@ export const $ = s => document.querySelector(s);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const link = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 let undoFn, toastT, later = [];
-const clear = () => { $('#toast').innerHTML = ''; if (later.length) toast(later.shift()); };
+const clear = () => { $('#toast').innerHTML = ''; if (later.length) toast(...later.shift()); };
 // News that can wait never pushes a message, or its Undo button, off the screen.
-export const toastLater = msg => $('#toast').firstElementChild ? later.push(msg) : toast(msg);
-export function toast(msg, undo) { undoFn = undo; $('#toast').innerHTML = `<div>${esc(msg)}${undo ? ' <button data-undo style="background:none;border:0;color:#ffb48f;font-weight:750;padding:8px;pointer-events:auto">Undo</button>' : ''}</div>`; seat(); clearTimeout(toastT); toastT = setTimeout(clear, undo ? 8000 : 3200); }
+export const toastLater = (...a) => $('#toast').firstElementChild ? later.push(a) : toast(...a);
+export function toast(msg, undo, word = 'Undo') { undoFn = undo; $('#toast').innerHTML = `<div>${esc(msg)}${undo ? ' <button data-undo style="background:none;border:0;color:#ffb48f;font-weight:750;padding:8px;pointer-events:auto">' + esc(word) + '</button>' : ''}</div>`; seat(); clearTimeout(toastT); toastT = setTimeout(clear, undo ? 8000 : 3200); }
 $('#toast').addEventListener('click', e => { if (e.target.closest('[data-undo]')) { clearTimeout(toastT); $('#toast').innerHTML = ''; const f = undoFn; undoFn = null; f?.(); if (!$('#toast').firstElementChild) clear(); } });
 // Messages sit where they hide nothing: above an open sheet if there is room, otherwise just above the buttons at the bottom.
 export function seat() {

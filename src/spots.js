@@ -36,3 +36,5 @@ export function times(day, from, to, now = Date.now()) {
 // A clock time during a hunt, such as when a deer walked by.
 export function clockIn(h, hm) { const d = new Date(h.start), [a, b] = hm.split(':').map(Number); d.setHours(a, b, 0, 0); if (+d < h.start - 36e5 && h.end && new Date(h.end).getDate() !== new Date(h.start).getDate()) d.setDate(d.getDate() + 1); return +d; }
 export const ymd = t => { const d = new Date(t); return new Date(t - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }, hm = t => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+// Hours can be typed as 3, 2.5 or 2:45.
+export function hoursIn(v) { v = String(v).trim().replace(',', '.'); const m = /^(\d{1,2}):([0-5]\d)$/.exec(v), n = m ? +m[1] + m[2] / 60 : /^\d*\.?\d+$|^\d+\.$/.test(v) ? +v : NaN; return n > 0 && n <= 24 ? n : null; }
