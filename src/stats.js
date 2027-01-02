@@ -51,3 +51,8 @@ export function setCount(h, a, want, id) {
   if (d > 0) { const x = h.seen.find(loose); if (x) x.n = (x.n || 1) + d; else h.seen.push({ id: id(), a, n: d, dir: '', t: h.start, at: null, plain: true }); }
   for (const pick of [loose, x => x.a === a]) for (let i = h.seen.length - 1; i >= 0 && d < 0; i--) { const x = h.seen[i]; if (!pick(x)) continue; const take = Math.min(x.n || 1, -d); x.n = (x.n || 1) - take; d += take; if (!x.n) h.seen.splice(i, 1); }
 }
+// One animal's numbers for each spot or public area. Each one is worked out on its own, the same way its own page does it.
+export function perArea(hunts, animal, key) {
+  const m = new Map(); for (const h of hunts) { const k = key(h); if (h.end && k) m.has(k) ? m.get(k).push(h) : m.set(k, [h]); }
+  return new Map([...m].map(([k, l]) => [k, { ...totals(only(l, animal).list).all, key: k }]));
+}

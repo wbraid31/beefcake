@@ -148,3 +148,12 @@ h4{margin:16px 0 2px;font-size:15px;color:var(--soft)}
 .pill{font-size:11.5px;padding:1px 6px;background:#101512b8}
 #sheet .step input{width:72px;flex:none}.list+.chips{margin-top:20px}.row+.big2{margin-top:16px}#page .chips.wrap .chip{padding-inline:13px;font-size:15px}
 #h-note:empty{display:none}
+/* Best spots for an animal */
+.animalbar{width:min(100%,290px);padding:8px}.abar{display:flex;gap:6px;align-items:center}.abar select{flex:1;min-width:0;min-height:44px;margin:0;padding:6px 30px 6px 12px;font-size:17px;font-weight:750;border-radius:11px}.abar .x{width:42px;height:42px;flex:none}
+.seg{display:flex;gap:4px;margin-top:6px;background:var(--bg);border-radius:11px;padding:3px}.seg button{flex:1;border:0;border-radius:9px;min-height:40px;background:none;color:var(--soft);font-size:15px;font-weight:700}.seg .on{background:var(--pine);color:#fff}[data-look=dim] .seg .on{background:#2f4b3d}
+.animalbar p{margin:7px 6px 2px;font-size:14px;color:var(--soft)}.bestline{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;font-size:15px;padding:7px 6px 3px;min-height:40px}.animalbar .bestline span{color:var(--ink);font-size:14.5px}.animalbar .bestline b{display:inline;font-size:inherit}.dot{width:11px;height:11px;border-radius:50%;flex:none;background:#35d07f}
+.pill b{display:block;font-size:12.5px;line-height:1.15}.pill.g-good{background:#35d07f;color:#04210f}.pill.g-mid{background:#ffd43b;color:#241a00}.pill.g-low{background:#ff8a5c;color:#2a0d00}.pill.g-none,.pill.g-few{background:#e3e7ea;color:#2a3138}.pill.g-few{border:1.5px dashed #6b7480}
+.sitepill{border:0;background:none;padding:6px;text-align:center}.sitepill .pill{display:block;font-size:13px;padding:5px 10px;border-radius:11px;box-shadow:0 2px 8px #0006}
+.three #note{display:none}.hunting #tools{grid-template-rows:repeat(4,auto)}.hunting .maplibregl-ctrl-bottom-right{top:calc(var(--sat) + 322px)}
+@media (max-height:700px){.hunting .maplibregl-ctrl-bottom-right{top:calc(var(--sat) + 290px)}}
+#tools{pointer-events:none}#tools>*{pointer-events:auto}

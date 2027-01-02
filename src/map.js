@@ -36,9 +36,9 @@ export function start({ data, area, places, sites, center, zoom, onTap, onHold }
         { id: 'line', type: 'line', source: 'hunt', paint: { 'line-color': STATUS.none, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, .8, 15, 3] } },
         { id: 'sight', type: 'fill', source: 'sight', paint: { 'fill-color': '#39ff6a', 'fill-opacity': .42, 'fill-antialias': false } },
         { id: 'scent', type: 'fill', source: 'scent', paint: { 'fill-color': '#fff', 'fill-opacity': .38, 'fill-outline-color': '#fff' } },
-        { id: 'zone-fill', type: 'fill', source: 'zones', paint: { 'fill-color': '#4da3ff', 'fill-opacity': .22 } },
+        { id: 'zone-fill', type: 'fill', source: 'zones', paint: { 'fill-color': ['coalesce', ['get', 'c'], '#4da3ff'], 'fill-opacity': .24 } },
         { id: 'zone-edge', type: 'line', source: 'zones', layout: { 'line-join': 'round' }, paint: { 'line-color': '#0a2540', 'line-width': 6 } },
-        { id: 'zone', type: 'line', source: 'zones', layout: { 'line-join': 'round' }, paint: { 'line-color': '#7fc0ff', 'line-width': 3 } },
+        { id: 'zone', type: 'line', source: 'zones', layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'c'], '#7fc0ff'], 'line-width': 3 } },
         { id: 'path', type: 'line', source: 'path', paint: { 'line-color': '#62d0ff', 'line-width': 4 } },
         { id: 'walk-edge', type: 'line', source: 'walk', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#101512', 'line-width': 9 } },
         { id: 'walk', type: 'line', source: 'walk', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 5.5 } },
@@ -80,7 +80,7 @@ export function drawParcels(list) {
   map.getSource('parcels')?.setData(fc(list.map(p => ({ type: 'Feature', properties: {}, geometry: p.geometry })))); map.getSource('owners')?.setData(fc(list.filter(p => p.owner && p.acres >= .4).map(p => { p.mid ||= middle(p.geometry); return pt(p.owner, ...p.mid, { a: p.acres }); })));
 }
 // Areas you drew yourself.
-export function drawZones(l) { map.getSource('zones')?.setData(fc(l.map(p => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [p.ring] } })))); map.getSource('zoneNames')?.setData(fc(l.filter(p => p.name).map(p => pt(p.name, ...p.at)))); }
+export function drawZones(l) { map.getSource('zones')?.setData(fc(l.map(p => ({ type: 'Feature', properties: p.c ? { c: p.c } : {}, geometry: { type: 'Polygon', coordinates: [p.ring] } })))); map.getSource('zoneNames')?.setData(fc(l.filter(p => p.name).map(p => pt(p.name, ...p.at)))); }
 // The walking line, colored by how steep each part is.
 export const drawWalk = parts => map.getSource('walk')?.setData(fc(parts.map(p => ({ type: 'Feature', properties: { c: p.c }, geometry: { type: 'LineString', coordinates: p.line } }))));
 export { feetAt, profile, groundAt, sightFrom, open3d, close3d, raise, spin, standAt, leaveEye, look, standing, sun, fly, land, riding, warm, PACE, markSaddles } from './terrain.js';
